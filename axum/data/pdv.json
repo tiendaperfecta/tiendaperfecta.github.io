@@ -991,6 +991,25 @@
   },
   {
    "fecha": "2026-11-28",
+   "sellerId": "1",
+   "vendedor": "Maria Noelia Madia",
+   "clientId": "1585",
+   "nombre": "NICADELO SA",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 98857.18,
+   "fechaVenta": "2026-11-28",
+   "horaVenta": "15:45",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-11-28",
    "sellerId": "10",
    "vendedor": "Matias Parada",
    "clientId": "2355",
@@ -4327,11 +4346,11 @@
    "minutos": 1.2,
    "visito": true,
    "hora": "11:55",
-   "pedidos": 0,
-   "monto": 0,
-   "fechaVenta": null,
-   "horaVenta": null,
-   "estado": "paso_sin_vender"
+   "pedidos": 1,
+   "monto": 146500.06,
+   "fechaVenta": "2026-11-28",
+   "horaVenta": "17:49",
+   "estado": "vendio"
   },
   {
    "fecha": "2026-11-28",
@@ -5320,6 +5339,25 @@
    "fechaVenta": null,
    "horaVenta": null,
    "estado": "sin_visita"
+  },
+  {
+   "fecha": "2026-11-28",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "2346",
+   "nombre": "ERRECALDE FACUNDO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_A",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 223357.34,
+   "fechaVenta": "2026-11-28",
+   "horaVenta": "18:15",
+   "estado": "vendio_sin_pasar"
   },
   {
    "fecha": "2026-11-28",
@@ -6406,9 +6444,9 @@
   }
  ],
  "resumen": {
-  "vendio": 54,
-  "paso_sin_vender": 205,
+  "vendio": 55,
+  "paso_sin_vender": 204,
   "sin_visita": 19,
-  "vendio_sin_pasar": 59
+  "vendio_sin_pasar": 61
  }
 }
