@@ -1,85 +1,139 @@
 {
  "date": "2026-11-30",
- "totalNet": 2165306.49,
- "totalGross": 2617883.3,
- "orders": 45,
+ "totalNet": 89974592.12,
+ "totalGross": 108834838.79,
+ "orders": 375,
  "bySeller": [
   {
-   "sellerId": "20",
-   "name": "Deposito",
-   "orders": 27,
-   "total": 915965.64
-  },
-  {
-   "sellerId": "5",
-   "name": "Nicolas Martinez",
-   "orders": 2,
-   "total": 495714.84
-  },
-  {
-   "sellerId": "10",
-   "name": "Matias Parada",
-   "orders": 1,
-   "total": 320785.81
-  },
-  {
-   "sellerId": "4",
-   "name": "Lucas Giayetto",
-   "orders": 2,
-   "total": 284143.27
-  },
-  {
-   "sellerId": "7",
-   "name": "Ramiro Rando",
+   "sellerId": "1176",
+   "name": "Vendedor",
    "orders": 3,
-   "total": 214000.39
-  },
-  {
-   "sellerId": "8",
-   "name": "Martinica Rodriguez",
-   "orders": 4,
-   "total": 194036.3
-  },
-  {
-   "sellerId": "11",
-   "name": "Melanie Larrama",
-   "orders": 1,
-   "total": 99714.41
-  },
-  {
-   "sellerId": "12",
-   "name": "Azul Martinez",
-   "orders": 1,
-   "total": 45428.58
+   "total": 61105000.0
   },
   {
    "sellerId": "2",
    "name": "Julian Nuñez",
-   "orders": 3,
-   "total": 24951.16
+   "orders": 31,
+   "total": 6178697.21
+  },
+  {
+   "sellerId": "7",
+   "name": "Ramiro Rando",
+   "orders": 27,
+   "total": 4547048.61
+  },
+  {
+   "sellerId": "9",
+   "name": "Ludmila Aylen Martinez",
+   "orders": 29,
+   "total": 4463906.31
+  },
+  {
+   "sellerId": "5",
+   "name": "Nicolas Martinez",
+   "orders": 37,
+   "total": 4114423.52
+  },
+  {
+   "sellerId": "10",
+   "name": "Matias Parada",
+   "orders": 23,
+   "total": 4081176.61
+  },
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 58,
+   "total": 3972928.01
+  },
+  {
+   "sellerId": "3",
+   "name": "Ezequiel Hack",
+   "orders": 20,
+   "total": 3773330.91
+  },
+  {
+   "sellerId": "8",
+   "name": "Martinica Rodriguez",
+   "orders": 21,
+   "total": 3220474.82
+  },
+  {
+   "sellerId": "12",
+   "name": "Agustin Pogorzelski",
+   "orders": 24,
+   "total": 3103830.13
+  },
+  {
+   "sellerId": "4",
+   "name": "Lucas Giayetto",
+   "orders": 26,
+   "total": 2947371.44
+  },
+  {
+   "sellerId": "11",
+   "name": "Melanie Larrama",
+   "orders": 24,
+   "total": 2902206.85
+  },
+  {
+   "sellerId": "1",
+   "name": "Maria Noelia Madia",
+   "orders": 33,
+   "total": 2881987.34
   },
   {
    "sellerId": "6",
    "name": "Camila Martinez",
-   "orders": 1,
-   "total": 23142.91
+   "orders": 19,
+   "total": 1542457.04
   }
  ],
  "byChannel": [
   {
+   "channel": "s/canal",
+   "orders": 37,
+   "total": 61754425.38
+  },
+  {
    "channel": "TRADITIONAL TRADE_A",
-   "orders": 4,
-   "total": 660429.39
+   "orders": 114,
+   "total": 24620379.45
+  },
+  {
+   "channel": "TRADITIONAL TRADE_B",
+   "orders": 61,
+   "total": 7164422.52
+  },
+  {
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 78,
+   "total": 6661196.28
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 52,
+   "total": 3671640.33
+  },
+  {
+   "channel": "TRADITIONAL TRADE_Z",
+   "orders": 5,
+   "total": 1334468.2
   },
   {
    "channel": "PROXIMITY_A",
-   "orders": 1,
-   "total": 408714.56
+   "orders": 2,
+   "total": 1017357.69
   },
   {
-   "channel": "s/canal",
-   "orders": 23,
-   "total": 364608.22
+   "channel": "AWAY FROM HOME_B",
+   "orders": 7,
+   "total": 607786.34
+  },
+  {
+   "channel": "PROXIMITY_C",
+   "orders": 4,
+   "total": 490653.51
   },
   {
    "channel": "Mayorista_C",
@@ -87,19 +141,24 @@
    "total": 320785.81
   },
   {
-   "channel": "TRADITIONAL TRADE_C",
-   "orders": 7,
-   "total": 276651.36
+   "channel": "AWAY FROM HOME_C",
+   "orders": 5,
+   "total": 303829.78
   },
   {
-   "channel": "TRADITIONAL TRADE_D",
-   "orders": 6,
-   "total": 234907.79
-  },
-  {
-   "channel": "PROXIMITY_C",
+   "channel": "Mayorista_B",
    "orders": 1,
-   "total": 118500.08
+   "total": 231428.81
+  },
+  {
+   "channel": "PROXIMITY_B",
+   "orders": 1,
+   "total": 214836.47
+  },
+  {
+   "channel": "AWAY FROM HOME_A",
+   "orders": 2,
+   "total": 187357.36
   },
   {
    "channel": "Mayorista_D",
@@ -107,131 +166,146 @@
    "total": 118214.45
   },
   {
-   "channel": "TRADITIONAL TRADE_B",
+   "channel": "PROXIMITY_D",
    "orders": 1,
-   "total": 115071.64
+   "total": 71482.9
+  },
+  {
+   "channel": "TRADITIONAL TRADE",
+   "orders": 1,
+   "total": 40869.39
+  },
+  {
+   "channel": "LIMPIEZA_B",
+   "orders": 1,
+   "total": 16132.69
+  },
+  {
+   "channel": "AWAY FROM HOME_D",
+   "orders": 1,
+   "total": 7571.43
   }
  ],
  "topClients": [
   {
-   "clientId": "1167",
-   "name": "SERVICIOS LUARCA SA (Estacion de Servicio - NO OFICIALES_A)",
+   "clientId": "1705",
+   "name": "",
    "orders": 1,
-   "total": 408714.56
+   "total": 36300000.0
   },
   {
-   "clientId": "2250",
-   "name": "FERQUIN S.A. (Kiosco/Maxikiosco_A)",
+   "clientId": "3472",
+   "name": "",
+   "orders": 1,
+   "total": 18755000.0
+  },
+  {
+   "clientId": "1812",
+   "name": "",
+   "orders": 1,
+   "total": 6050000.0
+  },
+  {
+   "clientId": "2428",
+   "name": "SANDRA LORENA SISTERNA (Almacen/Despensa_A)",
    "orders": 2,
-   "total": 372143.21
+   "total": 1543344.42
   },
   {
-   "clientId": "1935",
-   "name": "CREMONA SA (Mayoristas_C)",
+   "clientId": "4213",
+   "name": "CHEGGFIELD SOCIEDAD ANONIMA (Autoservicio Tradicional_A)",
    "orders": 1,
-   "total": 320785.81
+   "total": 1314072.5
   },
   {
-   "clientId": "2157",
-   "name": "ROMINA ANAHI RODRIGUEZ (Almacen/Despensa_A)",
+   "clientId": "2791",
+   "name": "DUVAL ST.  ALMACEN S. R. L. (Autoservicio Tradicional_A)",
    "orders": 1,
-   "total": 201285.91
+   "total": 1197263.82
   },
   {
-   "clientId": "4125",
-   "name": "",
-   "orders": 1,
-   "total": 154730.21
-  },
-  {
-   "clientId": "3292",
-   "name": "Pezzente Alejandro (Autoservicio Tradicional_C)",
+   "clientId": "3650",
+   "name": "Copes Gustavo Alberto (Autoservicio Tradicional_A)",
    "orders": 2,
-   "total": 123414.26
+   "total": 1175429.62
   },
   {
-   "clientId": "3576",
-   "name": "TRAPEM S.A. (Estacion de Servicio - NO OFICIALES_C)",
+   "clientId": "2079",
+   "name": "SUPER SOLER SA (Autoservicio Tradicional_Z)",
    "orders": 1,
-   "total": 118500.08
+   "total": 1029929.5
   },
   {
-   "clientId": "1087",
-   "name": "CREMONA SA (Mayoristas_D)",
-   "orders": 1,
-   "total": 118214.45
-  },
-  {
-   "clientId": "254",
-   "name": "SEBASTIÁN ALEKSEENKO (Kiosco/Maxikiosco_B)",
-   "orders": 1,
-   "total": 115071.64
-  },
-  {
-   "clientId": "1463",
-   "name": "IBANEZ MONICA GRACIELA (Kiosco/Maxikiosco_D)",
-   "orders": 1,
-   "total": 99714.41
-  },
-  {
-   "clientId": "3299",
-   "name": "Scandali luchetti micaela sol (Almacen/Despensa_A)",
-   "orders": 1,
-   "total": 87000.27
-  },
-  {
-   "clientId": "2802",
-   "name": "CLAUDIA MARCELA CANDIDO (Autoservicio Tradicional_C)",
-   "orders": 1,
-   "total": 82857.36
-  },
-  {
-   "clientId": "4490",
-   "name": "",
-   "orders": 1,
-   "total": 61715.68
-  },
-  {
-   "clientId": "845",
-   "name": "",
-   "orders": 1,
-   "total": 49106.87
-  },
-  {
-   "clientId": "1926",
-   "name": "AXIÓN TRAVEL SOCIEDAD DE RES (Almacen/Despensa_C)",
-   "orders": 1,
-   "total": 45428.58
-  },
-  {
-   "clientId": "572",
-   "name": "MONICA ANTONIA BODLOVICH (Autoservicio Tradicional_D)",
-   "orders": 1,
-   "total": 41071.48
-  },
-  {
-   "clientId": "164",
-   "name": "GERARDO IGNACIO ECHAIDE (Almacen/Despensa_D)",
+   "clientId": "1071",
+   "name": "PAN GUOLIANG (Autoservicio Tradicional_A)",
    "orders": 2,
-   "total": 38978.98
+   "total": 1003934.38
   },
   {
-   "clientId": "1672",
-   "name": "DIAZ JUANA (Kiosco/Maxikiosco_D)",
-   "orders": 1,
-   "total": 32000.02
+   "clientId": "508",
+   "name": "SUPER SICILIA S.A EN FORMACION  (Autoservicio Tradicional_A)",
+   "orders": 3,
+   "total": 985184.18
   },
   {
-   "clientId": "663",
-   "name": "CRISTINA BEATRIZ LEDESMA (Kiosco/Maxikiosco_D)",
-   "orders": 1,
-   "total": 23142.91
+   "clientId": "1109",
+   "name": "JIANG HONGXIA (Autoservicio Tradicional_A)",
+   "orders": 2,
+   "total": 901954.84
   },
   {
-   "clientId": "3810",
-   "name": "",
+   "clientId": "5053",
+   "name": "WANZHEN NI (Autoservicio Tradicional_A)",
+   "orders": 2,
+   "total": 783122.91
+  },
+  {
+   "clientId": "349",
+   "name": "AIMEI NI (Autoservicio Tradicional_A)",
+   "orders": 2,
+   "total": 777018.81
+  },
+  {
+   "clientId": "1930",
+   "name": "LIU LIANG  (Autoservicio Tradicional_A)",
+   "orders": 4,
+   "total": 741536.35
+  },
+  {
+   "clientId": "4019",
+   "name": "BRIAN MAXIMILIANO PISANI (Kiosco/Maxikiosco_A)",
    "orders": 1,
-   "total": 22495.17
+   "total": 715357.56
+  },
+  {
+   "clientId": "1038",
+   "name": "CHEN ZHENYU (Autoservicio Tradicional_B)",
+   "orders": 2,
+   "total": 669979.61
+  },
+  {
+   "clientId": "557",
+   "name": "FENG-TAI SA (Autoservicio Tradicional_A)",
+   "orders": 2,
+   "total": 614000.73
+  },
+  {
+   "clientId": "1396",
+   "name": "DON FELIX S A (Estacion de Servicio - SHELL_A)",
+   "orders": 1,
+   "total": 608643.12
+  },
+  {
+   "clientId": "1937",
+   "name": "DE LAS HERAS NIDIA AGUSTINA (Fiambreria_A)",
+   "orders": 1,
+   "total": 573929.12
+  },
+  {
+   "clientId": "2769",
+   "name": "GRUPO XXF SOCIEDAD DE RESPONSABILIDAD LIMITADA (Autoservicio Tradicional_A)",
+   "orders": 2,
+   "total": 557361.65
   }
  ]
 }
