@@ -1,17 +1,45 @@
 {
  "date": "2026-11-29",
- "totalNet": 42916.17,
- "totalGross": 51928.57,
- "orders": 1,
+ "totalNet": 269598.81,
+ "totalGross": 326214.55,
+ "orders": 5,
  "bySeller": [
+  {
+   "sellerId": "12",
+   "name": "Agustin Pogorzelski",
+   "orders": 1,
+   "total": 144428.73
+  },
   {
    "sellerId": "2",
    "name": "Julian Nuñez",
+   "orders": 2,
+   "total": 75928.59
+  },
+  {
+   "sellerId": "8",
+   "name": "Martinica Rodriguez",
    "orders": 1,
-   "total": 51928.57
+   "total": 54142.91
+  },
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 1,
+   "total": 51714.32
   }
  ],
  "byChannel": [
+  {
+   "channel": "AWAY FROM HOME_A",
+   "orders": 1,
+   "total": 144428.73
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 3,
+   "total": 129857.25
+  },
   {
    "channel": "TRADITIONAL TRADE_A",
    "orders": 1,
@@ -20,10 +48,34 @@
  ],
  "topClients": [
   {
+   "clientId": "621",
+   "name": "GONZALEZ MENDOZA HECTOR ENRIQUE (Carniceria/Granja_A)",
+   "orders": 1,
+   "total": 144428.73
+  },
+  {
+   "clientId": "221",
+   "name": "Claudio jose Bueti (Kiosco/Maxikiosco_D)",
+   "orders": 1,
+   "total": 54142.91
+  },
+  {
    "clientId": "1602",
    "name": "KIOSMDQ (Kiosco/Maxikiosco_A)",
    "orders": 1,
    "total": 51928.57
+  },
+  {
+   "clientId": "3082",
+   "name": "VERONICA VICTORIA LOURO (Autoservicio Tradicional_D)",
+   "orders": 1,
+   "total": 51714.32
+  },
+  {
+   "clientId": "1673",
+   "name": "DONFRANCESCO LUIS ALBERTO (Kiosco/Maxikiosco_D)",
+   "orders": 1,
+   "total": 24000.02
   }
  ]
 }
