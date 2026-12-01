@@ -6,8 +6,11 @@ name: Libros de IVA copia cifrada
 # index.html con libros-iva/origen.txt, asi las corridas sin cambios duran segundos.
 on:
   schedule:
-    # Cada 2 horas de 09:40 a 19:40 hora argentina, lunes a sabado
-    - cron: "40 12-22/2 * * 1-6"
+    # Cada 15 min de 08:07 a 20:52 hora argentina, lunes a sabado. Mariano publica entre
+    # las 11 y las 18:30. Con "cada 2 h" GitHub ejecuto 14 de 54 corridas (21-30/11): el
+    # cron gratis descarta la mayoria, asi que se piden muchas, en minutos lejos de la hora
+    # en punto (la mas congestionada). Sin novedades cada corrida dura ~15 s y no commitea.
+    - cron: "7,22,37,52 11-23 * * 1-6"
   workflow_dispatch: {}   # permite correrlo a mano desde la pestaña Actions
 
 permissions:
