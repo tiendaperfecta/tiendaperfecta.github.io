@@ -182,7 +182,7 @@ const FERIADOS_DEF = {
 function nuevoEstado(){
   const s = JSON.parse(JSON.stringify(SEED));
   return { v:1, columnas:s.columnas, pagos:s.pagos, estimado:s.estimado, vencido:s.vencido, saldoInicial:s.saldoInicial,
-    caja:s.caja, bancos:s.bancos, ajustes:{}, notas:{...(s.notas||{})}, notasAuto:Object.fromEntries(Object.keys(s.notas||{}).map(k=>[k,1])), chequesBanco:s.chequesBanco||null, estados:{}, exclGrupo:{}, excluir:EXCLUIR_DEF,
+    caja:s.caja, bancos:s.bancos, ajustes:{}, notas:{...(s.notas||{})}, notasAuto:Object.fromEntries(Object.keys(s.notas||{}).map(k=>[k,1])), chequesBanco:s.chequesBanco||null, extractosCT:s.extractosCT||null, estados:{}, exclGrupo:{}, excluir:EXCLUIR_DEF,
     feriados:{...FERIADOS_DEF}, arrastrar:false, modoRec:'mixto', log:[], fuentes:s.fuentes, archivosBanco:s.archivosBanco };
 }
 let E = null;
@@ -208,6 +208,7 @@ function fusionarSeed(){
   for (const k of Object.keys(E.notasAuto)) if (!(k in (SEED.notas||{}))) { delete E.notas[k]; delete E.notasAuto[k]; }
   for (const [k,v] of Object.entries(SEED.notas||{})) if (!(k in E.notas) || E.notasAuto[k]) { E.notas[k]=v; E.notasAuto[k]=1; }
   E.chequesBanco = SEED.chequesBanco || null;
+  E.extractosCT = SEED.extractosCT || null;
   for (const [k,v] of Object.entries(SEED.vencido)) if (!E.vencido[k]) E.vencido[k]=v;
   for (const [k,v] of Object.entries(SEED.saldoInicial)) if (!(k in E.saldoInicial)) E.saldoInicial[k]=v;
   E.fuentes = SEED.fuentes; E.archivosBanco = SEED.archivosBanco; E.seedVer = SEED.generado;
@@ -422,7 +423,12 @@ function colsVisibles(){ return E.columnas.filter(c=>!c.oculta); }
 let reExcl;
 function recExcl(){ try { reExcl = new RegExp(E.excluir,'i'); } catch(e){ reExcl = /$^/; } }
 function grupoExcluido(f,g){ const k=f+'|'+g[0]+'|'+g[1]; if (k in E.exclGrupo) return E.exclGrupo[k]; return reExcl.test(g[1]); }
-/* RECAUDACIÓN REAL = Caja Tesorería + Control de Transferencias.
+/* RECAUDACIÓN REAL = Caja Tesorería (Drive) + extractos cargados en Control de Transferencias.
+   - Desde el 16/11/2026 (pedido del 1/12): en los días que cubren los extractos subidos al
+     Control de Transferencias, las transferencias son los CRÉDITOS de esos extractos (sin
+     depósitos de efectivo, cuentas propias, pases entre TP y RL ni cheques rechazados: vienen
+     destildados) y lo real reemplaza a la estimada. Los lee tools/flujo_extractos.py.
+   Para los días anteriores sigue lo de antes:
    - Caja: ingresos de la planilla Finanzas_Diarias. En vivo (vivo.enc.json, robot flujo-vivo de
      GitHub) cuando el Apps Script de la caja tiene la acción resumenMes; si no, las planillas de
      W:\Tesoreria (data.enc.json) o lo importado a mano.
@@ -438,7 +444,7 @@ function cajaDe(f){ const v=VIVO&&VIVO.caja&&VIVO.caja[f]; return { items: v || 
    - Transferencias: Control de Transferencias desde su primer día con rendiciones; antes, los
      extractos bancarios mientras haya extractos. */
 function cobertura(){
-  const clave = Object.keys(E.caja).length+'|'+Object.keys(E.bancos).length+'|'+(VIVO?VIVO.generado:'');
+  const clave = Object.keys(E.caja).length+'|'+Object.keys(E.bancos).length+'|'+(VIVO?VIVO.generado:'')+'|'+(E.extractosCT?E.extractosCT.desde+E.extractosCT.hasta:'');
   if (cobertura.k===clave) return cobertura.c;
   const rango = (fs) => fs.length ? [fs[0], fs[fs.length-1]] : null;
   const cw = rango(Object.keys(E.caja).filter(f=>(E.caja[f]||[]).length).sort());
@@ -451,6 +457,9 @@ function cobertura(){
     cajaV: vc.length ? [vc[0].slice(0,8)+'01', hasta] : null,
     banco: rango(Object.keys(E.bancos).sort()),
     control: vt.length ? [vt[0], hasta] : null,
+    // extractos de Control de Transferencias: del primer día que tienen TODAS las cuentas al
+    // último día completo de la que está más atrasada
+    extr: E.extractosCT ? [E.extractosCT.desde, E.extractosCT.hasta] : null,
   };
   cobertura.k = clave;
   return cobertura.c;
@@ -462,7 +471,9 @@ function recaudacion(f){
   const caja = cj.items.reduce((a,x)=>a+x[2],0);
   const tItems = (VIVO&&VIVO.transferencias&&VIVO.transferencias[f]) || [];
   const transfControl = tItems.reduce((a,x)=>a+x[2],0);
-  const enControl = dentro(cob.control, f);
+  // días con extractos del Control de Transferencias (hoy también, como parcial): mandan ellos
+  const enExtr = !!cob.extr && f >= cob.extr[0] && (f <= cob.extr[1] || f === HOY);
+  const enControl = dentro(cob.control, f) && !enExtr;
   const conControl = enControl;
   // hubo cobranza en la caja pero el Control todavía no tiene NINGUNA rendición de ese día (se
   // rinden al día siguiente o más tarde): las transferencias no se dan por $0, se espera
@@ -470,7 +481,7 @@ function recaudacion(f){
   const sinRend = (enControl && VIVO.sinRendicion && VIVO.sinRendicion[f]) || 0;
   let banco=0, bancoExcl=0;
   for (const g of (E.bancos[f]||[])) { if (grupoExcluido(f,g)) bancoExcl+=g[2]; else banco+=g[2]; }
-  const usaBanco = !enControl && dentro(cob.banco, f);
+  const usaBanco = enExtr || (!enControl && dentro(cob.banco, f));
   const transf = enControl ? transfControl : (usaBanco ? banco : 0);
   const aj = (E.ajustes[f]||[]).reduce((a,x)=>a+x.monto,0);
   const est = E.estimado[f]||0;
@@ -505,12 +516,13 @@ function recaudacion(f){
     if (pasado && !cubreCaja) avisos.push('No hay datos de caja de ese período');
     if (pasado && !cubreTransf && !transfPendiente) avisos.push(`No hay transferencias de ese período${cob.control?' (el Control de Transferencias arranca el '+cob.control[0].split('-').reverse().join('/')+')':''}`);
     if (transfPendiente) avisos.push(rd ? `${abiertos===1?'Queda 1 reparto':'Quedan '+abiertos+' repartos'} de ese día sin rendir: se usa la estimada hasta que se rindan` : 'El Control de Transferencias todavía no tiene rendiciones de ese día: se usa la estimada hasta que lleguen');
-    else if (rd && abiertos>0 && pasado) avisos.push(`${abiertos===1?'1 reparto':abiertos+' repartos'} de ese día siguen sin cerrar en Gescom`);
-    if (rd && !rd[0] && pasado && hayCaja) avisos.push('Ese día no hubo repartos: las transferencias son $0 y lo real es la caja');
+    else if (rd && abiertos>0 && pasado && !enExtr) avisos.push(`${abiertos===1?'1 reparto':abiertos+' repartos'} de ese día siguen sin cerrar en Gescom`);
+    if (rd && !rd[0] && pasado && hayCaja && !enExtr) avisos.push('Ese día no hubo repartos: las transferencias son $0 y lo real es la caja');
     if (sinRend) avisos.push(`${sinRend===1?'1 reparto cerrado':sinRend+' repartos cerrados'} con la rendición vacía en Gescom (sin ejecutar): sus transferencias no figuran en el Control`);
-    if (usaBanco && banco) avisos.push('Transferencias tomadas de los extractos (el Control no tiene ese día)');
+    if (enExtr) avisos.push(`Transferencias = créditos de los extractos cargados en Control de Transferencias${bancoExcl?` (sin $${f0(bancoExcl)} de efectivo depositado, cuentas propias, pases entre TP y RL y rechazos)`:''}`);
+    else if (usaBanco && banco) avisos.push('Transferencias tomadas de los extractos (el Control no tiene ese día)');
   }
-  return {caja,cajaVivo:cj.vivo,cajaItems:cj.items,transf,transfControl,tItems,conControl,sinRend,usaBanco,banco,bancoExcl,aj,est,real,usada,fuente,hayCaja,hayTransf,avisos};
+  return {caja,cajaVivo:cj.vivo,cajaItems:cj.items,transf,transfControl,tItems,conControl,enExtr,sinRend,usaBanco,banco,bancoExcl,aj,est,real,usada,fuente,hayCaja,hayTransf,avisos};
 }
 function totalVencido(k){
   let g=0,c=0; for (const [col,m] of Object.entries(vencidoMontos(k))) { const t=(E.columnas.find(x=>x.key===col)||{}).tipo; if (t==='cheque') c+=m; else g+=m; }
@@ -700,20 +712,23 @@ function detalleRec(f){
   const R=recaudacion(f), caja=R.cajaItems, bancos=E.bancos[f]||[], aj=E.ajustes[f]||[];
   let h=`<h3>Recaudación · ${fechaTxt(f)}</h3>
    <table><tr><td>💵 Caja Tesorería <span class="aviso">(${R.hayCaja?(R.cajaVivo?'planilla de caja, en vivo':'planilla de caja'):'sin datos de caja'})</span></td><td class="n">$ ${f2(R.caja)}</td></tr>
-   <tr><td>🔁 Transferencias <span class="aviso">(${R.conControl?'Control de Transferencias':R.usaBanco?'extractos bancarios':'sin datos'})</span></td><td class="n">$ ${f2(R.transf)}</td></tr>
+   <tr><td>🔁 Transferencias <span class="aviso">(${R.enExtr?'extractos cargados en Control de Transferencias':R.conControl?'Control de Transferencias, por reparto':R.usaBanco?'extractos bancarios':'sin datos'})</span></td><td class="n">$ ${f2(R.transf)}</td></tr>
    <tr><td><b>Recaudado real</b> = caja + transferencias</td><td class="n"><b>$ ${f2(R.real)}</b></td></tr>
    <tr><td>➕ Ajustes manuales</td><td class="n">$ ${f2(R.aj)}</td></tr>
    <tr><td>📈 Estimada</td><td class="n"><input id="rEst" type="text" value="${R.est?f2(R.est):''}" style="width:150px;text-align:right"></td></tr>
    <tr><td><b>Usada en el saldo</b></td><td class="n"><b>$ ${f2(R.usada)}</b></td></tr></table>`;
   if (R.avisos.length) h+=`<div class="aviso" style="color:#b4590f">⚠️ ${R.avisos.map(esc).join('<br>⚠️ ')}</div>`;
-  if (R.tItems.length){ h+=`<h4 style="margin:12px 0 4px">Control de Transferencias — por reparto</h4><table><tr><th>Ruta</th><th>Fletero</th><th class="n">Transf.</th><th class="n">Importe</th></tr>`;
+  if (R.tItems.length && !R.enExtr){ h+=`<h4 style="margin:12px 0 4px">Control de Transferencias — por reparto</h4><table><tr><th>Ruta</th><th>Fletero</th><th class="n">Transf.</th><th class="n">Importe</th></tr>`;
     R.tItems.forEach(t=>{ h+=`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td class="n">${t[3]}</td><td class="n">${f2(t[2])}</td></tr>`; });
     h+='</table>'; }
   if (bancos.length && !R.usaBanco){ h+=`<details><summary style="cursor:pointer;margin-top:10px">Extractos bancarios de ese día (referencia: no se suman, las transferencias salen del Control)</summary><table>`;
     bancos.forEach(g=>{ h+=`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td><td class="n">${g[3]}</td><td class="n">${f2(g[2])}</td></tr>`; }); h+='</table></details>'; }
-  if (bancos.length && R.usaBanco){ h+=`<h4 style="margin:12px 0 4px">Extractos bancarios (reemplazan al Control ese día) — tildá lo que es recaudación</h4><table><tr><th></th><th>Cuenta</th><th>Concepto</th><th class="n">Mov.</th><th class="n">Importe</th></tr>`;
+  if (bancos.length && R.usaBanco){ h+=`<h4 style="margin:12px 0 4px">${R.enExtr?'Extractos cargados en Control de Transferencias':'Extractos bancarios (reemplazan al Control ese día)'} — tildá lo que es recaudación</h4><table><tr><th></th><th>Cuenta</th><th>Concepto</th><th class="n">Mov.</th><th class="n">Importe</th></tr>`;
     bancos.forEach((g,i)=>{ h+=`<tr><td><input type="checkbox" data-g="${i}" ${grupoExcluido(f,g)?'':'checked'}></td><td>${esc(g[0])}</td><td>${esc(g[1])}</td><td class="n">${g[3]}</td><td class="n">${f2(g[2])}</td></tr>`; });
-    h+=`</table><div class="aviso">Los depósitos en efectivo vienen destildados: esa plata ya se contó al entrar a la caja (y sale de la caja como "DEPOSITO BANCARIO").</div>`; }
+    h+=`</table><div class="aviso">Los depósitos en efectivo vienen destildados: esa plata ya se contó al entrar a la caja (y sale de la caja como "DEPOSITO BANCARIO").${R.enExtr?' También las transferencias entre cuentas propias o entre Tienda Perfecta y Rambla, y los cheques rechazados: no son cobranza.':''}</div>`; }
+  if (R.enExtr && R.tItems.length){ h+=`<details><summary style="cursor:pointer;margin-top:10px">Lo que declararon los fleteros en las rendiciones (referencia: $ ${f2(R.transfControl)}, no se suma)</summary><table><tr><th>Ruta</th><th>Fletero</th><th class="n">Transf.</th><th class="n">Importe</th></tr>`;
+    R.tItems.forEach(t=>{ h+=`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td class="n">${t[3]}</td><td class="n">${f2(t[2])}</td></tr>`; });
+    h+='</table></details>'; }
   if (caja.length){ h+=`<details><summary style="cursor:pointer;margin-top:10px">Detalle caja (${caja.length} ingresos)</summary><table>`;
     caja.forEach(x=>{ h+=`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td class="n">${f2(x[2])}</td></tr>`; }); h+='</table></details>'; }
   h+=`<h4 style="margin:12px 0 4px">Ajustes</h4><div class="lista" id="rAjs">${aj.map(a=>`<div><span>${esc(a.nota||'Ajuste')}</span><span class="x">$ ${f2(a.monto)}</span><button data-del="${a.id}">✕</button></div>`).join('')||'<div>Sin ajustes</div>'}</div>

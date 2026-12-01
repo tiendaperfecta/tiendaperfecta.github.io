@@ -62,6 +62,12 @@ def main():
             a[0] += imp
             a[1] += n
         bancos[f] = [[cu, con, round(i, 2), n] for (cu, con), (i, n) in agg.items()]
+    # extractos cargados en Control de Transferencias: mandan en los dias que cubren
+    sys.path.insert(0, str(AQUI))
+    import flujo_extractos
+    b_ct, cob_ct = flujo_extractos.leer()
+    bancos.update(b_ct)
+    d["extractosCT"] = cob_ct
     d["bancos"] = bancos
     d["archivosBanco"] = b["archivos"]
     ahora = dt.datetime.now()
