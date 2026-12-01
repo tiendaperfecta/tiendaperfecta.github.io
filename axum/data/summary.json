@@ -1,8 +1,8 @@
 {
  "date": "2026-12-01",
- "totalNet": 3351486.88,
- "totalGross": 4055299.14,
- "orders": 37,
+ "totalNet": 4250956.21,
+ "totalGross": 5143657.01,
+ "orders": 41,
  "bySeller": [
   {
    "sellerId": "5",
@@ -19,8 +19,20 @@
   {
    "sellerId": "6",
    "name": "Camila Martinez",
-   "orders": 5,
-   "total": 354390.35
+   "orders": 6,
+   "total": 520533.38
+  },
+  {
+   "sellerId": "7",
+   "name": "Ramiro Rando",
+   "orders": 1,
+   "total": 429928.91
+  },
+  {
+   "sellerId": "12",
+   "name": "Agustin Pogorzelski",
+   "orders": 1,
+   "total": 408857.28
   },
   {
    "sellerId": "1",
@@ -31,8 +43,8 @@
   {
    "sellerId": "11",
    "name": "Melanie Larrama",
-   "orders": 1,
-   "total": 92500.07
+   "orders": 2,
+   "total": 175928.72
   },
   {
    "sellerId": "9",
@@ -62,8 +74,8 @@
  "byChannel": [
   {
    "channel": "TRADITIONAL TRADE_A",
-   "orders": 9,
-   "total": 2568457.55
+   "orders": 10,
+   "total": 2998386.46
   },
   {
    "channel": "TRADITIONAL TRADE_B",
@@ -71,19 +83,24 @@
    "total": 847104.75
   },
   {
+   "channel": "Mayorista_B",
+   "orders": 1,
+   "total": 408857.28
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 7,
+   "total": 403838.46
+  },
+  {
    "channel": "PROXIMITY_B",
    "orders": 1,
    "total": 296684.03
   },
   {
-   "channel": "TRADITIONAL TRADE_D",
-   "orders": 6,
-   "total": 237695.43
-  },
-  {
    "channel": "TRADITIONAL TRADE_C",
-   "orders": 2,
-   "total": 105357.38
+   "orders": 3,
+   "total": 188786.03
   },
   {
    "channel": "s/canal",
@@ -97,6 +114,18 @@
    "name": "DEHEZA SOCIEDAD ANONIMA INDUSTRIAL COMERCIAL FINAN (Autoservicio Tradicional_A)",
    "orders": 1,
    "total": 1607313.38
+  },
+  {
+   "clientId": "199",
+   "name": "ZHANG CHAOPING (Autoservicio Tradicional_A)",
+   "orders": 1,
+   "total": 429928.91
+  },
+  {
+   "clientId": "1042",
+   "name": "CREMONA SA (Mayoristas_B)",
+   "orders": 1,
+   "total": 408857.28
   },
   {
    "clientId": "192",
@@ -129,6 +158,12 @@
    "total": 176714.48
   },
   {
+   "clientId": "1915",
+   "name": "VELAZQUEZ VILMA GRACIELA (Almacen/Despensa_D)",
+   "orders": 1,
+   "total": 166143.03
+  },
+  {
    "clientId": "1954",
    "name": "PICCINI CARLOS JOSE (Almacen/Despensa_B)",
    "orders": 3,
@@ -159,6 +194,12 @@
    "total": 92500.07
   },
   {
+   "clientId": "1110",
+   "name": "RODRIGUEZ CRISTIAN JUAN ALBERT (Autoservicio Tradicional_C)",
+   "orders": 1,
+   "total": 83428.65
+  },
+  {
    "clientId": "188",
    "name": "VIRGINIA GABRIELA BROGGI (Almacen/Despensa_D)",
    "orders": 1,
@@ -187,30 +228,6 @@
    "name": "MARILE MARISA NOELIA (Kiosco/Maxikiosco_D)",
    "orders": 1,
    "total": 29571.4
-  },
-  {
-   "clientId": "3661",
-   "name": "MANUEL HORACIO MENDIOLA (Kiosco/Maxikiosco_D)",
-   "orders": 3,
-   "total": 26766.62
-  },
-  {
-   "clientId": "1379",
-   "name": "OSUNA SRL (Almacen/Despensa_A)",
-   "orders": 1,
-   "total": 6509.07
-  },
-  {
-   "clientId": "4701",
-   "name": "",
-   "orders": 1,
-   "total": 0.0
-  },
-  {
-   "clientId": "50014",
-   "name": "",
-   "orders": 1,
-   "total": 0.0
   }
  ]
 }
