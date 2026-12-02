@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compras Georgalos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: barra de parámetros arriba, fila de totales, tabla de reposición ordenable a ancho completo */
+[hidden]{display:none!important}
+:root{
+  --bg:#f5f4f1; --surface:#ffffff; --fg:#231a14; --muted:#6e625a; --line:#e3ddd6;
+  --accent:#7a3e1d; --accent-soft:#f3e6dc; --transit:#1f5f8b; --transit-bg:#e2eef7;
+  --ok:#2f7a4a; --warn:#b26b00; --crit:#b3261e; --ok-bg:#e3f2e8; --warn-bg:#fbefd9; --crit-bg:#fbe3e1;
+  --f-display:"Archivo",system-ui,sans-serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17130f; --surface:#211b16; --fg:#f1e9e2; --muted:#a99a8e; --line:#3a3029;
+  --accent:#e0a378; --accent-soft:#3a2a1f; --transit:#8cc3ea; --transit-bg:#172b3a;
+  --ok:#7fcf9a; --warn:#f0b65a; --crit:#f08a80; --ok-bg:#1d3326; --warn-bg:#3a2d14; --crit-bg:#3d1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17130f; --surface:#211b16; --fg:#f1e9e2; --muted:#a99a8e; --line:#3a3029;
+  --accent:#e0a378; --accent-soft:#3a2a1f; --transit:#8cc3ea; --transit-bg:#172b3a;
+  --ok:#7fcf9a; --warn:#f0b65a; --crit:#f08a80; --ok-bg:#1d3326; --warn-bg:#3a2d14; --crit-bg:#3d1c19; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45}
+.wrap{max-width:1400px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:22px}
+header{display:grid;gap:4px}
+.eyebrow{font:600 12px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(26px,4vw,36px)/1.1 var(--f-display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);max-width:85ch;margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctl{display:grid;gap:4px}
+.ctl label,.ctl .lbl{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ctl label.chk{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);font-weight:400}
+select,input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+input[type=number]{width:80px;font-family:var(--f-num)}
+.chk{display:flex;gap:6px;align-items:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px}
+.kpi.main{background:var(--accent-soft);border-color:transparent}
+.kpi.tr{background:var(--transit-bg);border-color:transparent}
+.kpi .v{font:700 24px var(--f-num);font-variant-numeric:tabular-nums}
+.kpi .k{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi .n{font-size:13px;color:var(--muted)}
+.tablebox{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1460px;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;user-select:none}
+th.l,td.l{text-align:left}
+th[aria-sort]{color:var(--accent)}
+td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:13px}
+td.sc{color:var(--fg)}
+td.sc.none{color:var(--muted);font-family:var(--f-body);font-size:12px}
+td.desc{white-space:normal;min-width:240px}
+td.desc small{color:var(--muted);font-family:var(--f-num);font-size:11px}
+td.used{font-weight:600}
+td.tr{color:var(--transit);font-weight:600}
+tr.zero td{color:var(--muted)}
+td.buy{font-weight:600;color:var(--accent)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.p-crit{background:var(--crit-bg);color:var(--crit)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-over{background:var(--accent-soft);color:var(--accent)} .p-none{color:var(--muted)}
+.p-tr{background:var(--transit-bg);color:var(--transit)}
+.emp,.tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.tag{border-color:var(--accent);color:var(--accent)}
+tfoot td{font-weight:700;border-top:2px solid var(--fg);border-bottom:0}
+.notes{color:var(--muted);font-size:13.5px;max-width:100ch;display:grid;gap:6px}
+.notes b{color:var(--fg)}
+.copy{font:600 13px var(--f-body);padding:7px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.copy:hover{background:var(--accent-soft)}
+.copy.xls{background:var(--accent);color:var(--surface)}
+.copy.xls:hover{background:var(--accent);opacity:.9}
+.copy:disabled{opacity:.5;cursor:default}
+#xlsmsg,#objMsg{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{font:600 15px var(--f-body);padding:10px 16px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs button:hover{color:var(--fg)}
+.tab{display:grid;gap:22px}
+h2{font:700 18px var(--f-display);margin:0}
+.bar{position:relative;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>span{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:99px}
+.bar>i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--transit)}
+.barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:8px}
+.obj-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px;align-items:start}
+.obj-tables>div{display:grid;gap:10px;min-width:0}
+.tablebox table.small{min-width:0}
+.kpi.over{background:var(--ok-bg);border-color:transparent}
+.kpi.over .v{color:var(--ok)}
+input#objTn{width:120px}
+.home{font-size:12px;color:var(--muted);text-decoration:none;justify-self:start}
+.home:hover{color:var(--fg);text-decoration:underline}
+</style>
+
+<div class="wrap">
+  <header>
+    <a class="home" href="../">← volver a Central web</a>
+    <div class="eyebrow">Proveedor 101 · Georgalos Hnos. S.A.I.C.A.</div>
+    <h1>Compras Georgalos</h1>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button type="button" role="tab" id="t-sug" aria-controls="tab-sug" aria-selected="true">Sugerido de compra</button>
+    <button type="button" role="tab" id="t-obj" aria-controls="tab-obj" aria-selected="false">Objetivo mensual</button>
+  </nav>
+
+  <section class="tab" id="tab-sug" role="tabpanel" aria-labelledby="t-sug">
+    <p class="sub"><span id="subDatos">Cargando los datos…</span> Objetivo: cubrir <b id="hdias">14</b> días <span id="htipo">corridos</span>. El costo sale del costo por bulto cargado en Gescom.</p>
+
+  <div class="controls">
+    <div class="ctl"><label for="dias">Días de stock</label><input type="number" id="dias" min="1" max="90" value="14"></div>
+    <div class="ctl"><label for="tipo">Contados como</label>
+      <select id="tipo"><option value="cor" selected>Días corridos</option><option value="hab">Días hábiles (lun a sáb)</option></select></div>
+    <div class="ctl"><label for="base">Venta diaria según</label>
+      <select id="base">
+        <option value="disp">Días con stock (corrige quiebres)</option>
+        <option value="max">La mayor entre 28 y 14 días</option>
+        <option value="28">Promedio 24 días hábiles</option>
+        <option value="14">Promedio últimos 12 días hábiles</option>
+      </select></div>
+    <div class="ctl"><label for="emp">Empresa</label>
+      <select id="emp"><option value="">Todas</option><option value="1">1 · Tienda Perfecta</option><option value="2">2 · Rambla</option></select></div>
+    <div class="ctl"><span class="lbl">Opciones</span>
+      <label class="chk"><input type="checkbox" id="bultos" checked> Redondear a bultos cerrados</label>
+      <label class="chk"><input type="checkbox" id="solo" checked> Sólo artículos a pedir</label></div>
+    <div class="actions">
+      <span id="xlsmsg" aria-live="polite"></span>
+      <button class="copy xls" id="xls" type="button" hidden>Exportar a Excel</button>
+      <button class="copy" id="copy" type="button">Copiar pedido</button>
+    </div>
+  </div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+      <tfoot><tr id="tfoot"></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="notes">
+    <div><b>Código de Georgalos.</b> Sale de la lista de precios de la nota Hermes (septiembre 2026). Cada código se cruzó con el de Gescom y se verificó que el costo por bulto coincidiera con esa lista. Los artículos que no están en esa lista (budines, turrones, almendras, línea de Pascua) quedan "sin código".</div>
+    <div><b>Kilos.</b> Peso bruto por caja de la planilla de datos logísticos de Georgalos 2026, pasado a kilos por bulto de Gescom y multiplicado por las unidades a pedir. Lenguetazo y Balde Mantecol usan el peso neto, porque la planilla no trae el bruto. Los artículos que no están en la planilla (budines, turrones, almendras, conf. infantiles, pan dulce, línea HP) usan un peso neto estimado con los gramos de la descripción; en la tabla llevan un asterisco. En la planilla, Alfajores Mantecol, Toddy Alfajor Triple y Mantecol Oblea traen el peso en gramos en vez de kilos: se pasaron a kilos.</div>
+    <div><b>Unidades por bulto mal cargadas en Gescom.</b> Alfajor Mantecol simple (1012644) figura con 20 unidades por bulto y el triple (1012646) con 24; Georgalos dice 24 y 20. Las barras Flow Granola con Chocolate (2000), Almendras (2023) y Almendras con Piso de Chocolate (22024) figuran con 6 por bulto, pero el costo del bulto es el de un display de 20 barras: con 6, el costo por barra salía 3,3 veces más alto que el real. El tablero usa 24, 20 y 20; conviene corregirlo en Gescom.</div>
+    <div><b>Venta diaria.</b> Unidades vendidas (VEN, sin los reversos DEV-RE, las tres empresas) divididas por días hábiles. Con "Días con stock" se divide sólo por los días hábiles en que el artículo estuvo disponible: desde su primera venta del período hasta ayer si tiene stock, o hasta su última venta si está en cero, con un mínimo de 6 días. Con días corridos, 14 días equivalen a 12 días hábiles de venta. Los códigos recodificados (2376, 2645, 2528, 2524, 2828) suman su venta en el código nuevo.</div>
+    <div><b>Clientes que no cuentan en la venta.</b> <span id="excl"></span>. Son pedidos atados a un remito, no venta de todos los días: sumados inflarían la necesidad.</div>
+    <div><b>Pedidos pendientes.</b> El sugerido no descuenta lo que ya se le pidió a Georgalos y todavía no llegó: revisalo antes de pasar el pedido.</div>
+    <div><b>Actualización.</b> Los datos se actualizan solos de lunes a sábado a media mañana y a la tarde: stock y remitos de Gescom, venta de la base propia.</div>
+  </div>
+  </section>
+
+  <section class="tab" id="tab-obj" role="tabpanel" aria-labelledby="t-obj" hidden>
+    <p class="sub">Toneladas de Georgalos recibidas en el mes contra el objetivo de compra. Cuenta la mercadería que ingresó con remito dentro del mes, aunque se haya pedido el mes anterior. Remitos de Gescom al <span id="recAl"></span>.</p>
+
+    <div class="controls">
+      <div class="ctl"><label for="objMes">Mes</label><select id="objMes"></select></div>
+      <div class="ctl"><label for="objTn">Objetivo del mes (toneladas)</label><input type="number" id="objTn" min="0" step="0.1" inputmode="decimal" placeholder="Ej. 9,5"></div>
+      <div class="actions">
+        <span id="objMsg" aria-live="polite"></span>
+        <button class="copy xls" id="objSave" type="button">Guardar objetivo</button>
+      </div>
+    </div>
+
+    <section class="kpis" id="objKpis"></section>
+
+    <div>
+      <div class="bar" id="objBar" role="img"><span></span><i hidden></i></div>
+      <div class="barlbl" id="objBarLbl"></div>
+    </div>
+
+    <div class="obj-tables">
+      <div>
+        <h2>Remitos recibidos en el mes</h2>
+        <div class="tablebox"><table class="small">
+          <thead><tr><th class="l">Fecha</th><th class="l">Remito</th><th>Artículos</th><th>Kg</th><th>Importe sin IVA</th></tr></thead>
+          <tbody id="remBody"></tbody><tfoot><tr id="remFoot"></tr></tfoot>
+        </table></div>
+      </div>
+      <div>
+        <h2>Por artículo</h2>
+        <div class="tablebox"><table class="small">
+          <thead><tr><th class="l">Cód. Gescom</th><th class="l">Artículo</th><th>Bultos</th><th>Kg</th><th>% del mes</th></tr></thead>
+          <tbody id="artBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div><b>Qué cuenta como recibido.</b> Los remitos de ingreso de Georgalos (REMI-I, y desde el 17/11 también los REMI que se cargan contra cada factura) cargados en Gescom dentro del mes, por su fecha de carga, que coincide con el día en que llegó la mercadería. Las facturas no se suman porque repiten cada remito, y las notas de crédito y facturas de ajuste no traen mercadería.</div>
+      <div><b>Kilos.</b> Bultos recibidos por el peso bruto por bulto de la planilla de datos logísticos de Georgalos, el mismo que usa el sugerido de compra.</div>
+      <div><b>Objetivo.</b> Lo fija la central para cada mes. Los días hábiles que quedan cuentan de lunes a sábado, sin feriados.</div>
+      <div><b>Actualización.</b> Los remitos se traen de Gescom en cada actualización, de lunes a sábado; lo recibido después del <span id="recAl2"></span> todavía no figura.</div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module">
+// Datos que arma todos los días tools/compras_georgalos.py (ver compras-georgalos/tablas.json)
+let DATA;
+try{DATA=await (await fetch("datos.json?v="+Date.now(),{cache:"no-store"})).json()}
+catch(e){document.getElementById("subDatos").textContent="No se pudieron cargar los datos. Probá recargar la página.";throw e}
+// [codigo, empresa, descripcion, costoBulto, unidadesPorBulto, stock, venta 28 días, venta 14 días, clientes, primera venta, última venta, recodificado]
+const D=DATA.articulos;
+// [fecha carga, nro remito, fecha comprobante, comentario, [[cod Gescom, bultos, unidad, kg, importe sin IVA], ...], tipo]
+const REC=DATA.remitos;
+const REC_AL=DATA.stock.slice(8,10)+"/"+DATA.stock.slice(5,7)+"/"+DATA.stock.slice(0,4);
+const SC=DATA.codigoGeorgalos, TR={}, UPB_FIX=DATA.upbFix, KG=DATA.kilos;
+const KG_TXT={b:"bruto",n:"neto",e:"estimado"};
+
+// Días hábiles (lunes a sábado) entre dos fechas "AAAA-MM-DD", ambas incluidas
+function habiles(a,b){let n=0;const d=new Date(a+"T12:00:00Z"),e=new Date(b+"T12:00:00Z");
+  for(;d<=e;d.setUTCDate(d.getUTCDate()+1))if(d.getUTCDay()!==0)n++;return n}
+const P=DATA.periodo, H28=habiles(P.desde28,P.fin), H14=habiles(P.desde14,P.fin), FIN=P.fin, MIN_DIAS=6;
+const dm=s=>s.slice(8,10)+"/"+s.slice(5,7);
+document.getElementById("subDatos").textContent=`Stock de hoy ${REC_AL} a las ${DATA.stock.slice(11,16)} (depósitos 0 y 10, sin lo reservado), con los remitos de Georgalos cargados hasta ese momento. Venta del ${dm(P.desde28)} al ${dm(P.fin)}: ${H28} días hábiles de lunes a sábado.`;
+document.getElementById("excl").textContent=Object.entries(DATA.excluidos).map(([c,m])=>`Cliente ${c}, ${m}`).join(". ")||"Ninguno";
+
+const $=id=>document.getElementById(id);
+const money=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const mill=n=>"$ "+(n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1,minimumFractionDigits:1})+" M";
+const int=n=>Math.round(n).toLocaleString("es-AR");
+const dec=n=>n.toLocaleString("es-AR",{maximumFractionDigits:1,minimumFractionDigits:1});
+const dec2=n=>n.toLocaleString("es-AR",{maximumFractionDigits:2,minimumFractionDigits:2});
+const COLS=[
+ ["cod","Cód. Gescom","l"],["sc","Cód. Georgalos","l"],["desc","Artículo","l"],["stock","Stock u."],["tr","Pendiente u."],["d28","Vta/día 24 háb."],["d14","Vta/día 12 háb."],["ddisp","Vta/día c/stock"],
+ ["cob","Cobertura"],["estado","Estado","l"],["nec","Necesidad u."],["bul","Bultos"],["uni","Unid. a pedir"],["kg","Kg pedido"],["cu","Costo u."],["costo","Costo reposición"]
+];
+const BASECOL={"28":"d28","14":"d14","disp":"ddisp"};
+let sortKey="costo",sortDir=-1;
+try{const s=JSON.parse(localStorage.getItem("geo-ctl3")||"{}");if(s.dias)$("dias").value=s.dias;if(s.base)$("base").value=s.base;if(s.tipo)$("tipo").value=s.tipo}catch(e){}
+
+function calc(){
+  const dias=Math.max(1,+$("dias").value||14), base=$("base").value, tipo=$("tipo").value, round=$("bultos").checked, emp=$("emp").value, useTr=false;
+  $("hdias").textContent=dias; $("htipo").textContent=tipo==="hab"?"hábiles":"corridos";
+  try{localStorage.setItem("geo-ctl3",JSON.stringify({dias,base,tipo}))}catch(e){}
+  // Días corridos → hábiles equivalentes (6 de cada 7)
+  const diasHab=tipo==="hab"?dias:dias*6/7;
+  return D.filter(r=>!emp||r[1]===emp).map(([cod,e,desc,cb,upb,stock,u28,u14,cli,f1,f2,rec])=>{
+    const trCajas=TR[cod]||0, trU=trCajas*upb, trUsed=useTr?trU:0;
+    const d28=u28/H28,d14=u14/H14;
+    let ndisp=0,ddisp=0;
+    if(u28>0){ndisp=Math.min(H28,Math.max(MIN_DIAS,habiles(f1,(stock+trU)>0?FIN:f2)));ddisp=u28/ndisp}
+    const d=base==="28"?d28:base==="14"?d14:base==="disp"?ddisp:Math.max(d28,d14);
+    const nec=d*diasHab, disp=stock+trUsed, falt=Math.max(0,nec-disp), cu=cb/upb;
+    const bul=round?Math.ceil(falt/upb-1e-9):falt/upb, uni=round?bul*upb:Math.ceil(falt);
+    const costo=round?bul*cb:uni*cu, cobH=d>0?disp/d:Infinity, cob=tipo==="hab"?cobH:cobH*7/6;
+    let estado,cls;
+    if(d===0){estado=trU>0?"Sin venta, pendiente":disp>0?"Sin venta":"—";cls=trU>0?"p-tr":"p-none"}
+    else if(disp<=0){estado="Sin stock";cls="p-crit"}
+    else if(cob<dias*0.5){estado="Crítico";cls="p-crit"}
+    else if(cob<dias){estado="Bajo";cls="p-warn"}
+    else if(cob>dias*4){estado="Sobrestock";cls="p-over"}
+    else {estado="Cubierto";cls="p-ok"}
+    const kgB=KG[cod]?KG[cod][0]:0, kgTipo=KG[cod]?KG[cod][1]:"", kg=uni*kgB/upb;
+    return {cod,sc:SC[cod]||"",e,desc,cb,upb,stock,tr:trU,trCajas,u28,u14,d28,d14,ddisp,ndisp,d,nec,bul,uni,kgB,kgTipo,kg,cu,costo,cob,estado,cls,cli,rec:!!rec};
+  });
+}
+function render(){
+  const all=calc(); const rows=($("solo").checked?all.filter(r=>r.uni>0):all).slice();
+  rows.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(typeof x==="string")return x.localeCompare(y)*sortDir;
+    if(!isFinite(x))x=1e12;if(!isFinite(y))y=1e12;return (x-y)*sortDir});
+  const useTr=false;
+  const buy=all.filter(r=>r.uni>0), tot=buy.reduce((s,r)=>s+r.costo,0), bul=buy.reduce((s,r)=>s+r.bul,0);
+  const kgTot=buy.reduce((s,r)=>s+r.kg,0), kgEst=buy.filter(r=>r.kgTipo==="e").reduce((s,r)=>s+r.kg,0);
+  const quiebre=all.filter(r=>r.d>0&&r.stock+(useTr?r.tr:0)<=0).length, over=all.filter(r=>r.estado==="Sobrestock");
+  const overVal=over.reduce((s,r)=>s+Math.max(0,r.stock-r.nec)*r.cu,0), dias=+$("dias").value||14;
+  const trRows=all.filter(r=>r.trCajas>0), trCaj=trRows.reduce((s,r)=>s+r.trCajas,0), trVal=trRows.reduce((s,r)=>s+r.trCajas*r.cb,0);
+  const sinCod=buy.filter(r=>!r.sc).length;
+  $("kpis").innerHTML=`
+   <div class="kpi main"><span class="k">Pedido sugerido a costo (sin IVA)</span><span class="v">${money(tot)}</span><span class="n">Con IVA 21% estimado: ${money(tot*1.21)}</span></div>
+   <div class="kpi main"><span class="k">Peso del pedido</span><span class="v">${int(kgTot)} kg</span><span class="n">${kgEst?`${int(kgEst)} kg estimados por descripción`:"Todo con datos de Georgalos"} · ${money(kgTot?tot/kgTot:0)} por kg</span></div>
+   <div class="kpi"><span class="k">A pedir</span><span class="v">${int(bul)} bultos</span><span class="n">${buy.length} artículos · ${sinCod} sin código de Georgalos</span></div>
+   ${trRows.length?`<div class="kpi tr"><span class="k">Pendiente de entrega</span><span class="v">${int(trCaj)} cajas</span><span class="n">${trRows.length} artículos · ${mill(trVal)} sin IVA${useTr?"":" · no descontado"}</span></div>`:""}
+   <div class="kpi"><span class="k">Sin stock ni pendiente</span><span class="v" style="color:var(--crit)">${quiebre}</span><span class="n">artículos con venta en quiebre</span></div>
+   <div class="kpi"><span class="k">Sobrestock</span><span class="v">${money(overVal)}</span><span class="n">${over.length} artículos con más de ${int(dias*4)} días de stock</span></div>`;
+  const used=BASECOL[$("base").value];
+  $("thead").innerHTML=COLS.map(([k,t,c])=>`<th class="${c||""}" data-k="${k}" ${k===sortKey?`aria-sort="${sortDir>0?"ascending":"descending"}"`:""} tabindex="0">${t}${k===used?" ●":""}${k===sortKey?(sortDir>0?" ▲":" ▼"):""}</th>`).join("");
+  const cell=(k,v)=>`<td class="num${k===used?" used":""}">${v}</td>`;
+  $("tbody").innerHTML=rows.map(r=>`<tr class="${r.uni>0?"":"zero"}">
+   <td class="l num">${r.cod}</td>
+   <td class="l num sc${r.sc?"":" none"}">${r.sc||"sin código"}</td>
+   <td class="l desc">${r.desc} <span class="emp">${r.e==="1"?"TP":"Rambla"}</span>${r.rec?' <span class="tag">recodif.</span>':""}${UPB_FIX[r.cod]?` <span class="tag" title="${UPB_FIX[r.cod]}">x${r.upb} s/Georgalos</span>`:""}<br><small>bulto x${r.upb} · ${money(r.cb)} · ${r.kgB?`${dec2(r.kgB)} kg${r.kgTipo==="b"?"":" "+KG_TXT[r.kgTipo]}`:"sin peso"} · ${int(r.u28)} u. vendidas · ${r.cli} clientes${r.ndisp?` · ${r.ndisp} días c/stock`:""}</small></td>
+   <td class="num">${int(r.stock)}</td>
+   <td class="num tr">${r.tr?`${int(r.tr)}<br><small>${r.trCajas} cj</small>`:"—"}</td>
+   ${cell("d28",dec(r.d28))}${cell("d14",dec(r.d14))}${cell("ddisp",dec(r.ddisp))}
+   <td class="num">${isFinite(r.cob)?dec(r.cob)+" d":"—"}</td>
+   <td class="l"><span class="pill ${r.cls}">${r.estado}</span></td>
+   <td class="num">${int(r.nec)}</td><td class="num buy">${r.bul?int(r.bul):"—"}</td><td class="num">${r.uni?int(r.uni):"—"}</td>
+   <td class="num">${r.kg?dec(r.kg)+(r.kgTipo==="e"?"*":""):"—"}</td>
+   <td class="num">${money(r.cu)}</td><td class="num buy">${r.costo?money(r.costo):"—"}</td></tr>`).join("")
+   || `<tr><td colspan="15" class="l">No hay artículos para pedir con estos parámetros.</td></tr>`;
+  const vb=rows.reduce((s,r)=>s+r.bul,0),vu=rows.reduce((s,r)=>s+r.uni,0),vc=rows.reduce((s,r)=>s+r.costo,0),vt=rows.reduce((s,r)=>s+r.tr,0);
+  $("tfoot").innerHTML=`<td class="l" colspan="4">Total ${rows.length} artículos</td><td class="num">${int(vt)}</td><td colspan="6"></td><td class="num">${int(vb)}</td><td class="num">${int(vu)}</td><td class="num">${int(rows.reduce((s,r)=>s+r.kg,0))} kg</td><td></td><td class="num">${money(vc)}</td>`;
+}
+$("thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;
+  if(k===sortKey)sortDir=-sortDir;else{sortKey=k;sortDir=["cod","sc","desc","estado"].includes(k)?1:-1}render()});
+$("thead").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.click()});
+["dias","base","tipo","bultos","solo","emp"].forEach(id=>$(id).addEventListener("input",render));
+$("copy").addEventListener("click",()=>{
+  const rows=calc().filter(r=>r.uni>0).sort((a,b)=>b.costo-a.costo);
+  const txt="Cod Gescom\tCod Georgalos\tArticulo\tBultos\tUnidades\tKg\tCosto\n"+rows.map(r=>`${r.cod}\t${r.sc}\t${r.desc}\t${r.bul}\t${r.uni}\t${r.kg.toFixed(1).replace(".",",")}\t${Math.round(r.costo)}`).join("\n")
+    +`\n\t\tTOTAL\t${rows.reduce((s,r)=>s+r.bul,0)}\t${rows.reduce((s,r)=>s+r.uni,0)}\t${rows.reduce((s,r)=>s+r.kg,0).toFixed(1).replace(".",",")}\t${Math.round(rows.reduce((s,r)=>s+r.costo,0))}`;
+  const b=$("copy");
+  navigator.clipboard.writeText(txt).then(()=>{b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar pedido",1500)})
+   .catch(()=>{b.textContent="No se pudo copiar"});
+});
+render();
+
+// Exportar a Excel: hoja "Pedido" (sólo lo que hay que pedir), "Pendiente" (lo que falta de la nota Hermes) y "Detalle" (todo el surtido)
+(async()=>{
+  let dl=null;
+  try{dl=await window.claude?.use?.("downloads")}catch(e){}
+  if(typeof XLSX==="undefined")return;
+  const btn=$("xls"),msg=$("xlsmsg");btn.hidden=false;
+  btn.addEventListener("click",async()=>{
+    const dias=Math.max(1,+$("dias").value||14),base=$("base").selectedOptions[0].text,tipo=$("tipo").selectedOptions[0].text,emp=$("emp").selectedOptions[0].text;
+    const all=calc().sort((a,b)=>b.costo-a.costo), buy=all.filter(r=>r.uni>0);
+    const r2=n=>Math.round(n*100)/100, r1=n=>Math.round(n*10)/10, empN=r=>r.e==="1"?"Tienda Perfecta":"Rambla";
+    const pedidoHead=["Cód. Gescom","Cód. Georgalos","Artículo","Empresa","Unid. por bulto","Bultos","Unidades","Kg por bulto","Kg pedido","Costo bulto","Costo unitario","Costo reposición","Origen del peso"];
+    const pedido=[[`Pedido sugerido Georgalos · stock al ${REC_AL}`],
+      [`Días de stock: ${dias} (${tipo}) · Venta diaria según: ${base} · Empresa: ${emp} · Sin descontar pedidos pendientes · ${$("bultos").checked?"Redondeado a bultos":"Sin redondeo"}`],[],pedidoHead,
+      ...buy.map(r=>[r.cod,r.sc,r.desc,empN(r),r.upb,r.bul,r.uni,r.kgB||"",Math.round(r.kg*10)/10,r2(r.cb),r2(r.cu),r2(r.costo),KG_TXT[r.kgTipo]||"sin dato"])];
+    const n=pedido.length;
+    pedido.push(["","","Total sin IVA","","",{f:`SUM(F5:F${n})`},{f:`SUM(G5:G${n})`},"",{f:`SUM(I5:I${n})`},"","",{f:`SUM(L5:L${n})`}]);
+    pedido.push(["","","Total con IVA 21% (estimado)","","","","","","","","",{f:`L${n+1}*1.21`}]);
+    const trRows=all.filter(r=>r.trCajas>0).sort((a,b)=>b.trCajas*b.cb-a.trCajas*a.cb);
+    const tr=[["Pendiente de entrega"],[],["Cód. Gescom","Cód. Georgalos","Artículo","Cajas","Unidades","Costo bulto","Costo"],
+      ...trRows.map(r=>[r.cod,r.sc,r.desc,r.trCajas,r.tr,r2(r.cb),r2(r.trCajas*r.cb)])];
+    const m=tr.length; tr.push(["","","Total",{f:`SUM(D4:D${m})`},{f:`SUM(E4:E${m})`},"",{f:`SUM(G4:G${m})`}]);
+    const detHead=["Cód. Gescom","Cód. Georgalos","Artículo","Empresa","Recodificado","Stock unidades","Pendiente unidades",`Venta ${dm(P.desde28)}-${dm(P.fin)}`,`Venta ${dm(P.desde14)}-${dm(P.fin)}`,"Vta/día 24 háb.","Vta/día 12 háb.","Días hábiles con stock","Vta/día con stock","Vta/día usada","Cobertura días","Estado","Necesidad unidades","Bultos","Unidades a pedir","Kg por bulto","Kg pedido","Costo unitario","Costo reposición","Clientes","Origen del peso"];
+    const det=[detHead,...all.map(r=>[r.cod,r.sc,r.desc,empN(r),r.rec?"Sí":"",r.stock,r.tr,r.u28,r.u14,r1(r.d28),r1(r.d14),r.ndisp||"",r1(r.ddisp),r1(r.d),isFinite(r.cob)?r1(r.cob):"",r.estado,Math.round(r.nec),r.bul,r.uni,r.kgB||"",Math.round(r.kg*10)/10,r2(r.cu),r2(r.costo),r.cli,KG_TXT[r.kgTipo]||"sin dato"])];
+    const wb=XLSX.utils.book_new(), fm="#,##0.00";
+    // Códigos como texto, para que Excel no convierta los EAN largos a notación científica
+    const txt=(ws,cols,from,to)=>{for(let i=from;i<=to;i++)cols.forEach(c=>{const x=ws[c+i];if(x&&x.v!==""){x.t="s";x.v=String(x.v)}})};
+    const s1=XLSX.utils.aoa_to_sheet(pedido);s1["!cols"]=[{wch:11},{wch:16},{wch:44},{wch:15},{wch:9},{wch:8},{wch:10},{wch:10},{wch:11},{wch:13},{wch:13},{wch:16},{wch:12}];
+    for(let i=5;i<=n+2;i++){["J","K","L"].forEach(c=>{const x=s1[c+i];if(x)x.z=fm});["H","I"].forEach(c=>{const x=s1[c+i];if(x)x.z="#,##0.0"})}txt(s1,["A","B"],5,n);
+    const s3=XLSX.utils.aoa_to_sheet(tr);s3["!cols"]=[{wch:11},{wch:16},{wch:44},{wch:8},{wch:10},{wch:13},{wch:16}];
+    for(let i=4;i<=m+1;i++)["F","G"].forEach(c=>{const x=s3[c+i];if(x)x.z=fm});txt(s3,["A","B"],4,m);
+    const s2=XLSX.utils.aoa_to_sheet(det);s2["!cols"]=[{wch:11},{wch:16},{wch:44},{wch:15},...Array(18).fill({wch:12})];
+    for(let i=2;i<=det.length;i++)["V","W"].forEach(c=>{const x=s2[c+i];if(x)x.z=fm});txt(s2,["A","B"],2,det.length);
+    s2["!autofilter"]={ref:`A1:Y${det.length}`};
+    XLSX.utils.book_append_sheet(wb,s1,"Pedido");if(trRows.length)XLSX.utils.book_append_sheet(wb,s3,"Pendiente");XLSX.utils.book_append_sheet(wb,s2,"Detalle");
+    const data=XLSX.write(wb,{bookType:"xlsx",type:"array"});
+    btn.disabled=true;msg.textContent="";
+    const filename=`Sugerido Georgalos ${dias} dias ${DATA.stock.slice(0,10)}.xlsx`;
+    // Fuera de claude.ai no hay capacidad de descargas: el navegador baja el archivo directo
+    if(!dl){XLSX.writeFile(wb,filename);btn.disabled=false;msg.textContent="Descargado";setTimeout(()=>{msg.textContent=""},3000);return}
+    try{await dl.save({filename,data});msg.textContent="Descargado"}
+    catch(e){const c=e&&e.code;
+      if(c==="declined")msg.textContent="";
+      else if(c==="rate_limited")msg.textContent="Esperá un momento y probá de nuevo";
+      else{msg.textContent="La descarga no está disponible acá";btn.hidden=true}}
+    finally{btn.disabled=false;setTimeout(()=>{msg.textContent=""},3000)}
+  });
+})();
+
+// ── Objetivo mensual: toneladas recibidas (remitos) contra el objetivo guardado en la base del tablero ──
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+// Nombres de artículos recibidos que no figuran en D (sin stock libre ni venta en el período)
+const DESC=Object.assign({},DATA.desc);D.forEach(r=>{DESC[r[0]]=r[2]});
+const recAlISO=REC_AL.split("/").reverse().join("-");
+const OBJ={};let objDb=null,objDirty=false;
+$("recAl").textContent=REC_AL;$("recAl2").textContent=REC_AL;
+(function(){ // meses con remitos, el mes de los datos y el siguiente
+  const set=new Set(REC.map(r=>r[0].slice(0,7))),m=recAlISO.slice(0,7);set.add(m);
+  const [y,mm]=m.split("-").map(Number);set.add(mm===12?`${y+1}-01`:`${y}-${String(mm+1).padStart(2,"0")}`);
+  $("objMes").innerHTML=[...set].sort().reverse().map(k=>`<option value="${k}">${MESES[+k.slice(5)-1]} ${k.slice(0,4)}</option>`).join("");
+  $("objMes").value=m;
+})();
+// Días hábiles (lunes a sábado) que quedan del mes, desde mañana
+function habRestantes(mes){
+  const [y,m]=mes.split("-").map(Number),hoy=new Date(),fin=new Date(y,m,0),man=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+1);
+  let d=new Date(y,m-1,1);if(man>d)d=man;let n=0;for(;d<=fin;d.setDate(d.getDate()+1))if(d.getDay()!==0)n++;return n}
+const tn=kg=>(kg/1000).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fec=s=>s.slice(8,10)+"/"+s.slice(5,7);
+function renderObj(){
+  const mes=$("objMes").value,mesN=MESES[+mes.slice(5)-1],rem=REC.filter(r=>r[0].startsWith(mes));
+  const kgR=r=>r[4].reduce((a,i)=>a+i[3],0),impR=r=>r[4].reduce((a,i)=>a+i[4],0);
+  const kgRec=rem.reduce((s,r)=>s+kgR(r),0),impRec=rem.reduce((s,r)=>s+impR(r),0);
+  const obj=OBJ[mes],objKg=obj!=null?obj*1000:null;
+  if(!objDirty&&document.activeElement!==$("objTn"))$("objTn").value=obj!=null?obj:"";
+  const sug=calc().filter(r=>r.uni>0).reduce((s,r)=>s+r.kg,0),dh=habRestantes(mes),cerrado=dh===0;
+  let k=`<div class="kpi main"><span class="k">Objetivo de ${mesN}</span><span class="v">${obj!=null?tn(objKg)+" t":"Sin cargar"}</span><span class="n">${obj!=null?int(objKg)+" kg":"Cargalo arriba y tocá Guardar objetivo"}</span></div>
+   <div class="kpi"><span class="k">Recibido en el mes</span><span class="v">${tn(kgRec)} t</span><span class="n">${rem.length} remito${rem.length===1?"":"s"} · ${money(impRec)} sin IVA${objKg?` · ${int(kgRec/objKg*100)}% del objetivo`:""}</span></div>`;
+  if(objKg!=null){const rest=objKg-kgRec;
+    k+=rest>0?`<div class="kpi"><span class="k">Falta para el objetivo</span><span class="v" style="color:var(--accent)">${tn(rest)} t</span><span class="n">${cerrado?"Mes cerrado":`${dh} días hábiles · ${tn(rest/dh)} t por día hábil`}</span></div>`
+      :`<div class="kpi over"><span class="k">Objetivo cumplido</span><span class="v">+${tn(-rest)} t</span><span class="n">por encima del objetivo</span></div>`;
+    if(!cerrado&&rest>0)k+=`<div class="kpi tr"><span class="k">Si entra el sugerido de hoy</span><span class="v">${tn(sug)} t</span><span class="n">${sug>=rest?`Cubre lo que falta y suma ${tn(sug-rest)} t más`:`Seguirían faltando ${tn(rest-sug)} t`}</span></div>`;
+  }else if(!cerrado)k+=`<div class="kpi tr"><span class="k">Sugerido de compra de hoy</span><span class="v">${tn(sug)} t</span><span class="n">Pestaña Sugerido de compra</span></div>`;
+  $("objKpis").innerHTML=k;
+  const bar=$("objBar"),fill=bar.querySelector("span"),mk=bar.querySelector("i");
+  if(objKg){const p=Math.min(kgRec/objKg,1),ps=Math.min((kgRec+sug)/objKg,1);
+    fill.style.width=(p*100)+"%";mk.hidden=cerrado||kgRec>=objKg;mk.style.left=`calc(${ps*100}% - 1px)`;
+    bar.setAttribute("aria-label",`Recibido ${tn(kgRec)} de ${tn(objKg)} toneladas`);
+    $("objBarLbl").innerHTML=`<span>Recibido ${tn(kgRec)} t · ${int(kgRec/objKg*100)}%</span>${mk.hidden?"":`<span style="color:var(--transit)">| con el sugerido: ${tn(kgRec+sug)} t</span>`}<span>Objetivo ${tn(objKg)} t</span>`;
+  }else{fill.style.width="0";mk.hidden=true;bar.setAttribute("aria-label","Sin objetivo cargado");$("objBarLbl").innerHTML=`<span>Recibido ${tn(kgRec)} t</span><span>Cargá el objetivo para ver el avance</span>`}
+  $("remBody").innerHTML=rem.length?rem.slice().reverse().map(r=>`<tr><td class="l num">${fec(r[0])}</td><td class="l">${r[5]||(r[1]>99999?"REMI":"REMI-I")} ${r[1]}${r[3]?`<br><small style="color:var(--muted)">${r[3]}</small>`:""}</td><td class="num">${r[4].length}</td><td class="num">${int(kgR(r))}</td><td class="num">${money(impR(r))}</td></tr>`).join("")
+    :`<tr><td colspan="5" class="l" style="white-space:normal;color:var(--muted)">No hay remitos de Georgalos cargados en ${mesN} al ${REC_AL}.</td></tr>`;
+  $("remFoot").innerHTML=rem.length?`<td class="l" colspan="2">Total ${rem.length} remito${rem.length===1?"":"s"}</td><td class="num">${rem.reduce((s,r)=>s+r[4].length,0)}</td><td class="num">${int(kgRec)}</td><td class="num">${money(impRec)}</td>`:"";
+  const A={};rem.forEach(r=>r[4].forEach(([cod,cant,uni,kg])=>{const a=A[cod]||(A[cod]={cod,b:0,kg:0});a.b+=cant;a.kg+=kg}));
+  const arts=Object.values(A).sort((a,b)=>b.kg-a.kg);
+  $("artBody").innerHTML=arts.length?arts.map(a=>`<tr><td class="l num">${a.cod}</td><td class="l desc">${DESC[a.cod]||"—"}</td><td class="num">${int(a.b)}</td><td class="num">${int(a.kg)}</td><td class="num">${dec(a.kg/kgRec*100)}%</td></tr>`).join("")
+    :`<tr><td colspan="5" class="l" style="color:var(--muted)">Sin artículos recibidos.</td></tr>`;
+}
+$("objMes").addEventListener("change",()=>{objDirty=false;$("objMsg").textContent="";renderObj()});
+$("objTn").addEventListener("input",()=>{objDirty=true});
+["dias","base","tipo","bultos","solo","emp"].forEach(id=>$(id).addEventListener("input",()=>{if(!$("tab-obj").hidden)renderObj()}));
+$("objSave").addEventListener("click",async()=>{
+  const msg=$("objMsg"),btn=$("objSave");if(!objDb)return;
+  const mes=$("objMes").value,raw=String($("objTn").value).replace(",",".").trim(),v=raw===""?null:Number(raw);
+  if(v!==null&&(!isFinite(v)||v<0)){msg.textContent="Ingresá las toneladas como número, por ejemplo 9,5.";return}
+  btn.disabled=true;msg.textContent="Guardando…";
+  try{const ref=objDb.doc("objetivos/"+mes);
+    if(v===null){await ref.delete();delete OBJ[mes]}
+    else{const t=Math.round(v*1000)/1000;await ref.set({toneladas:t,actualizado:new Date().toISOString()});OBJ[mes]=t}
+    objDirty=false;msg.textContent=v===null?"Objetivo borrado":"Objetivo guardado";
+  }catch(e){const c=e&&e.code;
+    msg.textContent=c==="invalid_argument"?"No tenés permiso para cambiar el objetivo; pedile acceso de edición al dueño del tablero."
+      :c==="unavailable"||c==="resource_exhausted"?"No se pudo guardar. Probá de nuevo en un momento.":"No se pudo guardar el objetivo."}
+  finally{btn.disabled=false;renderObj()}
+});
+(async()=>{
+  let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+  // En la central no hay base de claude.ai: el objetivo viene de datos.json (tablas.json), sólo lectura
+  if(!db){Object.assign(OBJ,DATA.objetivos);renderObj();
+    $("objTn").disabled=true;$("objSave").hidden=true;$("objMsg").textContent="El objetivo de cada mes lo fija la central.";return}
+  objDb=db;
+  db.collection("objetivos").onSnapshot(s=>{for(const k in OBJ)delete OBJ[k];
+    s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.toneladas==="number")OBJ[d.id]=v.toneladas});renderObj()},
+    ()=>{$("objMsg").textContent="No se pudo leer el objetivo guardado."});
+})();
+function showTab(id){const o=id==="obj";$("tab-sug").hidden=o;$("tab-obj").hidden=!o;
+  $("t-sug").setAttribute("aria-selected",String(!o));$("t-obj").setAttribute("aria-selected",String(o));
+  if(o)renderObj();try{localStorage.setItem("geo-tab",id)}catch(e){}}
+$("t-sug").addEventListener("click",()=>showTab("sug"));$("t-obj").addEventListener("click",()=>showTab("obj"));
+let tab0="sug";try{tab0=localStorage.getItem("geo-tab")||"sug"}catch(e){}if(location.hash==="#objetivo")tab0="obj";showTab(tab0);
+</script>
+
+</html>
