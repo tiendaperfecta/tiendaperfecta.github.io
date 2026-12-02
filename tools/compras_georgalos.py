@@ -204,6 +204,12 @@ def main():
                    "cb": a.get("precioCosto") or 0, "upbGescom": upb, "upb": upb_real.get(k, upb),
                    "iva": a.get("codigoAlicuotaIva")}
     print("articulos Georgalos: %d" % len(arts))
+    # Kilos por bulto: los de la planilla y, si no estan, estimados por los gramos de la descripcion
+    for k, a in arts.items():
+        if k not in kilos:
+            e = kilos_estimados(a["desc"], a["upb"])
+            if e:
+                kilos[k] = [e, "e"]
 
     # Venta de los ultimos 28 dias
     venta = {}
@@ -260,10 +266,6 @@ def main():
         a = arts.get(k) or {}
         if k in kilos:
             kg_out[k] = kilos[k]
-        elif a:
-            e = kilos_estimados(a["desc"], a["upb"])
-            if e:
-                kg_out[k] = [e, "e"]
         if k in sc:
             sc_out[k] = sc[k]
         if a and a["upb"] != a["upbGescom"]:
