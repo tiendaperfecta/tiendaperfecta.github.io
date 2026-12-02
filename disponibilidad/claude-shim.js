@@ -3,8 +3,7 @@
    de sólo lectura que lee las fotos de datos/*.json que sube publicar-github.ps1. */
 (function () {
   if (window.claude) return;
-  // Copia en la Central (tiendaperfecta.github.io/disponibilidad): los datos se leen de la web de
-  // Mariano, que es la que los actualiza (tarea recibido-pepsico, lunes a sábado 8:00 y 14:00).
+  // Copia en la central: los datos se leen de la web de Mariano, que es la que los actualiza.
   var DATOS = 'https://marianozeballos-tp.github.io/panel-pepsico/datos/';
   var cargar = function (n) {
     return fetch(DATOS + n + '.json?v=' + Date.now()).then(function (r) {
@@ -55,7 +54,7 @@
     if (!aviso) return;
     var cuando = '';
     try { cuando = generado ? ' (datos al ' + new Date(generado).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ')' : ''; } catch (e) { /* nada */ }
-    aviso.textContent = 'Copia de sólo lectura' + cuando + '. El pedido se calcula con 14 días de stock y entrega en el día. El objetivo, la lista de artículos activos y los camiones en camino se cargan desde el panel en claude.ai.';
+    aviso.textContent = 'Copia de sólo lectura' + cuando + '. El pedido se calcula con 14 días de stock y entrega en el día. El objetivo, la lista de artículos activos, los camiones en camino y los negados se cargan desde el panel en claude.ai.';
   }
   document.addEventListener('DOMContentLoaded', function () {
     ['p-cob', 'p-plazo', 'p-desc', 'p-reset'].forEach(function (id) { var e = document.getElementById(id); if (e) e.disabled = true; });

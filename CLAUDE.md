@@ -9,9 +9,9 @@ repo. Cada panel es una carpeta con su propio `index.html`.
 | `ctacte/` | Cuenta corriente | `ctacte-data.yml` (8, 10, 12, 14, 16 hs) |
 | `axum/` | Axum | `axum-data.yml` (cada hora, 8–20) |
 | `georgalos/` | Georgalos | `georgalos-data.yml` (cada hora) |
-| `pedidos/` | Pedidos | en vivo desde la web de Mariano, no guarda datos |
+| `pedidos/` | Pedidos | en vivo desde la web de Mariano, no guarda datos. La página la copia `mariano-copia.yml` |
 | `flujo/` | Flujo de caja | `flujo-vivo.yml` + tarea de Windows 09:00 |
-| `disponibilidad/` | Disponibilidad | en vivo, no guarda datos |
+| `disponibilidad/` | Panel PepsiCo | en vivo desde la web de Mariano, no guarda datos. `mariano-copia.yml` (cada 30 min, 8 a 21 h, lun–sáb) copia sus páginas cuando las cambia, con `tools/copiar-mariano.py`: no editar a mano `disponibilidad/` ni `pedidos/index.html`, se ajusta ese script |
 | `auditoria-2026/` | Auditoría | — |
 | `libros-iva/` | Libros de IVA | `libros-iva-data.yml` (cada 15 min de 8 a 21 h, lun–sáb; GitHub descarta muchas): copia cifrada de la web de Mariano (`marianozeballos-tp/libros-iva`) con el secret `LIBROS_IVA_CLAVE`. A mano o para cambiar la clave: `tools/cifrar-libros-iva.ps1` |
 

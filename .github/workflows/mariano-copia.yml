@@ -1,0 +1,77 @@
+name: Copia de las paginas de Mariano
+
+# Mantiene al dia disponibilidad/ (Panel PepsiCo) y pedidos/ (Seguimiento de pedidos), que son
+# copias de la web de Mariano (repo publico marianozeballos-tp/panel-pepsico). Los datos ya se leen
+# al momento de su web; esto trae los cambios de las paginas mismas (pestañas, columnas, textos).
+# Solo copia y commitea si Mariano publico una version nueva: compara el sha de sus tres archivos
+# con disponibilidad/origen.txt, asi las corridas sin cambios duran segundos.
+on:
+  schedule:
+    # Cada 30 min de 08:17 a 20:47 hora argentina, lunes a sabado. El cron gratis descarta
+    # muchas corridas (ver libros-iva-data.yml): se piden varias, lejos de la hora en punto.
+    - cron: "17,47 11-23 * * 1-6"
+  workflow_dispatch: {}   # permite correrlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mariano-copia
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Ver si Mariano publico una version nueva
+        id: origen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api 'repos/marianozeballos-tp/panel-pepsico/git/trees/main?recursive=1' \
+            --jq '.tree[] | select(.path=="index.html" or .path=="claude-shim.js" or .path=="pedidos/index.html") | "\(.path) \(.sha)"' \
+            | sort > "$RUNNER_TEMP/origen.txt"
+          if [ "$(wc -l < "$RUNNER_TEMP/origen.txt")" -ne 3 ]; then
+            echo "::error title=Copia de Mariano::No estan los tres archivos en marianozeballos-tp/panel-pepsico:"
+            cat "$RUNNER_TEMP/origen.txt"
+            exit 1
+          fi
+          if cmp -s "$RUNNER_TEMP/origen.txt" disponibilidad/origen.txt; then
+            echo "Sin cambios: la central ya tiene la version de Mariano."
+            echo "nuevo=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version nueva de Mariano:"; cat "$RUNNER_TEMP/origen.txt"
+            echo "nuevo=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Copiar las paginas
+        if: steps.origen.outputs.nuevo == 'true'
+        run: |
+          git clone -q --depth 1 https://github.com/marianozeballos-tp/panel-pepsico.git "$RUNNER_TEMP/mariano"
+          python3 tools/copiar-mariano.py "$RUNNER_TEMP/mariano"
+
+      - name: Commit si cambio
+        if: steps.origen.outputs.nuevo == 'true'
+        run: |
+          git config user.name  "mariano-copia-bot"
+          git config user.email "mariano-copia-bot@users.noreply.github.com"
+          git add disponibilidad/index.html disponibilidad/claude-shim.js disponibilidad/origen.txt pedidos/index.html
+          if git diff --cached --quiet; then
+            echo "Sin cambios en las paginas."
+            exit 0
+          fi
+          git commit -m "Panel PepsiCo y Seguimiento de pedidos quedan iguales a la ultima version de Mariano"
+          # Los otros robots commitean seguido: si llegan antes, rebasamos.
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push rechazado, reintento $i tras rebase..."
+            git pull --rebase origin "${GITHUB_REF_NAME}" || exit 1
+            sleep 5
+          done
+          echo "::error title=Copia de Mariano::No se pudo pushear tras 3 intentos."
+          exit 1
