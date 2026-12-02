@@ -1,8 +1,8 @@
 {
- "_nota": "Pep Vouchers de Tienda Perfecta sacados de Gescom (renglones con descuento 100% marcados PV_, por fecha de entrega; monto a costo). Agosto y septiembre de la base propia, octubre y noviembre del export extendido de Gescom. Un cliente puede usar varios combos, por eso la suma por combo supera el total.",
+ "_nota": "Pep Vouchers de Tienda Perfecta sacados de Gescom (renglones con descuento 100% marcados PV_, por fecha de entrega; monto a costo). Agosto y septiembre de la base propia, octubre, noviembre y diciembre del export extendido de Gescom. Un cliente puede usar varios combos, por eso la suma por combo supera el total.",
  "fuente": "Gescom - Detallado de ventas extendido (dealIds PV_)",
- "hasta": "2026-11-30",
- "extraido": "2026-11-30 23:23",
+ "hasta": "2026-12-01",
+ "extraido": "2026-12-01 22:19",
  "meses": [
   {
    "mes": "2026-08",
@@ -30,12 +30,24 @@
    "clientes": 181,
    "kg": 98.9,
    "monto": 2057358,
+   "parcial": false
+  },
+  {
+   "mes": "2026-12",
+   "clientes": 19,
+   "kg": 12.3,
+   "monto": 220312,
    "parcial": true
   }
  ],
  "vendedores": [
   {
    "n": "Agustin Pogorzelski",
+   "2026-12": {
+    "clientes": 2,
+    "kg": 1.0,
+    "monto": 22640
+   },
    "2026-11": {
     "clientes": 5,
     "kg": 5.8,
@@ -54,15 +66,15 @@
     "kg": 3,
     "monto": 67739
    },
-   "2026-11": {
-    "clientes": 7,
-    "kg": 4.3,
-    "monto": 81574
-   },
    "2026-10": {
     "clientes": 6,
     "kg": 2.2,
     "monto": 46084
+   },
+   "2026-11": {
+    "clientes": 7,
+    "kg": 4.3,
+    "monto": 81574
    }
   },
   {
@@ -72,15 +84,20 @@
     "kg": 7,
     "monto": 170347
    },
-   "2026-11": {
-    "clientes": 8,
-    "kg": 2.9,
-    "monto": 67767
+   "2026-12": {
+    "clientes": 1,
+    "kg": 0.3,
+    "monto": 7438
    },
    "2026-10": {
     "clientes": 24,
     "kg": 20.4,
     "monto": 428451
+   },
+   "2026-11": {
+    "clientes": 8,
+    "kg": 2.9,
+    "monto": 67767
    }
   },
   {
@@ -95,15 +112,20 @@
     "kg": 6,
     "monto": 142695
    },
-   "2026-11": {
-    "clientes": 9,
-    "kg": 3.3,
-    "monto": 71547
+   "2026-12": {
+    "clientes": 2,
+    "kg": 1.6,
+    "monto": 34073
    },
    "2026-10": {
     "clientes": 18,
     "kg": 7.3,
     "monto": 147298
+   },
+   "2026-11": {
+    "clientes": 9,
+    "kg": 3.3,
+    "monto": 71547
    }
   },
   {
@@ -113,15 +135,20 @@
     "kg": 6,
     "monto": 119488
    },
-   "2026-11": {
-    "clientes": 8,
-    "kg": 7.3,
-    "monto": 160943
+   "2026-12": {
+    "clientes": 2,
+    "kg": 1.1,
+    "monto": 24475
    },
    "2026-10": {
     "clientes": 6,
     "kg": 6.0,
     "monto": 126163
+   },
+   "2026-11": {
+    "clientes": 8,
+    "kg": 7.3,
+    "monto": 160943
    }
   },
   {
@@ -136,15 +163,20 @@
     "kg": 22,
     "monto": 445998
    },
-   "2026-11": {
-    "clientes": 69,
-    "kg": 37.8,
-    "monto": 737892
+   "2026-12": {
+    "clientes": 3,
+    "kg": 3.6,
+    "monto": 47619
    },
    "2026-10": {
     "clientes": 38,
     "kg": 25.7,
     "monto": 514690
+   },
+   "2026-11": {
+    "clientes": 69,
+    "kg": 37.8,
+    "monto": 737892
    }
   },
   {
@@ -154,15 +186,15 @@
     "kg": 0,
     "monto": 4835
    },
-   "2026-11": {
-    "clientes": 2,
-    "kg": 0.4,
-    "monto": 7666
-   },
    "2026-10": {
     "clientes": 1,
     "kg": 0.2,
     "monto": 3648
+   },
+   "2026-11": {
+    "clientes": 2,
+    "kg": 0.4,
+    "monto": 7666
    }
   },
   {
@@ -177,15 +209,20 @@
     "kg": 2,
     "monto": 46142
    },
-   "2026-11": {
-    "clientes": 30,
-    "kg": 13.1,
-    "monto": 304099
+   "2026-12": {
+    "clientes": 3,
+    "kg": 0.9,
+    "monto": 20306
    },
    "2026-10": {
     "clientes": 26,
     "kg": 9.6,
     "monto": 209313
+   },
+   "2026-11": {
+    "clientes": 30,
+    "kg": 13.1,
+    "monto": 304099
    }
   },
   {
@@ -208,15 +245,15 @@
     "kg": 2,
     "monto": 46528
    },
-   "2026-11": {
-    "clientes": 5,
-    "kg": 3.8,
-    "monto": 63790
-   },
    "2026-10": {
     "clientes": 13,
     "kg": 4.6,
     "monto": 89968
+   },
+   "2026-11": {
+    "clientes": 5,
+    "kg": 3.8,
+    "monto": 63790
    }
   },
   {
@@ -231,15 +268,20 @@
     "kg": 10,
     "monto": 251272
    },
-   "2026-11": {
-    "clientes": 16,
-    "kg": 7.5,
-    "monto": 158476
+   "2026-12": {
+    "clientes": 3,
+    "kg": 2.5,
+    "monto": 36099
    },
    "2026-10": {
     "clientes": 31,
     "kg": 14.3,
     "monto": 314865
+   },
+   "2026-11": {
+    "clientes": 16,
+    "kg": 7.5,
+    "monto": 158476
    }
   },
   {
@@ -254,15 +296,20 @@
     "kg": 3,
     "monto": 86786
    },
-   "2026-11": {
-    "clientes": 22,
-    "kg": 12.7,
-    "monto": 277534
+   "2026-12": {
+    "clientes": 3,
+    "kg": 1.2,
+    "monto": 27662
    },
    "2026-10": {
     "clientes": 17,
     "kg": 7.5,
     "monto": 169753
+   },
+   "2026-11": {
+    "clientes": 22,
+    "kg": 12.7,
+    "monto": 277534
    }
   }
  ],
@@ -272,168 +319,198 @@
    "nombre": "Lays Clásicas 85g x25",
    "2026-08": 48,
    "2026-09": 45,
-   "2026-11": 48,
-   "2026-10": 42
+   "2026-12": 3,
+   "2026-10": 42,
+   "2026-11": 48
   },
   {
    "codigo": "PV_51701470",
    "nombre": "Lays Clásicas 40g x68",
    "2026-08": 21,
    "2026-09": 22,
-   "2026-11": 29,
-   "2026-10": 19
+   "2026-12": 2,
+   "2026-10": 19,
+   "2026-11": 29
   },
   {
    "codigo": "PV_51703940",
    "nombre": "Doritos Queso 40g x70",
    "2026-08": 45,
    "2026-09": 44,
-   "2026-11": 40,
-   "2026-10": 40
+   "2026-12": 7,
+   "2026-10": 40,
+   "2026-11": 40
   },
   {
    "codigo": "PV_55658561",
    "nombre": "Doritos Queso 77g x26",
    "2026-09": 45,
-   "2026-11": 71,
+   "2026-12": 4,
    "2026-08": 0,
-   "2026-10": 91
+   "2026-10": 91,
+   "2026-11": 71
   },
   {
    "codigo": "PV_55619670",
    "nombre": "Lays Queso y Cebolla 77g x25",
    "2026-09": 4,
-   "2026-11": 4,
    "2026-08": 0,
-   "2026-10": 4
+   "2026-12": 0,
+   "2026-10": 4,
+   "2026-11": 4
   },
   {
    "codigo": "PV_55619806",
    "nombre": "Lays Ketchup 77g x25",
    "2026-09": 1,
    "2026-08": 0,
-   "2026-11": 0,
-   "2026-10": 2
+   "2026-12": 0,
+   "2026-10": 2,
+   "2026-11": 0
   },
   {
    "codigo": "PV_55620001",
    "nombre": "Lays Jamón Serrano 77g x25",
    "2026-09": 6,
-   "2026-11": 5,
+   "2026-12": 1,
    "2026-08": 0,
-   "2026-10": 4
+   "2026-10": 4,
+   "2026-11": 5
   },
   {
    "codigo": "PV_55620118",
    "nombre": "Lays Barbacoa 77g x25",
    "2026-09": 2,
-   "2026-11": 2,
    "2026-08": 0,
-   "2026-10": 1
+   "2026-12": 0,
+   "2026-10": 1,
+   "2026-11": 2
   },
   {
    "codigo": "PV_55620177",
    "nombre": "Pehuamar Acanalada Chimichurri 80g x25",
    "2026-09": 1,
-   "2026-11": 6,
+   "2026-12": 2,
    "2026-08": 0,
-   "2026-10": 3
+   "2026-10": 3,
+   "2026-11": 6
   },
   {
    "codigo": "PV_55620359",
    "nombre": "Pehuamar Acanalada Matambrito 80g x25",
    "2026-09": 1,
-   "2026-11": 6,
+   "2026-12": 2,
    "2026-08": 0,
-   "2026-10": 5
+   "2026-10": 5,
+   "2026-11": 6
   },
   {
    "codigo": "PV_55620716",
    "nombre": "Pehuamar Papa Acanalada 90g x22",
    "2026-09": 3,
-   "2026-11": 17,
+   "2026-12": 3,
    "2026-08": 0,
-   "2026-10": 7
+   "2026-10": 7,
+   "2026-11": 17
   },
   {
    "codigo": "PV_55620738",
    "nombre": "Pehuamar Papa Lisa 90g x22",
    "2026-09": 4,
-   "2026-11": 12,
+   "2026-12": 4,
    "2026-08": 0,
-   "2026-10": 9
+   "2026-10": 9,
+   "2026-11": 12
   },
   {
    "codigo": "PV_55620940",
    "nombre": "Doritos Queso 20g x88",
    "2026-09": 1,
-   "2026-11": 5,
+   "2026-12": 1,
    "2026-08": 0,
-   "2026-10": 3
+   "2026-10": 3,
+   "2026-11": 5
   },
   {
-   "codigo": "PV_55621035",
-   "nombre": "Lays Clasicas 20Grx76",
-   "2026-11": 3,
+   "codigo": "PV_60841193",
+   "nombre": "Mani Sal Pelado 75Gx64X1",
+   "2026-12": 1,
    "2026-08": 0,
    "2026-09": 0,
-   "2026-10": 1
-  },
-  {
-   "codigo": "PV_60840963",
-   "nombre": "Lays Clasicas 20Grx76",
-   "2026-11": 7,
-   "2026-08": 0,
-   "2026-09": 0,
-   "2026-10": 0
-  },
-  {
-   "codigo": "PV_60841144",
-   "nombre": "Pehuamar Palisal 90Gx36",
-   "2026-11": 1,
-   "2026-08": 0,
-   "2026-09": 0,
-   "2026-10": 0
+   "2026-10": 0,
+   "2026-11": 0
   },
   {
    "codigo": "PV_60841407",
    "nombre": "Pehuamar Maicitos 265Gx10X1",
-   "2026-11": 5,
+   "2026-12": 1,
    "2026-08": 0,
    "2026-09": 0,
-   "2026-10": 0
+   "2026-10": 0,
+   "2026-11": 5
   },
   {
    "codigo": "PV_60841451",
    "nombre": "Pehuamar Papa Lisa 420Gx9X1 Rm",
-   "2026-11": 1,
+   "2026-12": 2,
    "2026-08": 0,
    "2026-09": 0,
-   "2026-10": 0
+   "2026-10": 0,
+   "2026-11": 1
   },
   {
    "codigo": "PV_60841538",
    "nombre": "Pehuamar Acanalada 420X9X1 Rm",
-   "2026-11": 4,
+   "2026-12": 2,
    "2026-08": 0,
    "2026-09": 0,
-   "2026-10": 0
+   "2026-10": 0,
+   "2026-11": 4
   },
   {
    "codigo": "PV_60841671",
    "nombre": "Twistos Minit Jamon 95Gx30X1",
-   "2026-11": 2,
+   "2026-12": 1,
    "2026-08": 0,
    "2026-09": 0,
-   "2026-10": 0
+   "2026-10": 0,
+   "2026-11": 2
   },
   {
    "codigo": "PV_60841712",
    "nombre": "Twistos Minit Queso 95Gx30X1",
+   "2026-12": 1,
+   "2026-08": 0,
+   "2026-09": 0,
+   "2026-10": 0,
+   "2026-11": 3
+  },
+  {
+   "codigo": "PV_55621035",
+   "nombre": "Lays Clasicas 20Grx76",
+   "2026-10": 1,
    "2026-11": 3,
    "2026-08": 0,
    "2026-09": 0,
-   "2026-10": 0
+   "2026-12": 0
+  },
+  {
+   "codigo": "PV_60840963",
+   "nombre": "Lays Clasicas 20Grx76",
+   "2026-10": 0,
+   "2026-11": 7,
+   "2026-08": 0,
+   "2026-09": 0,
+   "2026-12": 0
+  },
+  {
+   "codigo": "PV_60841144",
+   "nombre": "Pehuamar Palisal 90Gx36",
+   "2026-10": 0,
+   "2026-11": 1,
+   "2026-08": 0,
+   "2026-09": 0,
+   "2026-12": 0
   }
  ]
 }
