@@ -99,11 +99,11 @@ def guardar(nombre, doc):
 def base_get(ruta, params=None):
     for intento in range(3):
         try:
-            r = requests.get(BASE + ruta, params=params, timeout=240,
+            r = requests.get(BASE + ruta, params=params, timeout=90,
                              headers={"Authorization": "Bearer " + os.environ["BASE_CLAVE"].strip()})
             if r.status_code < 500:
                 break
-        except requests.ConnectionError:
+        except (requests.ConnectionError, requests.Timeout):  # la base a veces tarda en contestar
             if intento == 2:
                 raise
         time.sleep(10 * (intento + 1))
@@ -119,11 +119,11 @@ class Gescom:
     def get(self, ruta, params):
         for intento in range(3):
             try:
-                r = self.s.get(gescom.API + "/data/cmd/" + ruta, params=params, timeout=180,
+                r = self.s.get(gescom.API + "/data/cmd/" + ruta, params=params, timeout=90,
                                headers={"Authorization": "Bearer " + self.tok, "Accept": "application/json"})
                 if r.status_code < 500:
                     break
-            except requests.ConnectionError:
+            except (requests.ConnectionError, requests.Timeout):  # Gescom a veces tarda en contestar
                 if intento == 2:
                     raise
             time.sleep(10 * (intento + 1))
