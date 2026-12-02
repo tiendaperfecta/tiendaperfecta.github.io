@@ -1,0 +1,69 @@
+name: Panel PepsiCo data refresh
+
+# Arma disponibilidad/datos/pedido.json y recibido.json (Panel PepsiCo de la central) con las
+# cuentas de Mariano, para que el panel este al dia aunque su PC no publique. Pedido: base propia,
+# sin llamar a Gescom. Recibido: una llamada a Gescom por corrida (compras del proveedor 100).
+# Objetivo, activos, camiones en camino y negados se siguen leyendo de la web de Mariano.
+on:
+  schedule:
+    # Lunes a sabado, 8:37, 11:37, 14:37 y 17:37 hora argentina. El cron gratis descarta o
+    # atrasa muchas corridas: con cuatro pedidas alguna llega a la mañana y otra a la tarde.
+    - cron: "37 11,14,17,20 * * 1-6"
+  push:
+    paths:
+      - "tools/panel_pepsico_datos.py"
+      - ".github/workflows/panel-pepsico-datos.yml"
+  workflow_dispatch: {}   # permite correrlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: panel-pepsico-datos
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Calcular pedido sugerido y recibido
+        env:
+          BASE_CLAVE: ${{ secrets.BASE_CLAVE }}
+          GESCOM_REALM: ${{ secrets.GESCOM_REALM }}
+          GESCOM_CLIENT_ID: ${{ secrets.GESCOM_CLIENT_ID }}
+          GESCOM_USERNAME: ${{ secrets.GESCOM_USERNAME }}
+          GESCOM_PASSWORD: ${{ secrets.GESCOM_PASSWORD }}
+        run: python tools/panel_pepsico_datos.py
+
+      # Si una de las dos partes fallo, la otra igual se publica (el paso anterior queda en rojo).
+      - name: Commit data if changed
+        if: success() || failure()
+        run: |
+          git config user.name  "panel-pepsico-bot"
+          git config user.email "panel-pepsico-bot@users.noreply.github.com"
+          git add disponibilidad/datos/
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los datos."
+            exit 0
+          fi
+          git commit -m "chore(panel-pepsico): refresh data $(date -u +%FT%TZ)"
+          # Otros robots commitean seguido: si llegaron antes, rebasamos.
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "Push rechazado, reintento $i tras rebase..."
+            git pull --rebase origin "${GITHUB_REF_NAME}" || exit 1
+            sleep 5
+          done
+          echo "::error title=Panel PepsiCo::No se pudo pushear los datos tras 3 intentos."
+          exit 1
