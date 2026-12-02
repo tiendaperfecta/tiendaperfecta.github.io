@@ -2797,6 +2797,8 @@ const OBJ_COBERTURA = {
 const OBJ_MN = {
   '2026-10': {registrados:2191, activos:1740, fullyDigital:1496, sellout:81, autonomos:288},
   '2026-11': {registrados:2209, activos:1876, fullyDigital:1617, sellout:87, autonomos:332},
+  // Diciembre PROVISORIO: se usan los de noviembre hasta que lleguen los definitivos (2/12/2026).
+  '2026-12': {registrados:2209, activos:1876, fullyDigital:1617, sellout:87, autonomos:332, provisorio:true},
 };
 const MES_OBJ = MES_SEL || hoyISO().slice(0, 7);
 // Clientes autonomos del mes (Power BI "AR Cliente Autonomo"): clientes con al menos un pedido autonomo en el mes.
@@ -3603,7 +3605,7 @@ function pintarObjetivosMn(tot, shareTot) {
   el.style.display = 'block';
   el.innerHTML = `<h3 class="subsection-title">Objetivos de Mi Negocio+ del mes</h3>
     <p class="section-note">Se prorratean por vendedor según su universo (columna "/ objetivo" de la tabla de abajo).
-    Registrados, activos y Fully Digital son del Power BI de noviembre (página Detalle de Mi Negocio+, datos hasta el 29/11); el sell out digital sale de Gescom.</p>
+    Registrados, activos y Fully Digital son del Power BI de noviembre (página Detalle de Mi Negocio+, datos hasta el 29/11); el sell out digital sale de Gescom.${to.provisorio ? ' <b>Objetivos provisorios: son los de noviembre hasta que se carguen los de diciembre.</b>' : ''}</p>
     <div class="ficha-grid">
       ${tarjeta('Clientes registrados', tot.registrado, to.registrados)}
       ${tarjeta('Clientes activos', tot.activos, to.activos)}
