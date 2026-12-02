@@ -36,6 +36,7 @@ Cada archivo se escribe solo si su parte salio bien: si una falla, queda publica
 y el script termina con error para que se vea en Actions.
 """
 import json
+import math
 import os
 import sys
 import time
@@ -329,15 +330,15 @@ def recibido(articulos, hoy):
             por_remito.setdefault(f["remito"], []).append(f)
             por_art.setdefault(f["codigo"], []).append(f)
         rem = [{"remito": n, "factura": factura_de.get(n), "fecha": g[0]["fecha"], "fecha_carga": g[0]["carga"],
-                "bultos": num(sum(x["bultos"] for x in g)), "kg": redondear_ps(sum(x["kg"] for x in g), 1)}
+                "bultos": num(sum(x["bultos"] for x in g)), "kg": redondear_ps(math.fsum(x["kg"] for x in g), 1)}
                for n, g in por_remito.items()]
         art = [{"codigo": k, "bultos": num(sum(x["bultos"] for x in g)),
-                "kg": redondear_ps(sum(x["kg"] for x in g), 1),
+                "kg": redondear_ps(math.fsum(x["kg"] for x in g), 1),
                 "primera": min(x["fecha"] for x in g), "ultima": max(x["fecha"] for x in g)}
                for k, g in por_art.items()]
         salida[mes] = {
             "mes": mes,
-            "kg_total": redondear_ps(sum(x["kg"] for x in del_mes), 1),
+            "kg_total": redondear_ps(math.fsum(x["kg"] for x in del_mes), 1),
             "remitos": sorted(rem, key=lambda r: r["fecha"]),
             "articulos": sorted(art, key=lambda r: r["codigo"]),
             "ultimo_cargado": max(x["carga"] for x in del_mes),
