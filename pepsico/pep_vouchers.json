@@ -1,8 +1,8 @@
 {
- "_nota": "Pep Vouchers de Tienda Perfecta sacados de Gescom (renglones con descuento 100% marcados PV_, por fecha de entrega; monto a costo). Agosto y septiembre de la base propia, octubre, noviembre y diciembre del export extendido de Gescom. Un cliente puede usar varios combos, por eso la suma por combo supera el total.",
+ "_nota": "Pep Vouchers de Tienda Perfecta sacados de Gescom (renglones con descuento 100% marcados PV_, por fecha de entrega; monto a costo). Agosto y septiembre de la base propia, octubre del export extendido de Gescom. Un cliente puede usar varios combos, por eso la suma por combo supera el total.",
  "fuente": "Gescom - Detallado de ventas extendido (dealIds PV_)",
- "hasta": "2026-12-01",
- "extraido": "2026-12-01 22:19",
+ "hasta": "2026-12-02",
+ "extraido": "2026-12-02 17:03",
  "meses": [
   {
    "mes": "2026-08",
@@ -34,9 +34,9 @@
   },
   {
    "mes": "2026-12",
-   "clientes": 19,
-   "kg": 12.3,
-   "monto": 220312,
+   "clientes": 27,
+   "kg": 16.5,
+   "monto": 307714,
    "parcial": true
   }
  ],
@@ -113,9 +113,9 @@
     "monto": 142695
    },
    "2026-12": {
-    "clientes": 2,
-    "kg": 1.6,
-    "monto": 34073
+    "clientes": 3,
+    "kg": 2.4,
+    "monto": 51110
    },
    "2026-10": {
     "clientes": 18,
@@ -136,9 +136,9 @@
     "monto": 119488
    },
    "2026-12": {
-    "clientes": 2,
-    "kg": 1.1,
-    "monto": 24475
+    "clientes": 4,
+    "kg": 2.2,
+    "monto": 46955
    },
    "2026-10": {
     "clientes": 6,
@@ -164,9 +164,9 @@
     "monto": 445998
    },
    "2026-12": {
-    "clientes": 3,
-    "kg": 3.6,
-    "monto": 47619
+    "clientes": 5,
+    "kg": 5.4,
+    "monto": 83396
    },
    "2026-10": {
     "clientes": 38,
@@ -210,9 +210,9 @@
     "monto": 46142
    },
    "2026-12": {
-    "clientes": 3,
-    "kg": 0.9,
-    "monto": 20306
+    "clientes": 4,
+    "kg": 1.2,
+    "monto": 26681
    },
    "2026-10": {
     "clientes": 26,
@@ -245,6 +245,11 @@
     "kg": 2,
     "monto": 46528
    },
+   "2026-12": {
+    "clientes": 1,
+    "kg": 0.0,
+    "monto": 576
+   },
    "2026-10": {
     "clientes": 13,
     "kg": 4.6,
@@ -269,9 +274,9 @@
     "monto": 251272
    },
    "2026-12": {
-    "clientes": 3,
-    "kg": 2.5,
-    "monto": 36099
+    "clientes": 4,
+    "kg": 2.8,
+    "monto": 41256
    },
    "2026-10": {
     "clientes": 31,
@@ -319,7 +324,7 @@
    "nombre": "Lays Clásicas 85g x25",
    "2026-08": 48,
    "2026-09": 45,
-   "2026-12": 3,
+   "2026-12": 5,
    "2026-10": 42,
    "2026-11": 48
   },
@@ -337,7 +342,7 @@
    "nombre": "Doritos Queso 40g x70",
    "2026-08": 45,
    "2026-09": 44,
-   "2026-12": 7,
+   "2026-12": 8,
    "2026-10": 40,
    "2026-11": 40
   },
@@ -345,7 +350,7 @@
    "codigo": "PV_55658561",
    "nombre": "Doritos Queso 77g x26",
    "2026-09": 45,
-   "2026-12": 4,
+   "2026-12": 7,
    "2026-08": 0,
    "2026-10": 91,
    "2026-11": 71
@@ -390,7 +395,7 @@
    "codigo": "PV_55620177",
    "nombre": "Pehuamar Acanalada Chimichurri 80g x25",
    "2026-09": 1,
-   "2026-12": 2,
+   "2026-12": 3,
    "2026-08": 0,
    "2026-10": 3,
    "2026-11": 6
@@ -399,7 +404,7 @@
    "codigo": "PV_55620359",
    "nombre": "Pehuamar Acanalada Matambrito 80g x25",
    "2026-09": 1,
-   "2026-12": 2,
+   "2026-12": 3,
    "2026-08": 0,
    "2026-10": 5,
    "2026-11": 6
@@ -432,6 +437,15 @@
    "2026-11": 5
   },
   {
+   "codigo": "PV_60840963",
+   "nombre": "Lays Clasicas 20Grx76",
+   "2026-12": 1,
+   "2026-08": 0,
+   "2026-09": 0,
+   "2026-10": 0,
+   "2026-11": 7
+  },
+  {
    "codigo": "PV_60841193",
    "nombre": "Mani Sal Pelado 75Gx64X1",
    "2026-12": 1,
@@ -461,7 +475,7 @@
   {
    "codigo": "PV_60841538",
    "nombre": "Pehuamar Acanalada 420X9X1 Rm",
-   "2026-12": 2,
+   "2026-12": 3,
    "2026-08": 0,
    "2026-09": 0,
    "2026-10": 0,
@@ -490,15 +504,6 @@
    "nombre": "Lays Clasicas 20Grx76",
    "2026-10": 1,
    "2026-11": 3,
-   "2026-08": 0,
-   "2026-09": 0,
-   "2026-12": 0
-  },
-  {
-   "codigo": "PV_60840963",
-   "nombre": "Lays Clasicas 20Grx76",
-   "2026-10": 0,
-   "2026-11": 7,
    "2026-08": 0,
    "2026-09": 0,
    "2026-12": 0
