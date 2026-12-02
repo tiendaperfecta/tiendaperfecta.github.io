@@ -228,7 +228,7 @@ const int=n=>Math.round(n).toLocaleString("es-AR");
 const dec=n=>n.toLocaleString("es-AR",{maximumFractionDigits:1,minimumFractionDigits:1});
 const dec2=n=>n.toLocaleString("es-AR",{maximumFractionDigits:2,minimumFractionDigits:2});
 const COLS=[
- ["cod","Cód. Gescom","l"],["sc","Cód. Georgalos","l"],["desc","Artículo","l"],["stock","Stock u."],["tr","Pendiente u."],["d28","Vta/día 24 háb."],["d14","Vta/día 12 háb."],["ddisp","Vta/día c/stock"],
+ ["cod","Cód. Gescom","l"],["sc","Cód. Georgalos","l"],["desc","Artículo","l"],["stock","Stock u."],["d28","Vta/día 24 háb."],["d14","Vta/día 12 háb."],["ddisp","Vta/día c/stock"],
  ["cob","Cobertura"],["estado","Estado","l"],["nec","Necesidad u."],["bul","Bultos"],["uni","Unid. a pedir"],["kg","Kg pedido"],["cu","Costo u."],["costo","Costo reposición"]
 ];
 const BASECOL={"28":"d28","14":"d14","disp":"ddisp"};
@@ -287,7 +287,6 @@ function render(){
    <td class="l num sc${r.sc?"":" none"}">${r.sc||"sin código"}</td>
    <td class="l desc">${r.desc} <span class="emp">${r.e==="1"?"TP":"Rambla"}</span>${r.rec?' <span class="tag">recodif.</span>':""}${UPB_FIX[r.cod]?` <span class="tag" title="${UPB_FIX[r.cod]}">x${r.upb} s/Georgalos</span>`:""}<br><small>bulto x${r.upb} · ${money(r.cb)} · ${r.kgB?`${dec2(r.kgB)} kg${r.kgTipo==="b"?"":" "+KG_TXT[r.kgTipo]}`:"sin peso"} · ${int(r.u28)} u. vendidas · ${r.cli} clientes${r.ndisp?` · ${r.ndisp} días c/stock`:""}</small></td>
    <td class="num">${int(r.stock)}</td>
-   <td class="num tr">${r.tr?`${int(r.tr)}<br><small>${r.trCajas} cj</small>`:"—"}</td>
    ${cell("d28",dec(r.d28))}${cell("d14",dec(r.d14))}${cell("ddisp",dec(r.ddisp))}
    <td class="num">${isFinite(r.cob)?dec(r.cob)+" d":"—"}</td>
    <td class="l"><span class="pill ${r.cls}">${r.estado}</span></td>
@@ -296,7 +295,7 @@ function render(){
    <td class="num">${money(r.cu)}</td><td class="num buy">${r.costo?money(r.costo):"—"}</td></tr>`).join("")
    || `<tr><td colspan="15" class="l">No hay artículos para pedir con estos parámetros.</td></tr>`;
   const vb=rows.reduce((s,r)=>s+r.bul,0),vu=rows.reduce((s,r)=>s+r.uni,0),vc=rows.reduce((s,r)=>s+r.costo,0),vt=rows.reduce((s,r)=>s+r.tr,0);
-  $("tfoot").innerHTML=`<td class="l" colspan="4">Total ${rows.length} artículos</td><td class="num">${int(vt)}</td><td colspan="6"></td><td class="num">${int(vb)}</td><td class="num">${int(vu)}</td><td class="num">${int(rows.reduce((s,r)=>s+r.kg,0))} kg</td><td></td><td class="num">${money(vc)}</td>`;
+  $("tfoot").innerHTML=`<td class="l" colspan="4">Total ${rows.length} artículos</td><td colspan="6"></td><td class="num">${int(vb)}</td><td class="num">${int(vu)}</td><td class="num">${int(rows.reduce((s,r)=>s+r.kg,0))} kg</td><td></td><td class="num">${money(vc)}</td>`;
 }
 $("thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;
   if(k===sortKey)sortDir=-sortDir;else{sortKey=k;sortDir=["cod","sc","desc","estado"].includes(k)?1:-1}render()});
