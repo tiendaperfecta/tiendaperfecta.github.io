@@ -3,10 +3,13 @@
    de sólo lectura que lee las fotos de datos/*.json que sube publicar-github.ps1. */
 (function () {
   if (window.claude) return;
-  // Copia en la central: los datos se leen de la web de Mariano, que es la que los actualiza.
-  var DATOS = 'https://marianozeballos-tp.github.io/panel-pepsico/datos/';
+  // Copia en la central: el pedido sugerido y lo recibido los calcula la central
+  // (panel-pepsico-datos.yml, en datos/); lo que Mariano carga a mano en su panel (objetivo,
+  // activos, camiones en camino, negados) se lee de su web.
+  var PROPIOS = { pedido: 1, recibido: 1 };
+  var MARIANO = 'https://marianozeballos-tp.github.io/panel-pepsico/datos/';
   var cargar = function (n) {
-    return fetch(DATOS + n + '.json?v=' + Date.now()).then(function (r) {
+    return fetch((PROPIOS[n] ? 'datos/' : MARIANO) + n + '.json?v=' + Date.now()).then(function (r) {
       if (!r.ok) throw new Error('No se pudo leer datos/' + n + '.json');
       return r.json();
     });

@@ -73,11 +73,19 @@ def num(x):
 
 
 def redondear(x, n=0):
-    """ROUND de SQLite: la mitad se redondea para arriba (lejos del cero)."""
+    """ROUND de SQLite: redondea el valor binario exacto (64.35 es en realidad 64.3499..., da 64.3)
+    y una mitad exacta va lejos del cero (2.5 da 3)."""
     if x is None:
         return None
-    d = Decimal(repr(float(x))).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP)
+    d = Decimal(float(x)).quantize(Decimal(1).scaleb(-n), rounding=ROUND_HALF_UP)
     return num(float(d))
+
+
+def redondear_ps(x, n):
+    """[math]::Round de PowerShell (el de recibido-pepsico.ps1): multiplica, y la mitad va al par
+    (316.05 da 316, 285.95 da 286)."""
+    p = 10 ** n
+    return num(round(x * p) / p)
 
 
 def guardar(nombre, doc):
@@ -310,7 +318,7 @@ def recibido(articulos, hoy):
             unidades = bultos * float(i.get("unidadFactor") or 0)
             filas.append({"mes": fecha[:7], "fecha": fecha, "carga": (c.get("fechaCarga") or "")[:10],
                           "remito": nro(c), "codigo": cod(i.get("codigoItem")), "bultos": bultos,
-                          "kg": round(unidades * gramos / 1000, 3)})
+                          "kg": redondear_ps(unidades * gramos / 1000, 3)})
 
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     salida = {}
@@ -321,15 +329,15 @@ def recibido(articulos, hoy):
             por_remito.setdefault(f["remito"], []).append(f)
             por_art.setdefault(f["codigo"], []).append(f)
         rem = [{"remito": n, "factura": factura_de.get(n), "fecha": g[0]["fecha"], "fecha_carga": g[0]["carga"],
-                "bultos": num(sum(x["bultos"] for x in g)), "kg": num(round(sum(x["kg"] for x in g), 1))}
+                "bultos": num(sum(x["bultos"] for x in g)), "kg": redondear_ps(sum(x["kg"] for x in g), 1)}
                for n, g in por_remito.items()]
         art = [{"codigo": k, "bultos": num(sum(x["bultos"] for x in g)),
-                "kg": num(round(sum(x["kg"] for x in g), 1)),
+                "kg": redondear_ps(sum(x["kg"] for x in g), 1),
                 "primera": min(x["fecha"] for x in g), "ultima": max(x["fecha"] for x in g)}
                for k, g in por_art.items()]
         salida[mes] = {
             "mes": mes,
-            "kg_total": num(round(sum(x["kg"] for x in del_mes), 1)),
+            "kg_total": redondear_ps(sum(x["kg"] for x in del_mes), 1),
             "remitos": sorted(rem, key=lambda r: r["fecha"]),
             "articulos": sorted(art, key=lambda r: r["codigo"]),
             "ultimo_cargado": max(x["carga"] for x in del_mes),

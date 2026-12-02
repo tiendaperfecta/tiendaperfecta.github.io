@@ -4,11 +4,13 @@ copiar-mariano.py — Copia a la central las paginas que publica Mariano en
 marianozeballos-tp/panel-pepsico, con los retoques de la central:
 
     index.html          -> disponibilidad/index.html     (Panel PepsiCo, tal cual)
-    claude-shim.js      -> disponibilidad/claude-shim.js  (lee los datos de la web de Mariano)
+    claude-shim.js      -> disponibilidad/claude-shim.js  (de donde lee los datos)
     pedidos/index.html  -> pedidos/index.html             (Seguimiento de pedidos: titulo,
                                                            boton para volver y datos de Mariano)
 
-Los datos no se copian: las dos paginas los leen al momento de la web de Mariano.
+Los datos no se copian. El Panel PepsiCo lee el pedido sugerido y lo recibido de
+disponibilidad/datos/ (los calcula panel_pepsico_datos.py) y lo que Mariano carga a mano, de su
+web. Seguimiento de pedidos lee todo al momento de la web de Mariano.
 
 Uso: python tools/copiar-mariano.py <clon del repo de Mariano>
 
@@ -31,9 +33,13 @@ COPIAS = {
     "index.html": ("disponibilidad/index.html", []),
     "claude-shim.js": ("disponibilidad/claude-shim.js", [
         ("  var cargar = function (n) {\n    return fetch('datos/' + n + '.json?v=' + Date.now())",
-         "  // Copia en la central: los datos se leen de la web de Mariano, que es la que los actualiza.\n"
-         "  var DATOS = '" + WEB + "datos/';\n"
-         "  var cargar = function (n) {\n    return fetch(DATOS + n + '.json?v=' + Date.now())"),
+         "  // Copia en la central: el pedido sugerido y lo recibido los calcula la central\n"
+         "  // (panel-pepsico-datos.yml, en datos/); lo que Mariano carga a mano en su panel (objetivo,\n"
+         "  // activos, camiones en camino, negados) se lee de su web.\n"
+         "  var PROPIOS = { pedido: 1, recibido: 1 };\n"
+         "  var MARIANO = '" + WEB + "datos/';\n"
+         "  var cargar = function (n) {\n"
+         "    return fetch((PROPIOS[n] ? 'datos/' : MARIANO) + n + '.json?v=' + Date.now())"),
     ]),
     "pedidos/index.html": ("pedidos/index.html", [
         ("<title>Pedidos PepsiCo</title>", "<title>Seguimiento de pedidos</title>"),
