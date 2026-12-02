@@ -10,7 +10,12 @@ on:
     # Cada 30 min de 08:17 a 20:47 hora argentina, lunes a sabado. El cron gratis descarta
     # muchas corridas (ver libros-iva-data.yml): se piden varias, lejos de la hora en punto.
     - cron: "17,47 11-23 * * 1-6"
-  workflow_dispatch: {}   # permite correrlo a mano desde la pestaña Actions
+  workflow_dispatch:      # permite correrlo a mano desde la pestaña Actions
+    inputs:
+      forzar:
+        description: "Copiar aunque el sha no haya cambiado"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +44,10 @@ jobs:
             cat "$RUNNER_TEMP/origen.txt"
             exit 1
           fi
-          if cmp -s "$RUNNER_TEMP/origen.txt" disponibilidad/origen.txt; then
+          if [ "${{ inputs.forzar }}" = "true" ]; then
+            echo "Copia forzada a mano."
+            echo "nuevo=true" >> "$GITHUB_OUTPUT"
+          elif cmp -s "$RUNNER_TEMP/origen.txt" disponibilidad/origen.txt; then
             echo "Sin cambios: la central ya tiene la version de Mariano."
             echo "nuevo=false" >> "$GITHUB_OUTPUT"
           else
