@@ -1355,6 +1355,12 @@ def main():
             fila[ko] = round(CCC_OBJETIVO_SEG[s] * uni_v / uni_total_seg) if uni_total_seg else 0
             fila[kc] = segdata[s]["cumple"]
         ccc_vendedores.append(fila)
+    # el redondeo por vendedor puede dejar el total del segmento corrido: la diferencia se la lleva el vendedor con mas objetivo
+    for _s, _ko in (("A", "ao"), ("B", "bo"), ("C", "co"), ("D", "do_")):
+        if universo_seg_total[_s] and ccc_vendedores:
+            _dif = CCC_OBJETIVO_SEG[_s] - sum(_f[_ko] for _f in ccc_vendedores)
+            if _dif:
+                max(ccc_vendedores, key=lambda _f: _f[_ko])[_ko] += _dif
     objetivo_oficial = dict(CCC_OBJETIVO_SEG)
     objetivo_oficial["total"] = sum(CCC_OBJETIVO_SEG.values())
     # Clientes que cumplen (3 o mas unidades) sin taxonomia A-D (Z) o sin ruta: no entran en las columnas por segmento, pero
@@ -1779,6 +1785,12 @@ def cmd_backfill(anio, mes):
             fila[ko] = round(CCC_OBJETIVO_SEG[s] * uni_v / uni_total_seg) if uni_total_seg else 0
             fila[kc] = segdata[s]["cumple"]
         ccc_vendedores.append(fila)
+    # el redondeo por vendedor puede dejar el total del segmento corrido: la diferencia se la lleva el vendedor con mas objetivo
+    for _s, _ko in (("A", "ao"), ("B", "bo"), ("C", "co"), ("D", "do_")):
+        if universo_seg_total[_s] and ccc_vendedores:
+            _dif = CCC_OBJETIVO_SEG[_s] - sum(_f[_ko] for _f in ccc_vendedores)
+            if _dif:
+                max(ccc_vendedores, key=lambda _f: _f[_ko])[_ko] += _dif
     objetivo_oficial = dict(CCC_OBJETIVO_SEG)
     objetivo_oficial["total"] = sum(CCC_OBJETIVO_SEG.values())
     escribir("ccc_segmento.json", {"vendedores": ccc_vendedores, "objetivoOficial": objetivo_oficial})
