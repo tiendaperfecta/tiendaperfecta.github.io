@@ -4461,6 +4461,7 @@ if (!MES_SEL) {
 
 
 
+
 <script>
 // Solapa AFH (Away From Home): pepsico/afh.json (lo arma mk_afh.py con el censo y el reporte de altas de Gescom)
 (function pintarAfh(){
@@ -4481,7 +4482,7 @@ if (!MES_SEL) {
     const detRows = (alt.detalle || []).map(x => `<tr><td>${dm(x.fecha)}</td><td>${escHtml(x.codigo)}</td><td class="name">${escHtml(x.razon)}</td><td class="name">${escHtml(x.subramo)}</td><td class="name">${escHtml(x.vendedor)}</td></tr>`).join('')
       || '<tr><td colspan="5">Todavía no hay altas AFH este mes.</td></tr>';
     const money = n => n == null ? '—' : '$ ' + fmt(n, 2);
-    const comboRows = (d.combos || []).map(x => `<tr><td>${escHtml(x.id)}</td><td class="name">${escHtml(x.nombre)}</td><td>${money(x.precioLista)}</td><td>${money(x.precioCombo)}</td><td>${money(x.precioComboIva)}</td><td>${x.descuento == null ? '—' : fmt(x.descuento, 0) + '%'}</td></tr>`).join('');
+    const comboRows = (d.combos || []).map(x => `<tr><td>${escHtml(x.id)}</td><td class="name">${escHtml(x.nombre)}</td><td>${money(x.precioListaIva)}</td><td>${money(x.precioComboIva)}</td><td>${x.descuento == null ? '—' : fmt(x.descuento, 0) + '%'}</td></tr>`).join('');
     cont.innerHTML = `
       <div class="ficha-grid">
         <div class="ficha-card"><h4>Objetivo de altas AFH — ${escHtml(nombreMesAfh(d.mes))}</h4>
@@ -4514,10 +4515,10 @@ if (!MES_SEL) {
 
       <h3 class="subsection-title">Combos habilitados para AFH</h3>
       <div class="table-scroll"><table>
-        <thead><tr class="cols"><th class="name-col">Artículo ID</th><th class="name-col">Descripción</th><th>Precio de lista por unidad (sin IVA)</th><th>Te queda la unidad (sin IVA)</th><th>Te queda la unidad (con IVA)</th><th>Descuento</th></tr></thead>
+        <thead><tr class="cols"><th class="name-col">Artículo ID</th><th class="name-col">Descripción</th><th>Precio de lista por unidad (con IVA)</th><th>Te queda la unidad (con IVA)</th><th>Descuento</th></tr></thead>
         <tbody>${comboRows}</tbody>
       </table></div>
-      <p class="foot-note">Precio por unidad de la Lista General de Gescom al 02/12/2026. Los combos bonifican 2 de cada 10 unidades (8+2) o 3 de cada 10 (7+3), por eso el descuento es de 20 % y 30 %. La excepción es Maní Pelado 135GX40X1, que cuesta $ 2.066,12 sin IVA (con el combo 8+2: $ 1.652,90).</p>`;
+      <p class="foot-note">Precios por unidad con IVA, de la Lista General de Gescom al 02/12/2026. Los combos bonifican 2 de cada 10 unidades (8+2) o 3 de cada 10 (7+3), por eso el descuento es de 20 % y 30 %. La excepción es Maní Pelado 135GX40X1, que cuesta $ 2.500,01 con IVA (con el combo 8+2: $ 2.000,01).</p>`;
   }).catch(() => { cont.innerHTML = '<p class="section-note">No se pudieron cargar los datos de AFH.</p>'; });
 })();
 </script>
