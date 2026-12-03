@@ -1261,7 +1261,7 @@ td.ip-base.clickable{cursor:pointer}
   </div>
 
   <h3 class="subsection-title">Rechazos por cliente <span id="rechazos-dia-ant-fecha"></span></h3>
-  <p class="section-note">Cada rechazo con el código y la razón social del cliente: durante el día se ve el día anterior y a partir de las 20:00 se ve el día de hoy. Si elegís un vendedor, se filtra por él.</p>
+  <p class="section-note">Cada rechazo de $ 50.000 o más con el código y la razón social del cliente: durante el día se ve el día anterior y a partir de las 20:00 se ve el día de hoy. Si elegís un vendedor, se filtra por él.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -2541,11 +2541,11 @@ function drillRechazo(vendedor) {
         ${rows.map(r => `<tr><td>${r.motivo}</td><td style="text-align:right">${fmt(r.cant)}</td><td style="text-align:right">-$ ${fmt(Math.abs(r.importe))}</td></tr>`).join('')}
       </tbody>
     </table>
-    <p class="modal-count" style="margin-top:14px">Clientes que rechazaron (último día)</p>
+    <p class="modal-count" style="margin-top:14px">Clientes que rechazaron (último día, de $ 50.000 o más)</p>
     <table>
       <thead><tr><th>Fecha</th><th>Código</th><th>Razón social</th><th>Motivo</th><th style="text-align:right">Unidades</th><th style="text-align:right">Importe</th></tr></thead>
       <tbody>
-        ${filasRechazosMes(vendedor).map(r => `<tr><td>${fechaDiaMes(r.fecha)}</td><td>${escHtml(r.cliente)}</td><td>${escHtml(r.razon || '—')}</td><td>${escHtml(r.motivo)}</td><td style="text-align:right">${fmt(r.cant)}</td><td style="text-align:right">-$ ${fmt(Math.abs(r.importe))}</td></tr>`).join('') || '<tr><td colspan="6">Sin rechazos ese día.</td></tr>'}
+        ${filasRechazosMes(vendedor).map(r => `<tr><td>${fechaDiaMes(r.fecha)}</td><td>${escHtml(r.cliente)}</td><td>${escHtml(r.razon || '—')}</td><td>${escHtml(r.motivo)}</td><td style="text-align:right">${fmt(r.cant)}</td><td style="text-align:right">-$ ${fmt(Math.abs(r.importe))}</td></tr>`).join('') || '<tr><td colspan="6">Sin rechazos de $ 50.000 o más ese día.</td></tr>'}
       </tbody>
     </table>
   `;
@@ -3240,6 +3240,8 @@ function pintarRechazosSemanaPasada() {
     <td>-$ ${fmt(Math.abs(r.importe))}</td>
   </tr>`).join('') : `<tr><td colspan="6">${vendedorSel ? 'Sin rechazos de este vendedor ese día.' : 'Sin rechazos cargados ese día.'}</td></tr>`;
 }
+// Solo se listan los rechazos de $ 50.000 o mas.
+const RECHAZO_MIN_IMPORTE = 50000;
 // Dia anterior (sin contar domingos). Si se mira un mes cerrado, el ultimo dia con rechazos de ese mes.
 function fechaRechazosDiaAnterior() {
   if (typeof MES_SEL !== 'undefined' && MES_SEL) {
@@ -3259,7 +3261,7 @@ function filasRechazosMes(vendedor) {
   if (!rechazosPorFecha) return filas;
   const ant = fechaRechazosDiaAnterior();
   Object.keys(rechazosPorFecha).sort().reverse().forEach(f => f === ant && (rechazosPorFecha[f] || []).forEach(r => {
-    if (!vendedor || r.vendedor === vendedor) filas.push(Object.assign({fecha: f}, r));
+    if ((!vendedor || r.vendedor === vendedor) && Math.abs(r.importe) >= RECHAZO_MIN_IMPORTE) filas.push(Object.assign({fecha: f}, r));
   }));
   return filas.sort((a, b) => b.fecha.localeCompare(a.fecha) || a.importe - b.importe);
 }
@@ -3279,7 +3281,7 @@ function pintarRechazosMes() {
     <td>${escHtml(r.motivo)}</td>
     <td>${fmt(r.cant)}</td>
     <td>-$ ${fmt(Math.abs(r.importe))}</td>
-  </tr>`).join('') : `<tr><td colspan="7">${vendedorSel ? 'Sin rechazos de este vendedor ese día.' : 'Sin rechazos ese día.'}</td></tr>`;
+  </tr>`).join('') : `<tr><td colspan="7">${vendedorSel ? 'Sin rechazos de $ 50.000 o más de este vendedor ese día.' : 'Sin rechazos de $ 50.000 o más ese día.'}</td></tr>`;
 }
 fetch(BASE + 'rechazos_por_fecha.json' + CACHE_BUST).then(r => r.ok ? r.json() : null).then(d => {
   if (!d) return;
