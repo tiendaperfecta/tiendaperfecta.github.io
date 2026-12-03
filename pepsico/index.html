@@ -4893,7 +4893,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-02-g';
+const BUILD = '2026-12-02-h';
 
 
 (function chequearVersion(){
@@ -8127,7 +8127,7 @@ function renderFrescura() {
       <td>${fmtFechaFrescura(a.fechaVencimiento)}</td>
 
 
-      <td><span class="pill ${tierDias(diasV)}">${diasV} d</span></td>
+      <td><span class="pill ${accionClass}">${diasV} d</span></td>
 
 
       <td>${fmt(a.cuotaTotal)}</td>
