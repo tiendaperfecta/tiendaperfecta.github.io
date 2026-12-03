@@ -2726,7 +2726,7 @@ function renderFrescura() {
     const accion = diasV < 30 ? '50% desc' : 'FOCO';
     const accionClass = tierDias(diasV);
     return `
-    <tr class="clickable" onclick="drillFrescura('${a.codigo}')">
+    <tr class="clickable"${diasV <= 1 ? ' style="background:rgba(220,38,38,.20)" title="Vence ' + fmtFechaFrescura(a.fechaVencimiento) + '"' : ''} onclick="drillFrescura('${a.codigo}')">
       <td class="name">${a.descripcion}</td>
       <td>${a.codigo}</td>
       <td>${a.origen}</td>
