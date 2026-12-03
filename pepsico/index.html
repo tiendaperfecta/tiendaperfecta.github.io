@@ -4893,7 +4893,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-02-f';
+const BUILD = '2026-12-02-g';
 
 
 (function chequearVersion(){
@@ -7989,8 +7989,8 @@ function fmtFechaFrescura(iso) {
 // menos de un mes (30 dias) para vencer = rojo; un mes o mas = amarillo (colores llenos, como la escala de cobertura)
 
 
-// Frescura: se pinta en rojo la fila de todo lote que vence hasta esta fecha (pedido del 02/12: lo que vence el 03/01/2027 o antes)
-const FRESCURA_ROJO_HASTA = '2027-01-03';
+// Frescura: todo lote que vence hasta esta fecha va con 50% de descuento (pedido del 02/12: el 3D x 23g, que vence el 03/01/2027)
+const FRESCURA_50_HASTA = '2027-01-03';
 function tierDias(d) { return d < 30 ? 'cob-rojo' : 'cob-amarillo'; }
 
 
@@ -8102,16 +8102,17 @@ function renderFrescura() {
     const diasV = diasAVencer(a);
 
 
-    const accion = diasV < 30 ? '50% desc' : 'FOCO';
+    const con50 = diasV < 30 || a.fechaVencimiento <= FRESCURA_50_HASTA;
+  const accion = con50 ? '50% desc' : 'FOCO';
 
 
-    const accionClass = tierDias(diasV);
+    const accionClass = con50 ? 'cob-rojo' : tierDias(diasV);
 
 
     return `
 
 
-    <tr class="clickable"${(diasV <= 1 || a.fechaVencimiento <= FRESCURA_ROJO_HASTA) ? ' style="background:rgba(220,38,38,.20)" title="Vence ' + fmtFechaFrescura(a.fechaVencimiento) + '"' : ''} onclick="drillFrescura('${a.codigo}')">
+    <tr class="clickable"${diasV <= 1 ? ' style="background:rgba(220,38,38,.20)" title="Vence ' + fmtFechaFrescura(a.fechaVencimiento) + '"' : ''} onclick="drillFrescura('${a.codigo}')">
 
 
       <td class="name">${a.descripcion}</td>
