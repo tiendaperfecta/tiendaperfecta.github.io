@@ -1260,8 +1260,8 @@ td.ip-base.clickable{cursor:pointer}
     </table>
   </div>
 
-  <h3 class="subsection-title">Rechazos del día anterior por cliente <span id="rechazos-dia-ant-fecha"></span></h3>
-  <p class="section-note">Cada rechazo del día anterior con el código y la razón social del cliente. Si elegís un vendedor, se filtra por él.</p>
+  <h3 class="subsection-title">Rechazos por cliente <span id="rechazos-dia-ant-fecha"></span></h3>
+  <p class="section-note">Cada rechazo con el código y la razón social del cliente: durante el día se ve el día anterior y a partir de las 20:00 se ve el día de hoy. Si elegís un vendedor, se filtra por él.</p>
   <div class="table-scroll">
     <table>
       <thead>
@@ -2541,11 +2541,11 @@ function drillRechazo(vendedor) {
         ${rows.map(r => `<tr><td>${r.motivo}</td><td style="text-align:right">${fmt(r.cant)}</td><td style="text-align:right">-$ ${fmt(Math.abs(r.importe))}</td></tr>`).join('')}
       </tbody>
     </table>
-    <p class="modal-count" style="margin-top:14px">Clientes que rechazaron el día anterior</p>
+    <p class="modal-count" style="margin-top:14px">Clientes que rechazaron (último día)</p>
     <table>
       <thead><tr><th>Fecha</th><th>Código</th><th>Razón social</th><th>Motivo</th><th style="text-align:right">Unidades</th><th style="text-align:right">Importe</th></tr></thead>
       <tbody>
-        ${filasRechazosMes(vendedor).map(r => `<tr><td>${fechaDiaMes(r.fecha)}</td><td>${escHtml(r.cliente)}</td><td>${escHtml(r.razon || '—')}</td><td>${escHtml(r.motivo)}</td><td style="text-align:right">${fmt(r.cant)}</td><td style="text-align:right">-$ ${fmt(Math.abs(r.importe))}</td></tr>`).join('') || '<tr><td colspan="6">Sin rechazos el día anterior.</td></tr>'}
+        ${filasRechazosMes(vendedor).map(r => `<tr><td>${fechaDiaMes(r.fecha)}</td><td>${escHtml(r.cliente)}</td><td>${escHtml(r.razon || '—')}</td><td>${escHtml(r.motivo)}</td><td style="text-align:right">${fmt(r.cant)}</td><td style="text-align:right">-$ ${fmt(Math.abs(r.importe))}</td></tr>`).join('') || '<tr><td colspan="6">Sin rechazos ese día.</td></tr>'}
       </tbody>
     </table>
   `;
@@ -3246,9 +3246,11 @@ function fechaRechazosDiaAnterior() {
     const ks = Object.keys(rechazosPorFecha || {}).sort();
     return ks.length ? ks[ks.length - 1] : null;
   }
+  // De dia se muestra el dia anterior; a partir de las 20:00 (dia ya cerrado) se muestra el de hoy.
   const [y, mm, d] = hoyISO().split('-').map(Number);
   const dt = new Date(y, mm - 1, d, 12);
-  do { dt.setDate(dt.getDate() - 1); } while (dt.getDay() === 0);
+  if (new Date().getHours() < 20) dt.setDate(dt.getDate() - 1);
+  while (dt.getDay() === 0) dt.setDate(dt.getDate() - 1);
   const p = n => String(n).padStart(2, '0');
   return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}`;
 }
@@ -3277,7 +3279,7 @@ function pintarRechazosMes() {
     <td>${escHtml(r.motivo)}</td>
     <td>${fmt(r.cant)}</td>
     <td>-$ ${fmt(Math.abs(r.importe))}</td>
-  </tr>`).join('') : `<tr><td colspan="7">${vendedorSel ? 'Sin rechazos de este vendedor el día anterior.' : 'Sin rechazos el día anterior.'}</td></tr>`;
+  </tr>`).join('') : `<tr><td colspan="7">${vendedorSel ? 'Sin rechazos de este vendedor ese día.' : 'Sin rechazos ese día.'}</td></tr>`;
 }
 fetch(BASE + 'rechazos_por_fecha.json' + CACHE_BUST).then(r => r.ok ? r.json() : null).then(d => {
   if (!d) return;
