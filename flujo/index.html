@@ -10,17 +10,17 @@
 :root{
   --bg:#f4f5f7; --panel:#fff; --txt:#1d2430; --sub:#5d6675; --linea:#dfe3e8; --cab:#1f3a5f; --cabtxt:#fff;
   --finde:#eceef2; --feriado:#fde8d7; --hoy:#fff6c2; --verde:#cdeccf; --verdeb:#2e7d32; --rojo:#f8d0cf; --rojob:#c62828;
-  --cheque:#eef3fb; --prov:#f7f4ec; --total:#e6ebf2; --acento:#1f6feb; --neg:#c62828;
+  --cheque:#eef3fb; --prov:#f7f4ec; --total:#e6ebf2; --acento:#1f6feb; --neg:#c62828; --amar:#fde7b8; --amarb:#8a5200;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#14171c; --panel:#1c2027; --txt:#e6e9ee; --sub:#9aa3b2; --linea:#2d333d; --cab:#22344f; --cabtxt:#e6e9ee;
   --finde:#232831; --feriado:#3a2a1e; --hoy:#3a3618; --verde:#1f4524; --verdeb:#7fd58a; --rojo:#4a1f1f; --rojob:#ff8a80;
-  --cheque:#1d2635; --prov:#26241d; --total:#262d38; --acento:#5aa2ff; --neg:#ff8a80;
+  --cheque:#1d2635; --prov:#26241d; --total:#262d38; --acento:#5aa2ff; --neg:#ff8a80; --amar:#45361a; --amarb:#f5c56b;
 }}
 :root[data-theme="dark"]{
   --bg:#14171c; --panel:#1c2027; --txt:#e6e9ee; --sub:#9aa3b2; --linea:#2d333d; --cab:#22344f; --cabtxt:#e6e9ee;
   --finde:#232831; --feriado:#3a2a1e; --hoy:#3a3618; --verde:#1f4524; --verdeb:#7fd58a; --rojo:#4a1f1f; --rojob:#ff8a80;
-  --cheque:#1d2635; --prov:#26241d; --total:#262d38; --acento:#5aa2ff; --neg:#ff8a80;
+  --cheque:#1d2635; --prov:#26241d; --total:#262d38; --acento:#5aa2ff; --neg:#ff8a80; --amar:#45361a; --amarb:#f5c56b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -63,6 +63,12 @@ table.flujo{border-collapse:separate;border-spacing:0;font-variant-numeric:tabul
 .flujo td.m:hover{outline:2px solid var(--acento);outline-offset:-2px}
 .flujo td.ok{background:var(--verde)!important;color:var(--verdeb);font-weight:600}
 .flujo td.no{background:var(--rojo)!important;color:var(--rojob);font-weight:600}
+.flujo td.pend{background:var(--amar)!important;color:var(--amarb);font-weight:600}
+.tarjeta.click{cursor:pointer}.tarjeta.alerta{border-color:var(--amarb);box-shadow:inset 3px 0 0 var(--amarb)}
+.chqs{width:100%;border-collapse:collapse;font-size:12px}.chqs th,.chqs td{padding:4px 6px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+.chqs td.n,.chqs th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.chqs tr.sub td{font-weight:600;background:var(--total)}
+@media (max-width:360px){ .chqs{font-size:11px} .chqs th,.chqs td{padding:3px 3px} .chqs td{overflow-wrap:anywhere} }
+.e-deb{color:var(--verdeb)}.e-dep{color:var(--acento)}.e-sin{color:var(--amarb);font-weight:600}
 .flujo td.calc{background:var(--total);font-weight:600}
 .flujo td.nota::after{content:"•";color:var(--acento);margin-left:3px}
 .flujo td.fac{box-shadow:inset 3px 0 0 #8b5cf6}
@@ -423,6 +429,41 @@ function colsVisibles(){ return E.columnas.filter(c=>!c.oculta); }
 let reExcl;
 function recExcl(){ try { reExcl = new RegExp(E.excluir,'i'); } catch(e){ reExcl = /$^/; } }
 function grupoExcluido(f,g){ const k=f+'|'+g[0]+'|'+g[1]; if (k in E.exclGrupo) return E.exclGrupo[k]; return reExcl.test(g[1]); }
+/* CHEQUES EMITIDOS SEGÚN GALICIA (pedido del 4/12/2026): cada e-cheq con su estado en la última
+   lectura del banco. CUBIERTO = ya debitado (Pagado). Si pasó su fecha y no se debitó queda SIN
+   CUBRIR: el beneficiario lo puede depositar hasta 30 días después (el 4/12 cayeron cheques de L3N
+   del 19/11), así que esa plata tiene que seguir estando en el banco. "En depósito" se debita en
+   24-48 h. La celda se pinta sola: verde si todos los cheques del día se debitaron, ámbar si su
+   fecha ya pasó y falta alguno. Para las celdas con cheques del banco manda el banco, no el clic. */
+const COL_CHQ = {TP:'chq_tp', RL:'chq_rl'};
+const TIPO_CHQ = {'Pagado':'deb', 'Depósito en proceso':'dep'};   // el resto: sin depositar
+function chequesIdx(){
+  const cb=E.chequesBanco, k=cb&&cb.items ? cb.leido+'|'+cb.items.length : '';
+  if (chequesIdx.k===k) return chequesIdx.c;
+  const c={};
+  if (cb&&cb.items) for (const [emp,nro,benef,pago,monto,estado] of cb.items){
+    const key=pago+'|'+COL_CHQ[emp]; (c[key]=c[key]||[]).push({emp,nro,benef,pago,monto,estado,tipo:TIPO_CHQ[estado]||'sin'}); }
+  chequesIdx.k=k; chequesIdx.c=c; return c;
+}
+const leidoChq = () => (E.chequesBanco&&E.chequesBanco.leido)||'';
+function estadoChq(f,col){
+  const l=chequesIdx()[f+'|'+col]; if (!l) return '';
+  if (l.every(x=>x.tipo==='deb')) return 'ok';
+  return f < leidoChq() ? 'pend' : '';
+}
+function estadoCelda(f,col){ return estadoChq(f,col) || E.estados[f+'|'+col] || ''; }
+function chequesSinCubrir(){
+  const l=leidoChq(), out=[];
+  for (const v of Object.values(chequesIdx())) for (const x of v) if (x.pago<l && x.tipo!=='deb') out.push(x);
+  return out.sort((a,b)=>a.pago.localeCompare(b.pago)||a.emp.localeCompare(b.emp));
+}
+const dmy = f => f.split('-').reverse().join('/');
+const sumar30 = f => iso(new Date(new Date(f+'T12:00:00').getTime()+30*864e5));
+function textoChq(x){
+  if (x.tipo==='deb') return '✔ debitado';
+  if (x.tipo==='dep') return '⏳ en depósito (se debita en 24-48 h)';
+  return x.pago < leidoChq() ? `✖ sin depositar · puede caer hasta el ${dmy(sumar30(x.pago))}` : '· '+x.estado.toLowerCase();
+}
 /* RECAUDACIÓN REAL = Caja Tesorería (Drive) + extractos cargados en Control de Transferencias.
    - Desde el 16/11/2026 (pedido del 1/12): en los días que cubren los extractos subidos al
      Control de Transferencias, las transferencias son los CRÉDITOS de esos extractos (sin
@@ -543,7 +584,7 @@ function calcularMes(y,m){
     for (const c of E.columnas){ const v=p[c.key]; if(!v) continue;
       if (c.tipo==='cheque') cheques+=v; else pagos+=v;
       tot.porCol[c.key]=(tot.porCol[c.key]||0)+v;
-      const st=E.estados[f+'|'+c.key]; if (st==='ok') tot.pagado+=v; else if (st==='no') tot.impago+=v; else tot.pendiente+=v; }
+      const st=estadoCelda(f,c.key); if (st==='ok') tot.pagado+=v; else if (st==='no') tot.impago+=v; else tot.pendiente+=v; }
     for (const v of Object.values(FACT.dia[f]||{})) tot.facturas += v.total;
     const r = recaudacion(f);
     saldo += r.usada - pagos - cheques;
@@ -565,7 +606,11 @@ function render(){
 function renderMes(){
   const k=ym(anio,mes), C=calcularMes(anio,mes), cols=colsDelMes(anio,mes), T=C.tot;
   const venc = E.vencido[k];
-  let h = `<div class="tarjetas">
+  const sc = chequesSinCubrir(), scT = sc.reduce((a,x)=>a+x.monto,0), scDep = sc.filter(x=>x.tipo==='dep').reduce((a,x)=>a+x.monto,0);
+  const tChq = E.chequesBanco&&E.chequesBanco.items ? `<div class="tarjeta click ${sc.length?'alerta':''}" id="tChq" title="Ver cheques cubiertos y sin cubrir">
+     <div class="t">Cheques vencidos sin debitar</div><div class="v" style="color:${sc.length?'var(--amarb)':'var(--verdeb)'}">$ ${f0(scT)||0}</div>
+     <div class="s">${sc.length?`${sc.length} cheque${sc.length>1?'s':''} · en depósito $ ${f0(scDep)||0} · sin depositar $ ${f0(scT-scDep)||0}`:'Todos los vencidos ya se debitaron'} · Galicia al ${dmy(leidoChq())}</div></div>` : '';
+  let h = `<div class="tarjetas">${tChq}
     <div class="tarjeta"><div class="t">Total pagos a realizar</div><div class="v">$ ${f0(T.pagos)||0}</div><div class="s">+ vencido $ ${f0(C.venc.gasto)||0}</div></div>
     <div class="tarjeta"><div class="t">Total cheques (e-cheqs)</div><div class="v">$ ${f0(T.cheques)||0}</div><div class="s">+ vencido $ ${f0(C.venc.cheque)||0}</div></div>
     <div class="tarjeta"><div class="t">Recaudación usada</div><div class="v">$ ${f0(T.rec)||0}</div><div class="s">Real $ ${f0(T.recReal)||0} · Est. $ ${f0(T.recEst)||0}</div></div>
@@ -574,7 +619,7 @@ function renderMes(){
     <div class="tarjeta"><div class="t">Estado de pagos</div><div class="v" style="font-size:14px"><span style="color:var(--verdeb)">✔ $ ${f0(T.pagado)||0}</span></div><div class="s"><span style="color:var(--rojob)">✖ $ ${f0(T.impago)||0}</span> · pendiente $ ${f0(T.pendiente)||0}</div></div>
     <div class="tarjeta"><div class="t">Saldo de caja al cierre</div><div class="v ${C.saldoFinal<0?'neg':''}">$ ${fmt0.format(C.saldoFinal)}</div><div class="s">Inicial $ ${fmt0.format(C.saldoIni)} <a href="#" id="editSaldoIni">editar</a></div></div>
   </div>
-  <div class="leyenda"><span><i style="background:var(--verde)"></i>1 clic: pagado</span><span><i style="background:var(--rojo)"></i>2 clics: no pagado / vencido</span><span><i style="box-shadow:inset 3px 0 0 #8b5cf6"></i>incluye facturas de Pago proveedores</span>
+  <div class="leyenda"><span><i style="background:var(--verde)"></i>1 clic: pagado</span><span><i style="background:var(--rojo)"></i>2 clics: no pagado / vencido</span><span><i style="background:var(--amar)"></i>cheque con fecha pasada que todavía no se debitó (Galicia)</span><span><i style="box-shadow:inset 3px 0 0 #8b5cf6"></i>incluye facturas de Pago proveedores</span>
    <span><i style="background:var(--finde)"></i>Fin de semana</span><span><i style="background:var(--feriado)"></i>Feriado</span>
    <span>Clic derecho (o clic en celda vacía): editar monto</span><span><span class="badge b-r">R</span> real · <span class="badge b-e">E</span> estimada · <span class="badge b-w">!</span> falta caja o rendiciones</span></div>
   <div class="tablawrap" data-k="${k}"><table class="flujo"><thead>`;
@@ -595,8 +640,8 @@ function renderMes(){
   for (const r of C.filas){
     const t=tipoDia(r.f), dw=new Date(r.f+'T12:00:00').getDay(), p=pagosDe(r.f);
     h += `<tr class="${t} ${r.f===HOY?'hoy':''}"><td class="fecha"><span class="diasem">${DIAS[dw]}</span>${String(r.d).padStart(2,'0')}/${String(mes).padStart(2,'0')}/${anio}${E.feriados[r.f]?`<span class="fer">🎌 ${esc(E.feriados[r.f])}</span>`:''}</td>`;
-    for (const c of cols){ const v=p[c.key], key=r.f+'|'+c.key, st=E.estados[key], fx=facturasDe(r.f,c.key);
-      const tit=[E.notas[key]||'', fx?`${fx.items.length} factura(s) de Pago proveedores: $${f0(fx.total)} (${fx.items.slice(0,6).map(i=>i.nombre).join(', ')}${fx.items.length>6?'…':''})`:''].filter(Boolean).join(' · ');
+    for (const c of cols){ const v=p[c.key], key=r.f+'|'+c.key, st=estadoCelda(r.f,c.key), fx=facturasDe(r.f,c.key), lc=chequesIdx()[key];
+      const tit=[lc ? `Galicia al ${dmy(leidoChq())}: `+lc.map(x=>`${x.benef} $${f0(x.monto)} (n° ${x.nro}) ${textoChq(x)}`).join(' · ') : (E.notas[key]||''), fx?`${fx.items.length} factura(s) de Pago proveedores: $${f0(fx.total)} (${fx.items.slice(0,6).map(i=>i.nombre).join(', ')}${fx.items.length>6?'…':''})`:''].filter(Boolean).join(' · ');
       h+=`<td class="m tipo-${c.tipo} ${st&&v?st:''} ${E.notas[key]?'nota':''} ${fx?'fac':''}" data-f="${r.f}" data-c="${c.key}" ${tit?`title="${esc(tit)}"`:''}>${f0(v)}</td>`; }
     const R=r.r; let badge='';
     if (R.fuente==='r') badge=`<span class="badge b-r">R</span>${R.avisos.length?'<span class="badge b-w" title="'+esc(R.avisos.join(' · '))+'">!</span>':''}`;
@@ -612,6 +657,7 @@ function renderMes(){
   $('main').innerHTML = h;
   if (pos){ const w1=document.querySelector('.tablawrap'); w1.scrollTop=pos[0]; w1.scrollLeft=pos[1]; }
   $('editSaldoIni').onclick = (e)=>{ e.preventDefault(); editarSaldoIni(); };
+  if ($('tChq')) $('tChq').onclick = detalleCheques;
 }
 
 /* clic = pagado (verde) · doble clic = no pagado (rojo) · clic derecho = editar */
@@ -624,6 +670,8 @@ $('main').addEventListener('click', e=>{
     if (td.dataset.venc){ editarVencido(td.dataset.c); return; }
     const f=td.dataset.f, c=td.dataset.c, v=pagosDe(f)[c];
     if (!v){ editarCelda(f,c); return; }
+    // cheques leídos de Galicia: el estado lo da el banco; el clic muestra cuáles se debitaron
+    if (chequesIdx()[f+'|'+c]){ detalleChq(f,c); return; }
     const k=f+'|'+c;
     ultClic={k, prev:E.estados[k], t:Date.now()};
     if (E.estados[k]==='ok') delete E.estados[k]; else E.estados[k]='ok';
@@ -638,7 +686,7 @@ $('main').addEventListener('dblclick', e=>{
   const td=e.target.closest('td.m');
   const k = reciente ? reciente.k : (td&&!td.dataset.venc ? td.dataset.f+'|'+td.dataset.c : null);
   if (!k) return;
-  const [f,c]=k.split('|'); if (!pagosDe(f)[c]) return;
+  const [f,c]=k.split('|'); if (!pagosDe(f)[c] || chequesIdx()[k]) return;
   const prev = reciente ? reciente.prev : E.estados[k];
   if (prev==='no') delete E.estados[k]; else E.estados[k]='no';
   guardar(); render();
@@ -654,6 +702,39 @@ function cerrarModal(){ $('fondo').classList.remove('on'); }
 $('fondo').addEventListener('click', e=>{ if (e.target.id==='fondo' && e.detail<2 && Date.now()-(abrirModal.t||0)>400) cerrarModal(); });
 document.addEventListener('keydown', e=>{ if (e.key==='Escape'){ cerrarModal(); $('cajon').classList.remove('abierto'); } });
 function nombreCol(k){ return (E.columnas.find(c=>c.key===k)||{nombre:k}).nombre; }
+const EMP_CHQ = {TP:'Tienda Perfecta', RL:'Rambla'};
+function filasChq(l, conFecha){
+  return l.map(x=>`<tr><td>${conFecha?x.pago.slice(8,10)+'/'+x.pago.slice(5,7)+'/'+x.pago.slice(2,4)+'<br>':''}<span style="color:var(--sub)">${x.emp} · n° ${esc(x.nro)}</span></td><td>${esc(x.benef)}<br><span class="e-${x.pago<leidoChq()||x.tipo!=='sin'?x.tipo:''}">${esc(textoChq(x))}</span></td><td class="n">$ ${f0(x.monto)}</td></tr>`).join('');
+}
+// los cheques de una celda (un día, una empresa)
+function detalleChq(f,c){
+  const l=chequesIdx()[f+'|'+c]||[], deb=l.filter(x=>x.tipo==='deb').reduce((a,x)=>a+x.monto,0), tot=l.reduce((a,x)=>a+x.monto,0);
+  abrirModal(`<h3>${esc(nombreCol(c))} · ${fechaTxt(f)}</h3>
+   <div class="aviso">Estado en Galicia al ${dmy(leidoChq())}: debitado $ ${f0(deb)||0} de $ ${f0(tot)||0}.</div>
+   <table class="chqs"><tr><th>Cheque</th><th>Beneficiario / estado</th><th class="n">Importe</th></tr>${filasChq(l,false)}</table>
+   <div class="fila" style="justify-content:flex-end;margin-top:10px"><button id="mEdit">Editar monto</button><button class="pri" id="mCanc">Cerrar</button></div>`);
+  $('mCanc').onclick=cerrarModal; $('mEdit').onclick=()=>editarCelda(f,c);
+}
+// todos los cheques emitidos: sin cubrir (fecha pasada y sin debitar) y cubiertos
+function detalleCheques(){
+  const sc=chequesSinCubrir(), l=leidoChq();
+  const deb=[]; for (const v of Object.values(chequesIdx())) for (const x of v) if (x.tipo==='deb') deb.push(x);
+  deb.sort((a,b)=>b.pago.localeCompare(a.pago));
+  const suma=a=>a.reduce((s,x)=>s+x.monto,0);
+  let h=`<h3>Cheques emitidos · Galicia al ${dmy(l)}</h3>
+   <div class="aviso">Un e-cheq se puede depositar hasta 30 días después de su fecha de pago: mientras no se debite, esa plata tiene que seguir en el banco. El estado se actualiza cada vez que se leen los cheques de Galicia.</div>
+   <h4 style="margin:12px 0 4px;color:var(--amarb)">Sin cubrir todavía: pasó su fecha y no se debitaron · $ ${f0(suma(sc))||0}</h4>`;
+  if (sc.length){
+    h+=`<table class="chqs"><tr><th>Fecha / cheque</th><th>Beneficiario / estado</th><th class="n">Importe</th></tr>`;
+    for (const emp of ['TP','RL']){ const e=sc.filter(x=>x.emp===emp); if(!e.length) continue;
+      h+=filasChq(e,true)+`<tr class="sub"><td colspan="2">${EMP_CHQ[emp]}: ${e.length} cheque${e.length>1?'s':''}</td><td class="n">$ ${f0(suma(e))}</td></tr>`; }
+    h+='</table>';
+  } else h+='<div>Ninguno: todos los cheques con fecha pasada ya se debitaron.</div>';
+  h+=`<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;color:var(--verdeb)">Cubiertos (ya debitados) desde el ${dmy(E.chequesBanco.fecha)}: ${deb.length} cheques · $ ${f0(suma(deb))||0}</summary>
+   <table class="chqs">${filasChq(deb,true)}</table></details>
+   <div class="fila" style="justify-content:flex-end;margin-top:10px"><button class="pri" id="mCanc">Cerrar</button></div>`;
+  abrirModal(h); $('mCanc').onclick=cerrarModal;
+}
 function fechaTxt(f){ const [y,m,d]=f.split('-'); return `${DIAS[new Date(f+'T12:00:00').getDay()]} ${d}/${m}/${y}`; }
 
 function setPago(f,c,monto,nota,origen){

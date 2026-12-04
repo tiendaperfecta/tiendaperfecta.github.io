@@ -197,7 +197,11 @@ def cheques_del_banco(pagos, notas):
             '%s $%s (n° %s%s)' % (x['benef'], '{:,.0f}'.format(x['monto']).replace(',', '.'), x['nro'],
                                   '' if x['estado'] == 'Aceptado' else ', ' + x['estado'].lower()) for x in lista)
     print('cheques del banco (desde %s): %d cheques en %d dias' % (desde, len(snap['cheques']), len(por)))
-    return {'fecha': desde, 'fuente': snap.get('fuente', '')}
+    # cada cheque con su estado en Galicia, para separar los ya debitados (cubiertos) de los
+    # que pasaron su fecha y todavia no se depositaron: se pueden depositar hasta 30 dias despues
+    items = [[ch['emp'], ch['nro'], ch['benef'], ch['pago'], round(ch['monto'], 2), ch['estado']]
+             for ch in snap['cheques'] if ch['pago'] >= desde]
+    return {'fecha': desde, 'fuente': snap.get('fuente', ''), 'leido': snap.get('leido', desde), 'items': items}
 data['chequesBanco'] = cheques_del_banco(data['pagos'], data['notas'])
 # --- caja tesoreria
 def caja_file(mes):
