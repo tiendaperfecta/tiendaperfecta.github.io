@@ -11,7 +11,7 @@
    "taxonomia": "Kiosco/Maxikiosco_C",
    "canal": "TRADITIONAL TRADE",
    "enRuta": false,
-   "minutos": 93.0,
+   "minutos": 124.9,
    "visito": true,
    "hora": "14:55",
    "pedidos": 0,
@@ -3073,11 +3073,11 @@
    "minutos": 0.1,
    "visito": true,
    "hora": "08:45",
-   "pedidos": 0,
-   "monto": 0,
-   "fechaVenta": null,
-   "horaVenta": null,
-   "estado": "paso_sin_vender"
+   "pedidos": 1,
+   "monto": 107571.47,
+   "fechaVenta": "2026-12-04",
+   "horaVenta": "21:28",
+   "estado": "vendio"
   },
   {
    "fecha": "2026-12-04",
@@ -4445,6 +4445,25 @@
    "monto": 48071.49,
    "fechaVenta": "2026-12-04",
    "horaVenta": "14:01",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "sellerId": "3",
+   "vendedor": "Ezequiel Hack",
+   "clientId": "3002",
+   "nombre": "Anabella Estefanía Gómez",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Carniceria/Granja_D",
+   "canal": "AWAY FROM HOME",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 84285.73,
+   "fechaVenta": "2026-12-04",
+   "horaVenta": "20:56",
    "estado": "vendio_sin_pasar"
   },
   {
@@ -8645,12 +8664,31 @@
    "fechaVenta": "2026-12-04",
    "horaVenta": "15:21",
    "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "sellerId": "9",
+   "vendedor": "Ludmila Aylen Martinez",
+   "clientId": "4757",
+   "nombre": "JOSE DANIEL VASQUEZ",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Temporada_D",
+   "canal": "AWAY FROM HOME",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 101000.07,
+   "fechaVenta": "2026-12-04",
+   "horaVenta": "19:48",
+   "estado": "vendio_sin_pasar"
   }
  ],
  "resumen": {
-  "paso_sin_vender": 159,
-  "vendio": 160,
+  "paso_sin_vender": 158,
+  "vendio": 161,
   "sin_visita": 19,
-  "vendio_sin_pasar": 117
+  "vendio_sin_pasar": 119
  }
 }

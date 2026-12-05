@@ -563,7 +563,7 @@
    "taxonomia": "Kiosco/Maxikiosco_C",
    "canal": "TRADITIONAL TRADE",
    "enRuta": false,
-   "minutos": 93.0,
+   "minutos": 124.9,
    "visito": true,
    "hora": "14:55",
    "pedidos": 0,
@@ -3625,11 +3625,11 @@
    "minutos": 0.1,
    "visito": true,
    "hora": "08:45",
-   "pedidos": 0,
-   "monto": 0,
-   "fechaVenta": null,
-   "horaVenta": null,
-   "estado": "paso_sin_vender"
+   "pedidos": 1,
+   "monto": 107571.47,
+   "fechaVenta": "2026-12-04",
+   "horaVenta": "21:28",
+   "estado": "vendio"
   },
   {
    "fecha": "2026-12-04",
@@ -4997,6 +4997,25 @@
    "monto": 48071.49,
    "fechaVenta": "2026-12-04",
    "horaVenta": "14:01",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "sellerId": "3",
+   "vendedor": "Ezequiel Hack",
+   "clientId": "3002",
+   "nombre": "Anabella Estefanía Gómez",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Carniceria/Granja_D",
+   "canal": "AWAY FROM HOME",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 84285.73,
+   "fechaVenta": "2026-12-04",
+   "horaVenta": "20:56",
    "estado": "vendio_sin_pasar"
   },
   {
@@ -9197,13 +9216,32 @@
    "fechaVenta": "2026-12-04",
    "horaVenta": "15:21",
    "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-04",
+   "sellerId": "9",
+   "vendedor": "Ludmila Aylen Martinez",
+   "clientId": "4757",
+   "nombre": "JOSE DANIEL VASQUEZ",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Temporada_D",
+   "canal": "AWAY FROM HOME",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 101000.07,
+   "fechaVenta": "2026-12-04",
+   "horaVenta": "19:48",
+   "estado": "vendio_sin_pasar"
   }
  ],
  "resumen": {
-  "paso_sin_vender": 159,
-  "vendio": 160,
+  "paso_sin_vender": 158,
+  "vendio": 161,
   "sin_visita": 19,
-  "vendio_sin_pasar": 117
+  "vendio_sin_pasar": 119
  },
  "bySeller": [
   {
@@ -9217,8 +9255,8 @@
    "primera": "09:34",
    "ultima": "14:55",
    "visitas": 59,
-   "minutosTotal": 291.0,
-   "minutosPromedio": 4.9,
+   "minutosTotal": 322.9,
+   "minutosPromedio": 5.5,
    "pedidos": 46,
    "monto": 3328591.47,
    "pasoSinVender": 34,
@@ -9279,8 +9317,8 @@
    "visitas": 36,
    "minutosTotal": 153.8,
    "minutosPromedio": 4.3,
-   "pedidos": 27,
-   "monto": 1823666.13,
+   "pedidos": 28,
+   "monto": 1907951.85,
    "pasoSinVender": 25,
    "km": 28.0,
    "llegoTarde": false,
@@ -9302,7 +9340,7 @@
    "pedidos": 48,
    "monto": 5637312.21,
    "pasoSinVender": 10,
-   "km": 29.0,
+   "km": 32.0,
    "llegoTarde": false,
    "salioTemprano": true
   },
@@ -9342,7 +9380,7 @@
    "pedidos": 28,
    "monto": 9297729.55,
    "pasoSinVender": 14,
-   "km": 29.0,
+   "km": 32.0,
    "llegoTarde": true,
    "salioTemprano": false
   },
@@ -9359,9 +9397,9 @@
    "visitas": 24,
    "minutosTotal": 36.4,
    "minutosPromedio": 1.5,
-   "pedidos": 35,
-   "monto": 1973915.89,
-   "pasoSinVender": 16,
+   "pedidos": 36,
+   "monto": 2081487.36,
+   "pasoSinVender": 15,
    "km": 40.0,
    "llegoTarde": false,
    "salioTemprano": false
@@ -9459,8 +9497,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 39,
-   "monto": 6212314.81,
+   "pedidos": 40,
+   "monto": 6313314.87,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -12453,8 +12491,8 @@
  },
  "totales": {
   "visitas": 319,
-  "minutos": 1897.6,
-  "pedidos": 458,
-  "monto": 46749561.29
+  "minutos": 1929.5,
+  "pedidos": 461,
+  "monto": 47042418.54
  }
 }
