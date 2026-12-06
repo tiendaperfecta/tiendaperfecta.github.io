@@ -3107,6 +3107,25 @@
   },
   {
    "fecha": "2026-12-05",
+   "sellerId": "3",
+   "vendedor": "Ezequiel Hack",
+   "clientId": "511",
+   "nombre": "JOSE LUIS BARROS",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 62285.86,
+   "fechaVenta": "2026-12-05",
+   "horaVenta": "19:39",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-05",
    "sellerId": "4",
    "vendedor": "Lucas Giayetto",
    "clientId": "1988",
@@ -5596,6 +5615,25 @@
   },
   {
    "fecha": "2026-12-05",
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "clientId": "3038",
+   "nombre": "Canales David Leonardo",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Autoservicio Tradicional_C",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 40500.1,
+   "fechaVenta": "2026-12-05",
+   "horaVenta": "20:11",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-05",
    "sellerId": "8",
    "vendedor": "Martinica Rodriguez",
    "clientId": "7653",
@@ -6106,13 +6144,32 @@
    "fechaVenta": "2026-12-05",
    "horaVenta": "12:45",
    "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-05",
+   "sellerId": "9",
+   "vendedor": "Ludmila Aylen Martinez",
+   "clientId": "4799",
+   "nombre": "ANGEL OMAR MARQUEZ",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 48571.44,
+   "fechaVenta": "2026-12-05",
+   "horaVenta": "17:00",
+   "estado": "vendio_sin_pasar"
   }
  ],
  "resumen": {
   "vendio": 72,
   "paso_sin_vender": 155,
   "sin_visita": 18,
-  "vendio_sin_pasar": 75
+  "vendio_sin_pasar": 78
  },
  "bySeller": [
   {
@@ -6228,8 +6285,8 @@
    "visitas": 24,
    "minutosTotal": 72.4,
    "minutosPromedio": 3.0,
-   "pedidos": 13,
-   "monto": 6242121.5,
+   "pedidos": 14,
+   "monto": 6282621.6,
    "pasoSinVender": 17,
    "km": 28.0,
    "llegoTarde": false,
@@ -6248,8 +6305,8 @@
    "visitas": 20,
    "minutosTotal": 92.6,
    "minutosPromedio": 4.6,
-   "pedidos": 14,
-   "monto": 2010093.65,
+   "pedidos": 15,
+   "monto": 2072379.51,
    "pasoSinVender": 14,
    "km": 24.0,
    "llegoTarde": true,
@@ -6348,8 +6405,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 24,
-   "monto": 4289980.35,
+   "pedidos": 25,
+   "monto": 4338551.79,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -8546,7 +8603,7 @@
  "totales": {
   "visitas": 227,
   "minutos": 909.8,
-  "pedidos": 227,
-  "monto": 34228171.66
+  "pedidos": 230,
+  "monto": 34379529.06
  }
 }
