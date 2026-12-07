@@ -1,8 +1,8 @@
 {
  "date": "2026-12-06",
- "totalNet": 556493.91,
- "totalGross": 673357.62,
- "orders": 3,
+ "totalNet": 1394098.01,
+ "totalGross": 1686858.59,
+ "orders": 9,
  "bySeller": [
   {
    "sellerId": "1",
@@ -11,17 +11,58 @@
    "total": 545214.77
   },
   {
+   "sellerId": "9",
+   "name": "Ludmila Aylen Martinez",
+   "orders": 1,
+   "total": 492286.31
+  },
+  {
+   "sellerId": "11",
+   "name": "Melanie Larrama",
+   "orders": 1,
+   "total": 262428.66
+  },
+  {
    "sellerId": "7",
    "name": "Ramiro Rando",
    "orders": 1,
    "total": 128142.86
+  },
+  {
+   "sellerId": "4",
+   "name": "Lucas Giayetto",
+   "orders": 1,
+   "total": 112428.7
+  },
+  {
+   "sellerId": "8",
+   "name": "Martinica Rodriguez",
+   "orders": 1,
+   "total": 74071.53
+  },
+  {
+   "sellerId": "2",
+   "name": "Julian Nuñez",
+   "orders": 1,
+   "total": 37071.44
+  },
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 1,
+   "total": 35214.32
   }
  ],
  "byChannel": [
   {
    "channel": "TRADITIONAL TRADE_A",
-   "orders": 1,
-   "total": 445500.44
+   "orders": 3,
+   "total": 1200215.41
+  },
+  {
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 3,
+   "total": 223571.68
   },
   {
    "channel": "AWAY FROM HOME_A",
@@ -32,14 +73,31 @@
    "channel": "TRADITIONAL TRADE_B",
    "orders": 1,
    "total": 99714.33
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 1,
+   "total": 35214.32
   }
  ],
  "topClients": [
+  {
+   "clientId": "375",
+   "name": "MATIAS LEONARDO HERRERA (Autoservicio Tradicional_A)",
+   "orders": 1,
+   "total": 492286.31
+  },
   {
    "clientId": "1627",
    "name": "FRUTICEL TOUCH (Kiosco/Maxikiosco_A)",
    "orders": 1,
    "total": 445500.44
+  },
+  {
+   "clientId": "1966",
+   "name": "INNOVACIONES SUREÑAS SA (Almacen/Despensa_A)",
+   "orders": 1,
+   "total": 262428.66
   },
   {
    "clientId": "490",
@@ -48,10 +106,34 @@
    "total": 128142.86
   },
   {
+   "clientId": "2802",
+   "name": "CLAUDIA MARCELA CANDIDO (Autoservicio Tradicional_C)",
+   "orders": 1,
+   "total": 112428.7
+  },
+  {
    "clientId": "1585",
    "name": "NICADELO SA (Kiosco/Maxikiosco_B)",
    "orders": 1,
    "total": 99714.33
+  },
+  {
+   "clientId": "1726",
+   "name": "EMAMAP S.R.L (Autoservicio Tradicional_C)",
+   "orders": 1,
+   "total": 74071.53
+  },
+  {
+   "clientId": "1131",
+   "name": "TOMATTIS EDUARDO ADRIAN (Almacen/Despensa_C)",
+   "orders": 1,
+   "total": 37071.44
+  },
+  {
+   "clientId": "3082",
+   "name": "VERONICA VICTORIA LOURO (Autoservicio Tradicional_D)",
+   "orders": 1,
+   "total": 35214.32
   }
  ]
 }
