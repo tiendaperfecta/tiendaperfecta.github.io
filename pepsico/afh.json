@@ -1,9 +1,9 @@
 {
  "mes": "2026-12",
- "hasta": "2026-12-04",
- "extraido": "2026-12-04 07:10",
+ "hasta": "2026-12-06",
+ "extraido": "2026-12-06 22:35",
  "objetivoAltas": 15,
- "totalClientes": 214,
+ "totalClientes": 220,
  "subramos": [
   {
    "nombre": "Carniceria/Granja",
@@ -14,12 +14,12 @@
    "clientes": 34
   },
   {
-   "nombre": "Verduleria",
+   "nombre": "Panaderia",
    "clientes": 32
   },
   {
-   "nombre": "Panaderia",
-   "clientes": 31
+   "nombre": "Verduleria",
+   "clientes": 32
   },
   {
    "nombre": "Vinoteca",
@@ -28,6 +28,10 @@
   {
    "nombre": "Rotiseria",
    "clientes": 9
+  },
+  {
+   "nombre": "Temporada",
+   "clientes": 8
   },
   {
    "nombre": "Canchas de Futbol",
@@ -39,10 +43,6 @@
   },
   {
    "nombre": "Hotel",
-   "clientes": 4
-  },
-  {
-   "nombre": "Temporada",
    "clientes": 4
   },
   {
@@ -74,6 +74,10 @@
    "clientes": 1
   },
   {
+   "nombre": "Parque Diversiones",
+   "clientes": 1
+  },
+  {
    "nombre": "Sanatorios/Hospitales",
    "clientes": 1
   },
@@ -83,8 +87,12 @@
   }
  ],
  "altas": {
-  "total": 1,
+  "total": 3,
   "porVendedor": [
+   {
+    "n": "Ludmila Aylen Martinez",
+    "altas": 2
+   },
    {
     "n": "Ramiro Rando",
     "altas": 1
@@ -110,10 +118,6 @@
     "altas": 0
    },
    {
-    "n": "Ludmila Aylen Martinez",
-    "altas": 0
-   },
-   {
     "n": "Maria Noelia Madia",
     "altas": 0
    },
@@ -135,6 +139,22 @@
    }
   ],
   "detalle": [
+   {
+    "fecha": "2026-12-04",
+    "codigo": "2210",
+    "razon": "ALONSO PEDRO",
+    "subramo": "Temporada",
+    "vendedor": "Ludmila Aylen Martinez",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-04",
+    "codigo": "2213",
+    "razon": "ALONSO PEDRO",
+    "subramo": "Temporada",
+    "vendedor": "Ludmila Aylen Martinez",
+    "estado": "Activo"
+   },
    {
     "fecha": "2026-12-02",
     "codigo": "2203",
