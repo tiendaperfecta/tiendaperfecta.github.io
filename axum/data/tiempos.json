@@ -1,12 +1,152 @@
 {
- "date": "2026-12-06",
- "diaSemana": "domingo",
- "jornadaCerrada": true,
+ "date": "2026-12-07",
+ "diaSemana": "lunes",
+ "jornadaCerrada": false,
  "umbrales": {
   "llegada": "09:00",
   "salida": "14:00"
  },
  "bySeller": [
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "inicioJornada": "09:01",
+   "finJornada": "09:18",
+   "entradaZona": "09:01",
+   "salidaZona": "09:05",
+   "zonaConfiable": true,
+   "primera": "09:02",
+   "ultima": "09:18",
+   "visitas": 7,
+   "minutosTotal": 13.1,
+   "minutosPromedio": 1.9,
+   "pedidos": 0,
+   "monto": 0.0,
+   "pasoSinVender": 7,
+   "km": 9.0,
+   "llegoTarde": true,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "inicioJornada": "08:48",
+   "finJornada": "09:19",
+   "entradaZona": "08:56",
+   "salidaZona": "09:19",
+   "zonaConfiable": true,
+   "primera": "08:48",
+   "ultima": "09:18",
+   "visitas": 7,
+   "minutosTotal": 23.7,
+   "minutosPromedio": 3.4,
+   "pedidos": 2,
+   "monto": 353429.07,
+   "pasoSinVender": 6,
+   "km": 16.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "inicioJornada": "09:00",
+   "finJornada": "09:12",
+   "entradaZona": "09:00",
+   "salidaZona": "09:00",
+   "zonaConfiable": true,
+   "primera": "09:04",
+   "ultima": "09:12",
+   "visitas": 6,
+   "minutosTotal": 10.8,
+   "minutosPromedio": 1.8,
+   "pedidos": 0,
+   "monto": 0.0,
+   "pasoSinVender": 6,
+   "km": 8.0,
+   "llegoTarde": true,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "inicioJornada": "08:43",
+   "finJornada": "08:53",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "08:43",
+   "ultima": "08:53",
+   "visitas": 5,
+   "minutosTotal": 24.7,
+   "minutosPromedio": 4.9,
+   "pedidos": 4,
+   "monto": 224548.35,
+   "pasoSinVender": 5,
+   "km": 6.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "inicioJornada": "08:48",
+   "finJornada": "08:58",
+   "entradaZona": "08:48",
+   "salidaZona": "08:55",
+   "zonaConfiable": true,
+   "primera": "08:58",
+   "ultima": "08:58",
+   "visitas": 1,
+   "minutosTotal": 21.0,
+   "minutosPromedio": 21.0,
+   "pedidos": 0,
+   "monto": 0.0,
+   "pasoSinVender": 1,
+   "km": 7.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "3",
+   "vendedor": "Ezequiel Hack",
+   "inicioJornada": "08:56",
+   "finJornada": "08:56",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "08:56",
+   "ultima": "08:56",
+   "visitas": 1,
+   "minutosTotal": 0.1,
+   "minutosPromedio": 0.1,
+   "pedidos": 2,
+   "monto": 245714.58,
+   "pasoSinVender": 1,
+   "km": 7.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "inicioJornada": "09:19",
+   "finJornada": "09:19",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "09:19",
+   "ultima": "09:19",
+   "visitas": 1,
+   "minutosTotal": 0.3,
+   "minutosPromedio": 0.3,
+   "pedidos": 1,
+   "monto": 91428.59,
+   "pasoSinVender": 1,
+   "km": 4.0,
+   "llegoTarde": true,
+   "salioTemprano": false
+  },
   {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
@@ -20,10 +160,10 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 2,
-   "monto": 545214.77,
+   "pedidos": 1,
+   "monto": 82714.34,
    "pasoSinVender": 0,
-   "km": 0.0,
+   "km": 30.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -40,8 +180,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 262428.66,
+   "pedidos": 0,
+   "monto": 0.0,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -61,9 +201,9 @@
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
    "pedidos": 1,
-   "monto": 37071.44,
+   "monto": 5714.3,
    "pasoSinVender": 0,
-   "km": 0.0,
+   "km": 19.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -80,48 +220,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 35214.32,
-   "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 112428.7,
-   "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 128142.86,
+   "pedidos": 16,
+   "monto": 390071.65,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -140,8 +240,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 74071.53,
+   "pedidos": 6,
+   "monto": 579591.29,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -160,13 +260,190 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 492286.31,
+   "pedidos": 0,
+   "monto": 0.0,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
    "salioTemprano": false
   }
  ],
- "timeline": {}
+ "timeline": {
+  "6": [
+   {
+    "hora": "08:43",
+    "clientId": "4740",
+    "nombre": "LEILA AYELEN IRIZAR BLANCO"
+   },
+   {
+    "hora": "08:43",
+    "clientId": "1345",
+    "nombre": "FRESH FOOD MARPLATENSE"
+   },
+   {
+    "hora": "08:45",
+    "clientId": "1477",
+    "nombre": "FRUTICEL TOUCH S.R.L."
+   },
+   {
+    "hora": "08:49",
+    "clientId": "3477",
+    "nombre": "CAMILA FLORENCIA MANNINI"
+   }
+  ],
+  "": [
+   {
+    "hora": "08:47",
+    "clientId": "2956",
+    "nombre": "SUAREZ JUAN JOSÉ"
+   },
+   {
+    "hora": "08:55",
+    "clientId": "3672",
+    "nombre": "WEI QINGGUI"
+   },
+   {
+    "hora": "08:55",
+    "clientId": "1442",
+    "nombre": "MULTIDEPORTES BRANDSEN Y DORREGO S A"
+   }
+  ],
+  "5": [
+   {
+    "hora": "08:48",
+    "clientId": "3302",
+    "nombre": "COMBUSTIBLES DEL MAR S.A."
+   },
+   {
+    "hora": "08:54",
+    "clientId": "1867",
+    "nombre": "BURGOS ROBERTO JAVIER"
+   },
+   {
+    "hora": "08:55",
+    "clientId": "1520",
+    "nombre": "SUPER CONSTITUCION S.A EN FORMACION"
+   },
+   {
+    "hora": "08:56",
+    "clientId": "3815",
+    "nombre": "AROHA ARGENTINA S.A."
+   },
+   {
+    "hora": "08:57",
+    "clientId": "1167",
+    "nombre": "SERVICIOS LUARCA SA"
+   },
+   {
+    "hora": "09:00",
+    "clientId": "3299",
+    "nombre": "Scandali luchetti micaela sol"
+   },
+   {
+    "hora": "09:17",
+    "clientId": "799",
+    "nombre": "SONG CHEN"
+   },
+   {
+    "hora": "09:18",
+    "clientId": "835",
+    "nombre": "PERLA CRISTINA PERALTA"
+   },
+   {
+    "hora": "09:19",
+    "clientId": "961",
+    "nombre": "OPPEDISANO ARTURO MIGUEL"
+   }
+  ],
+  "3": [
+   {
+    "hora": "08:56",
+    "clientId": "1194",
+    "nombre": "ROSA RAFAEL CARLOS"
+   }
+  ],
+  "12": [
+   {
+    "hora": "08:58",
+    "clientId": "1616",
+    "nombre": "WANG HUA"
+   }
+  ],
+  "10": [
+   {
+    "hora": "09:02",
+    "clientId": "2107",
+    "nombre": "LANDE MARIA DE LOS ÁNGELES"
+   },
+   {
+    "hora": "09:05",
+    "clientId": "1871",
+    "nombre": "GONZALEZ VIRGINIA CAROLINA"
+   },
+   {
+    "hora": "09:05",
+    "clientId": "1016",
+    "nombre": "TOLABA CHOQUE WILSON GABRIEL"
+   },
+   {
+    "hora": "09:05",
+    "clientId": "1873",
+    "nombre": "MOLLITIAM NL SA"
+   },
+   {
+    "hora": "09:05",
+    "clientId": "1169",
+    "nombre": "PARQUE CONSTITUCION SRL"
+   },
+   {
+    "hora": "09:14",
+    "clientId": "862",
+    "nombre": "EMPRENDIMIENTOS SALBEN SRL"
+   },
+   {
+    "hora": "09:18",
+    "clientId": "1041",
+    "nombre": "YAN LI"
+   }
+  ],
+  "4": [
+   {
+    "hora": "09:04",
+    "clientId": "1948",
+    "nombre": "CREMONA SA"
+   },
+   {
+    "hora": "09:07",
+    "clientId": "2522",
+    "nombre": "LUCIA ANDREA GONZALEZ Y JULIETA NATALIA GONZALEZ S"
+   },
+   {
+    "hora": "09:08",
+    "clientId": "3133",
+    "nombre": "ROBERTO GONZALEZ"
+   },
+   {
+    "hora": "09:08",
+    "clientId": "976",
+    "nombre": "Fiore María Cecilia"
+   },
+   {
+    "hora": "09:09",
+    "clientId": "183",
+    "nombre": "AGUSTINA NADER"
+   },
+   {
+    "hora": "09:09",
+    "clientId": "3104",
+    "nombre": "ELIZABETH ALICIA PALERMO"
+   }
+  ],
+  "7": [
+   {
+    "hora": "09:19",
+    "clientId": "4334",
+    "nombre": "MARIANA SOLEDAD GAGGIA"
+   }
+  ]
+ }
 }
