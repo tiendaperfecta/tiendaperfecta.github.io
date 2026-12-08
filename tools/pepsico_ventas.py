@@ -69,7 +69,7 @@ MARCA_LABEL = {
     "PEHUAMAR": "Pehuamar", "PEP": "Pep", "QUAKER": "Quaker", "TOSTITOS": "Tostitos", "TWISTOS": "Twistos",
 }
 SEGMENTOS = ["A", "B", "C", "D"]
-CCC_OBJETIVO_SEG = {"A": 375, "B": 328, "C": 680, "D": 917}     # diciembre 2026: 2.300 clientes (prorrateado por segmento sobre la proporcion de noviembre: 371/324/672/906)
+CCC_OBJETIVO_SEG = {"A": 374, "B": 323, "C": 669, "D": 864}     # diciembre 2026: 2.230 clientes (objetivo oficial cargado 7/12; antes 2.300 provisorio: 375/328/680/917)
 
 # Avance de Ventas Pepsico (kg): reporte generico de Gescom, mismo motor que
 # usa la UI (Reportes > Objetivos > Avance de Ventas Pepsico). Da Objetivo,
