@@ -7989,10 +7989,8 @@ function fmtFechaFrescura(iso) {
 // menos de un mes (30 dias) para vencer = rojo; un mes o mas = amarillo (colores llenos, como la escala de cobertura)
 
 
-// Frescura: todo lote que vence hasta esta fecha va con 50% de descuento (pedido del 02/12: el 3D x 23g, que vence el 03/01/2027)
-const FRESCURA_50_HASTA = '2027-01-03';
-// articulos sueltos con 50% aunque venzan despues de esa fecha (pedido del 09/12: Cheetos x 23g, vence el 10/01/2027)
-const FRESCURA_50_CODIGOS = ['300050336'];
+// Frescura: todo lote que vence hasta esta fecha va con 50% de descuento (pedido del 09/12: todo lo que vence el 10/01/2027)
+const FRESCURA_50_HASTA = '2027-01-10';
 function tierDias(d) { return d < 30 ? 'cob-rojo' : 'cob-amarillo'; }
 
 
@@ -8104,7 +8102,7 @@ function renderFrescura() {
     const diasV = diasAVencer(a);
 
 
-    const con50 = diasV < 30 || a.fechaVencimiento <= FRESCURA_50_HASTA || FRESCURA_50_CODIGOS.includes(String(a.codigo));
+    const con50 = diasV < 30 || a.fechaVencimiento <= FRESCURA_50_HASTA;
   const accion = con50 ? '50% desc' : 'FOCO';
 
 
