@@ -2476,7 +2476,7 @@ td.ip-base.clickable{cursor:pointer}
   <p class="section-note">
 
 
-    Cobertura = clientes con 3+ unidades del producto ÷ clientes de taxonomía A y B del vendedor (solo A y B, no entran C, D ni Z). Se cuenta por fecha de entrega del
+    Cobertura = clientes con 3+ unidades del producto ÷ universo del vendedor. Se cuenta por fecha de entrega del
 
 
     mes (los rechazos y canjes restan). Actualizado automáticamente por API dos veces por día.
@@ -2515,7 +2515,7 @@ td.ip-base.clickable{cursor:pointer}
     Cobertura por vendedor de los lanzamientos de Lays Rústicas, Tostitos y Pehuamar. Cobertura = clientes con 3+
 
 
-    unidades del producto ÷ clientes de taxonomía A y B del vendedor (solo A y B, no entran C, D ni Z). Se cuenta por fecha de entrega del mes (los rechazos y canjes
+    unidades del producto ÷ clientes de taxonomía A y B del vendedor (solo A y B, no entran C, D ni Z); en Pehuamar la base sigue siendo el universo completo del vendedor. Se cuenta por fecha de entrega del mes (los rechazos y canjes
 
 
     restan). Actualizado automáticamente por API dos veces por día.
@@ -4893,7 +4893,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-10-b';
+const BUILD = '2026-12-10-c';
 
 
 (function chequearVersion(){
@@ -7920,7 +7920,7 @@ function productSubTable(rowsData, grupo, key, label, obj){
     <table>
 
 
-      <thead><tr><th>Vendedor</th><th style="text-align:right" title="Clientes de taxonomía A y B del vendedor">Base A+B</th><th style="text-align:right">Clientes</th><th style="text-align:right">Objetivo</th><th style="text-align:right">Cobertura</th><th style="text-align:right">Cump. %</th></tr></thead>
+      <thead><tr><th>Vendedor</th><th style="text-align:right"${grupo !== 'pehuamar' ? ' title="Clientes de taxonomía A y B del vendedor"' : ''}>${grupo !== 'pehuamar' ? 'Base A+B' : 'Base'}</th><th style="text-align:right">Clientes</th><th style="text-align:right">Objetivo</th><th style="text-align:right">Cobertura</th><th style="text-align:right">Cump. %</th></tr></thead>
 
 
       <tbody>
