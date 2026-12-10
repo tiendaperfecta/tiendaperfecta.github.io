@@ -1222,6 +1222,7 @@ def main():
     pehuamar_no_comprado = []
     subproducto_no_comprado = {(g, k): [] for g, cfg in SUBPRODUCTOS.items() for k in cfg["labels"]}
     universo_por_vend = {}
+    universo_ab_por_vend = {}    # subproductos (innovaciones): base = solo clientes de taxonomia A y B
     marca_cumple_por_vend = {}
     sub_cumple_por_vend = {}
     seg_por_vend = {}
@@ -1245,6 +1246,9 @@ def main():
 
         codven = c["codven"]
         universo_por_vend[codven] = universo_por_vend.get(codven, 0) + 1
+        es_ab = c["seg"] in ("A", "B")
+        if es_ab:
+            universo_ab_por_vend[codven] = universo_ab_por_vend.get(codven, 0) + 1
         cumple_marca = marca_cumple_por_vend.setdefault(codven, {})
         for marca, cant in compra_cliente_marca.get(codigo, {}).items():
             if cant >= 3:
@@ -1252,10 +1256,10 @@ def main():
         cli_sub = compra_cliente_subgrupo.get(codigo, {})
         cumple_sub = sub_cumple_por_vend.setdefault(codven, {})
         for sub, cant in cli_sub.items():
-            if cant >= 3:
+            if cant >= 3 and es_ab:
                 cumple_sub[sub] = cumple_sub.get(sub, 0) + 1
         for gk in subproducto_no_comprado:
-            if cli_sub.get(gk, 0) < 3 and toca:
+            if es_ab and cli_sub.get(gk, 0) < 3 and toca:
                 subproducto_no_comprado[gk].append({**{k: c[k] for k in
                                                     ("codigo", "razon", "localidad", "seg", "dia")},
                                                     "vendedor": nombre_vend_cli})
@@ -1336,7 +1340,7 @@ def main():
     for grupo, cfg in SUBPRODUCTOS.items():
         filas = []
         for codven in sorted(universo_por_vend, key=lambda x: int(x)):
-            universo = universo_por_vend[codven]
+            universo = universo_ab_por_vend.get(codven, 0)
             cumple_sub = sub_cumple_por_vend.get(codven, {})
             fila = {"codven": codven, "n": nombre_por_codven.get(codven, codven), "universo": universo}
             for clave in cfg["labels"]:
@@ -1690,6 +1694,7 @@ def cmd_backfill(anio, mes):
             acc[1] += importe
 
     universo_por_vend = {}
+    universo_ab_por_vend = {}    # subproductos (innovaciones): base = solo clientes de taxonomia A y B
     marca_cumple_por_vend = {}
     sub_cumple_por_vend = {}
     seg_por_vend = {}
@@ -1709,6 +1714,9 @@ def cmd_backfill(anio, mes):
                                     "vendedor": nombre_vend_cli})
         codven = c["codven"]
         universo_por_vend[codven] = universo_por_vend.get(codven, 0) + 1
+        es_ab = c["seg"] in ("A", "B")
+        if es_ab:
+            universo_ab_por_vend[codven] = universo_ab_por_vend.get(codven, 0) + 1
         cumple_marca = marca_cumple_por_vend.setdefault(codven, {})
         for marca, cant in compra_cliente_marca.get(codigo, {}).items():
             if cant >= 3:
@@ -1716,10 +1724,10 @@ def cmd_backfill(anio, mes):
         cli_sub = compra_cliente_subgrupo.get(codigo, {})
         cumple_sub = sub_cumple_por_vend.setdefault(codven, {})
         for sub, cant in cli_sub.items():
-            if cant >= 3:
+            if cant >= 3 and es_ab:
                 cumple_sub[sub] = cumple_sub.get(sub, 0) + 1
         for gk in subproducto_no_comprado:
-            if cli_sub.get(gk, 0) < 3:
+            if es_ab and cli_sub.get(gk, 0) < 3:
                 subproducto_no_comprado[gk].append({**{k: c[k] for k in
                                                     ("codigo", "razon", "localidad", "seg", "dia")},
                                                     "vendedor": nombre_vend_cli})
@@ -1768,7 +1776,7 @@ def cmd_backfill(anio, mes):
     for grupo, cfg in SUBPRODUCTOS.items():
         filas_sp = []
         for codven in sorted(universo_por_vend, key=lambda x: int(x)):
-            universo = universo_por_vend[codven]
+            universo = universo_ab_por_vend.get(codven, 0)
             cumple_sub = sub_cumple_por_vend.get(codven, {})
             fila = {"codven": codven, "n": nombre_por_codven.get(codven, codven), "universo": universo}
             for clave in cfg["labels"]:
