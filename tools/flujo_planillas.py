@@ -1,4 +1,4 @@
-import xlrd, openpyxl, glob, json, re, os, sys, datetime as dt, unicodedata
+import xlrd, openpyxl, glob, json, re, os, sys, calendar, datetime as dt, unicodedata
 OUT=sys.argv[1]
 def norm(s):
     s=unicodedata.normalize('NFD',str(s)).encode('ascii','ignore').decode().upper().strip()
@@ -19,6 +19,7 @@ CANON=[ # key, label, matchers, cheque
  ('estudio','ESTUDIO CONTABLE Y LEGAL',[r'^ESTUDIO'],0),
  ('chq_tp','E-CHEQS TP (Tienda Perfecta)',[r'^E-CHEQS (PEPSICO|TP|TIENDA)$'],1),
  ('chq_rl','E-CHEQS RL (Rambla)',[r'^E-CHEQS (RAMBLA|RL)$'],1),
+ ('debitos','DÉBITOS AUTOMÁTICOS (Galicia)',[r'^DEBITOS AUTOMATICOS'],0),
  ('despidos','DESPIDOS',[r'^DESPIDOS'],0),
  ('prestamos','PRÉSTAMOS',[r'^PRESTAMOS$'],0),
  ('moratorias','MORATORIAS',[r'^MORATORIAS'],0),
@@ -203,6 +204,77 @@ def cheques_del_banco(pagos, notas):
              for ch in snap['cheques'] if ch['pago'] >= desde]
     return {'fecha': desde, 'fuente': snap.get('fuente', ''), 'leido': snap.get('leido', desde), 'items': items}
 data['chequesBanco'] = cheques_del_banco(data['pagos'], data['notas'])
+
+# --- DEBITOS AUTOMATICOS DE GALICIA (pedido de Franco, 10/12/2026): lo debitado y lo pendiente que
+# muestra Office Banking (Pagos > Debito automatico: historial de 30 dias y proximos vencimientos),
+# guardado en tools/debitos-galicia.secret (no se sube). Hacia adelante, cada debito del ultimo mes
+# se repite el mismo dia de los meses siguientes como estimado. Axum y Gescom (en DIGIP+AXUM+GESCOM)
+# y Ministerio de Hacienda (en IMPUESTOS) ya estan en la planilla: quedan en esa columna pero con su
+# fecha y monto reales, descontados del monto de la planilla de ese mes. El resto va a 'debitos'.
+DEB_COL = {'AXUM SRL': 'sistemas', 'COMPUTACION IDEA': 'sistemas', 'MINISTERIO DE HA': 'impuestos'}
+DEB_TXT = {'Ejecutado': 'debitado', 'Pendiente': 'pendiente', 'Estimado': 'estimado, repite el último mes'}
+DEB_NOMBRE = {'MINISTERIO DE HA': 'Ministerio de Hacienda', 'FEDERACION PATRO': 'Federación Patronal',
+              'COMPUTACION IDEA': 'Gescom (Computación Idea)', 'AXUM SRL': 'Axum', 'AFIP': 'AFIP', 'ARCA': 'ARCA'}
+FERIADOS_FIJOS = {'01-01', '03-24', '04-02', '05-01', '05-25', '06-20', '07-09', '12-08', '12-25'}
+def debitos_del_banco(pagos, notas):
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'debitos-galicia.secret')
+    if not os.path.exists(ruta):
+        print('debitos automaticos: no hay lectura guardada')
+        return None
+    snap = json.load(open(ruta, encoding='utf-8'))
+    leido = snap['leido']
+    items = [dict(x, col=DEB_COL.get(x['empresa'], 'debitos')) for x in snap['debitos']
+             if x['estado'] in ('Ejecutado', 'Pendiente')]
+    # uno por empresa y monto (el mas nuevo): la misma poliza cambia de id de factura cada mes
+    hace30 = (dt.date.fromisoformat(leido) - dt.timedelta(days=30)).isoformat()
+    ult = {}
+    for x in sorted(items, key=lambda x: x['venc']):
+        if x['venc'] > hace30:
+            ult[(x['emp'], x['empresa'], round(x['monto']))] = x
+    hasta = (dt.date.fromisoformat(leido) + dt.timedelta(days=183)).isoformat()
+    for x in ult.values():
+        d0 = dt.date.fromisoformat(x['venc'])
+        for k in range(1, 8):
+            y, m = divmod(d0.month - 1 + k, 12)
+            d = dt.date(d0.year + y, m + 1, min(d0.day, calendar.monthrange(d0.year + y, m + 1)[1]))
+            # shortcut: de 2027 solo se saltean los feriados de fecha fija (sin carnaval, semana santa ni trasladables)
+            while d.weekday() >= 5 or d.isoformat() in FERIADOS_2026 or d.strftime('%m-%d') in FERIADOS_FIJOS:
+                d += dt.timedelta(days=1)
+            f = d.isoformat()
+            if f > hasta:
+                break
+            if f > leido:
+                items.append(dict(x, venc=f, estado='Estimado'))
+    miles = lambda v: '{:,.0f}'.format(v).replace(',', '.')
+    def nota(k, txt):
+        notas[k] = notas[k] + ' · ' + txt if k in notas else txt
+    # lo que la planilla ya traia en esa columna ese mes se achica en lo que se debita
+    por_mes = {}
+    for x in items:
+        if x['col'] != 'debitos':
+            por_mes[(x['venc'][:7], x['col'])] = por_mes.get((x['venc'][:7], x['col']), 0) + x['monto']
+    for (ym, col), tot in por_mes.items():
+        dias = [f for f in pagos if f[:7] == ym and col in pagos[f]]
+        if not dias:
+            continue
+        f = max(dias, key=lambda f: pagos[f][col])
+        antes = pagos[f][col]
+        pagos[f][col] = round(max(0, antes - tot), 2)
+        nota(f + '|' + col, 'Planilla $%s menos $%s de débitos automáticos de Galicia, que van en su fecha real' % (miles(antes), miles(tot)))
+    por = {}
+    for x in items:
+        por.setdefault((x['venc'], x['col']), []).append(x)
+    for (f, col), l in por.items():
+        p = pagos.setdefault(f, {})
+        p[col] = round(p.get(col, 0) + sum(x['monto'] for x in l), 2)
+        nota(f + '|' + col, 'Débito automático Galicia: ' + ' · '.join(
+            '%s %s $%s (%s)' % (x['emp'], DEB_NOMBRE.get(x['empresa'], x['empresa'].title()), miles(x['monto']),
+                                DEB_TXT[x['estado']]) for x in l))
+    print('debitos automaticos (lectura del %s): %d reales, %d estimados' % (
+        leido, sum(x['estado'] != 'Estimado' for x in items), sum(x['estado'] == 'Estimado' for x in items)))
+    return {'leido': leido, 'items': [[x['emp'], x['empresa'], x['venc'], round(x['monto'], 2), x['estado'], x['col']]
+                                       for x in sorted(items, key=lambda x: x['venc'])]}
+data['debitosBanco'] = debitos_del_banco(data['pagos'], data['notas'])
 # --- caja tesoreria
 def caja_file(mes):
     c=[p for p in glob.glob('W:/Tesoreria/Finanzas_Diarias_*.xlsx') if MESES[mes-1][:4] in norm(os.path.basename(p))]

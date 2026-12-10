@@ -188,7 +188,7 @@ const FERIADOS_DEF = {
 function nuevoEstado(){
   const s = JSON.parse(JSON.stringify(SEED));
   return { v:1, columnas:s.columnas, pagos:s.pagos, estimado:s.estimado, vencido:s.vencido, saldoInicial:s.saldoInicial,
-    caja:s.caja, bancos:s.bancos, ajustes:{}, notas:{...(s.notas||{})}, notasAuto:Object.fromEntries(Object.keys(s.notas||{}).map(k=>[k,1])), chequesBanco:s.chequesBanco||null, extractosCT:s.extractosCT||null, estados:{}, exclGrupo:{}, excluir:EXCLUIR_DEF,
+    caja:s.caja, bancos:s.bancos, ajustes:{}, notas:{...(s.notas||{})}, notasAuto:Object.fromEntries(Object.keys(s.notas||{}).map(k=>[k,1])), chequesBanco:s.chequesBanco||null, debitosBanco:s.debitosBanco||null, extractosCT:s.extractosCT||null, estados:{}, exclGrupo:{}, excluir:EXCLUIR_DEF,
     feriados:{...FERIADOS_DEF}, arrastrar:false, modoRec:'mixto', log:[], fuentes:s.fuentes, archivosBanco:s.archivosBanco };
 }
 let E = null;
@@ -214,6 +214,7 @@ function fusionarSeed(){
   for (const k of Object.keys(E.notasAuto)) if (!(k in (SEED.notas||{}))) { delete E.notas[k]; delete E.notasAuto[k]; }
   for (const [k,v] of Object.entries(SEED.notas||{})) if (!(k in E.notas) || E.notasAuto[k]) { E.notas[k]=v; E.notasAuto[k]=1; }
   E.chequesBanco = SEED.chequesBanco || null;
+  E.debitosBanco = SEED.debitosBanco || null;
   E.extractosCT = SEED.extractosCT || null;
   for (const [k,v] of Object.entries(SEED.vencido)) if (!E.vencido[k]) E.vencido[k]=v;
   for (const [k,v] of Object.entries(SEED.saldoInicial)) if (!(k in E.saldoInicial)) E.saldoInicial[k]=v;
@@ -260,7 +261,9 @@ function colAuto(nombre){
 // Proveedores que en las planillas van en una columna de gastos (salvo que en Opciones se elija otra)
 const MAPA_FIJO = [
   [/\bDYD\b|D ?Y ?D CONSULTORES/, 'estudio'],                          // estudio contable
-  [/COMPUTACION IDEA|GESCOM|AXUM|DIGIP/, 'sistemas'],                    // sistemas
+  // se pagan por débito automático de Galicia y ya entran en su fecha real (Franco, 10/12/2026)
+  [/COMPUTACION IDEA|GESCOM|AXUM|OLEIROS|MERIDIONAL|FEDERACION PATRONAL/, 'no'],
+  [/DIGIP/, 'sistemas'],                                                // sistemas
   [/\bCLARO\b|TELECOM|MOVISTAR|FIBERTEL/, 'sistemas'],                  // internet
   // 'no' = no sumar: proveedores que se pagan con los E-CHEQS de Galicia (columnas de cheques);
   // sumar también sus facturas impagas de Gescom los contaba dos veces (Franco, 4/11/2026).
@@ -451,7 +454,22 @@ function estadoChq(f,col){
   if (l.every(x=>x.tipo==='deb')) return 'ok';
   return f < leidoChq() ? 'pend' : '';
 }
-function estadoCelda(f,col){ return estadoChq(f,col) || E.estados[f+'|'+col] || ''; }
+/* DÉBITOS AUTOMÁTICOS de Galicia: verde si todo lo del día ya se debitó, ámbar si pasó la fecha y
+   sigue pendiente. Si la celda tiene además algo de la planilla, no se pinta sola. */
+function debitosIdx(){
+  const db=E.debitosBanco, k=db&&db.items ? db.leido+'|'+db.items.length : '';
+  if (debitosIdx.k===k) return debitosIdx.c;
+  const c={};
+  if (k) for (const [,,venc,monto,estado,col] of db.items) (c[venc+'|'+col]=c[venc+'|'+col]||[]).push({monto,estado});
+  debitosIdx.k=k; debitosIdx.c=c; return c;
+}
+function estadoDeb(f,col){
+  const l=debitosIdx()[f+'|'+col];
+  if (!l || Math.abs(l.reduce((a,x)=>a+x.monto,0)-(pagosDe(f)[col]||0))>1) return '';
+  if (l.every(x=>x.estado==='Ejecutado')) return 'ok';
+  return f < E.debitosBanco.leido && l.some(x=>x.estado==='Pendiente') ? 'pend' : '';
+}
+function estadoCelda(f,col){ return estadoChq(f,col) || estadoDeb(f,col) || E.estados[f+'|'+col] || ''; }
 function chequesSinCubrir(){
   const l=leidoChq(), out=[];
   for (const v of Object.values(chequesIdx())) for (const x of v) if (x.pago<l && x.tipo!=='deb') out.push(x);
@@ -941,6 +959,7 @@ function abrirImport(){
     <div><span>💵 Caja tesorería en vivo</span><span class="x">${VIVO&&VIVO.caja?'hasta '+(Object.keys(VIVO.caja).sort().pop()||'—'):'todavía no conectada'}</span></div>
     <div><span>💵 Caja tesorería (planillas)</span><span class="x">hasta ${ultCaja}</span></div>
     <div><span>🧾 E-CHEQS (TP y RL)</span><span class="x">${E.chequesBanco?'Galicia, lectura del '+E.chequesBanco.fecha.split('-').reverse().join('/')+' en adelante':'de las planillas'}</span></div>
+    <div><span>🔄 Débitos automáticos</span><span class="x">${E.debitosBanco?'Galicia, lectura del '+dmy(E.debitosBanco.leido)+'; para adelante repite el último mes':'sin lectura'}</span></div>
     ${Object.entries(cuentas).map(([c,f])=>`<div><span>🏦 ${esc(c)}</span><span class="x">hasta ${f}</span></div>`).join('')}
    </div>
    <div class="aviso">Las transferencias del Control se actualizan solas cada 2 horas (lunes a sábado). Mientras la caja en vivo no esté conectada, la caja de octubre en adelante vive en Google Drive (planilla Finanzas_Diarias del mes): bajala como Excel (Archivo → Descargar → .xlsx) y soltala acá. Los extractos se bajan del homebanking, igual que para el Control de Transferencias. Si volvés a cargar un extracto, reemplaza los días y la cuenta que trae: no se duplica.</div>
