@@ -188,7 +188,7 @@ const FERIADOS_DEF = {
 function nuevoEstado(){
   const s = JSON.parse(JSON.stringify(SEED));
   return { v:1, columnas:s.columnas, pagos:s.pagos, estimado:s.estimado, vencido:s.vencido, saldoInicial:s.saldoInicial,
-    caja:s.caja, bancos:s.bancos, ajustes:{}, notas:{...(s.notas||{})}, notasAuto:Object.fromEntries(Object.keys(s.notas||{}).map(k=>[k,1])), chequesBanco:s.chequesBanco||null, debitosBanco:s.debitosBanco||null, extractosCT:s.extractosCT||null, estados:{}, exclGrupo:{}, excluir:EXCLUIR_DEF,
+    caja:s.caja, bancos:s.bancos, ajustes:{}, notas:{...(s.notas||{})}, notasAuto:Object.fromEntries(Object.keys(s.notas||{}).map(k=>[k,1])), chequesBanco:s.chequesBanco||null, debitosBanco:s.debitosBanco||null, extractosCT:s.extractosCT||null, estados:{...(s.marcas||{})}, marcasVistas:Object.fromEntries(Object.keys(s.marcas||{}).map(k=>[k,1])), exclGrupo:{}, excluir:EXCLUIR_DEF,
     feriados:{...FERIADOS_DEF}, arrastrar:false, modoRec:'mixto', log:[], fuentes:s.fuentes, archivosBanco:s.archivosBanco };
 }
 let E = null;
@@ -216,6 +216,9 @@ function fusionarSeed(){
   E.chequesBanco = SEED.chequesBanco || null;
   E.debitosBanco = SEED.debitosBanco || null;
   E.extractosCT = SEED.extractosCT || null;
+  // pagos hechos revisados contra Galicia y Gescom: se marcan una vez, sin pisar una marca puesta a mano
+  E.marcasVistas = E.marcasVistas || {};
+  for (const [k,v] of Object.entries(SEED.marcas||{})) if (!E.marcasVistas[k]) { E.marcasVistas[k]=1; if (!E.estados[k]) E.estados[k]=v; }
   for (const [k,v] of Object.entries(SEED.vencido)) if (!E.vencido[k]) E.vencido[k]=v;
   for (const [k,v] of Object.entries(SEED.saldoInicial)) if (!(k in E.saldoInicial)) E.saldoInicial[k]=v;
   E.fuentes = SEED.fuentes; E.archivosBanco = SEED.archivosBanco; E.seedVer = SEED.generado;
@@ -637,7 +640,7 @@ function renderMes(){
     <div class="tarjeta"><div class="t">Estado de pagos</div><div class="v" style="font-size:14px"><span style="color:var(--verdeb)">✔ $ ${f0(T.pagado)||0}</span></div><div class="s"><span style="color:var(--rojob)">✖ $ ${f0(T.impago)||0}</span> · pendiente $ ${f0(T.pendiente)||0}</div></div>
     <div class="tarjeta"><div class="t">Saldo de caja al cierre</div><div class="v ${C.saldoFinal<0?'neg':''}">$ ${fmt0.format(C.saldoFinal)}</div><div class="s">Inicial $ ${fmt0.format(C.saldoIni)} <a href="#" id="editSaldoIni">editar</a></div></div>
   </div>
-  <div class="leyenda"><span><i style="background:var(--verde)"></i>1 clic: pagado</span><span><i style="background:var(--rojo)"></i>2 clics: no pagado / vencido</span><span><i style="background:var(--amar)"></i>cheque con fecha pasada que todavía no se debitó (Galicia)</span><span><i style="box-shadow:inset 3px 0 0 #8b5cf6"></i>incluye facturas de Pago proveedores</span>
+  <div class="leyenda"><span><i style="background:var(--verde)"></i>1 clic: pagado</span><span><i style="background:var(--rojo)"></i>2 clics: no pagado / vencido</span><span><i style="background:var(--amar)"></i>cheque sin debitar o pago hecho en parte (Galicia)</span><span><i style="box-shadow:inset 3px 0 0 #8b5cf6"></i>incluye facturas de Pago proveedores</span>
    <span><i style="background:var(--finde)"></i>Fin de semana</span><span><i style="background:var(--feriado)"></i>Feriado</span>
    <span>Clic derecho (o clic en celda vacía): editar monto</span><span><span class="badge b-r">R</span> real · <span class="badge b-e">E</span> estimada · <span class="badge b-w">!</span> falta caja o rendiciones</span></div>
   <div class="tablawrap" data-k="${k}"><table class="flujo"><thead>`;

@@ -275,6 +275,22 @@ def debitos_del_banco(pagos, notas):
     return {'leido': leido, 'items': [[x['emp'], x['empresa'], x['venc'], round(x['monto'], 2), x['estado'], x['col']]
                                        for x in sorted(items, key=lambda x: x['venc'])]}
 data['debitosBanco'] = debitos_del_banco(data['pagos'], data['notas'])
+
+# --- PAGOS HECHOS (pedido de Franco, 11/12/2026): celdas de la planilla ya revisadas contra las
+# transferencias de Galicia y las facturas impagas de Gescom, en tools/pagos-hechos.secret (no se sube):
+# {"AAAA-MM-DD|columna": ["ok" pagado | "pend" pagado en parte, "de donde sale"]}. El panel las marca
+# una sola vez: si despues se cambia la marca a mano, manda la mano.
+def pagos_hechos(notas):
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pagos-hechos.secret')
+    if not os.path.exists(ruta):
+        return {}
+    marcas = json.load(open(ruta, encoding='utf-8'))
+    for k, (st, txt) in marcas.items():
+        assert st in ('ok', 'pend'), k
+        notas[k] = notas[k] + ' · ' + txt if k in notas else txt
+    print('pagos hechos: %d marcas' % len(marcas))
+    return {k: v[0] for k, v in marcas.items()}
+data['marcas'] = pagos_hechos(data['notas'])
 # --- caja tesoreria
 def caja_file(mes):
     c=[p for p in glob.glob('W:/Tesoreria/Finanzas_Diarias_*.xlsx') if MESES[mes-1][:4] in norm(os.path.basename(p))]
