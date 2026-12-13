@@ -1456,6 +1456,9 @@ td.ip-base.clickable{cursor:pointer}
     <button type="button" class="tab-btn" data-tab-btn="tienda-perfecta">Tienda Perfecta</button>
 
 
+    <button type="button" class="tab-btn" data-tab-btn="actualizacion-tp">Actualización de Tienda Perfecta</button>
+
+
     <button type="button" class="tab-btn" data-tab-btn="invendible">Invendible</button>
 
 
@@ -2994,6 +2997,15 @@ td.ip-base.clickable{cursor:pointer}
 
 
 
+
+  <div class="tab-panel" data-tab-panel="actualizacion-tp">
+
+  <h2 class="section-title">Actualización de Tienda Perfecta — Infaltables del portafolio</h2>
+  <p class="section-note">
+    Infaltables del portafolio por <b>segmento</b> y <b>taxonomía</b> (A, B, C y D), región <b>Costa</b>. Las taxonomías C y D tuvieron una actualización. <span id="atp-extraido"></span>
+  </p>
+  <div id="atp-contenido"><p class="section-note">Cargando…</p></div>
+  </div>
 
   <div class="tab-panel" data-tab-panel="tienda-perfecta">
 
@@ -4893,7 +4905,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-10-c';
+const BUILD = '2026-12-13-a';
 
 
 (function chequearVersion(){
@@ -13433,5 +13445,37 @@ if (!MES_SEL) {
       </table></div>
       <p class="foot-note">Precios por unidad con IVA, de la Lista General de Gescom al 02/12/2026. Los combos bonifican 2 de cada 10 unidades (8+2) o 3 de cada 10 (7+3), por eso el descuento es de 20 % y 30 %. La excepción es Maní Pelado 135GX40X1, que cuesta $ 2.500,01 con IVA (con el combo 8+2: $ 2.000,01).</p>`;
   }).catch(() => { cont.innerHTML = '<p class="section-note">No se pudieron cargar los datos de AFH.</p>'; });
+})();
+</script>
+
+<script>
+// Solapa Actualización de Tienda Perfecta: pepsico/infaltables_tp.json (infaltables por segmento y taxonomía, del Excel "Infaltables Costa")
+(function pintarActualizacionTp(){
+  const cont = document.getElementById('atp-contenido');
+  if (!cont) return;
+  fetch('infaltables_tp.json' + CACHE_BUST).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) { cont.innerHTML = '<p class="section-note">No hay infaltables cargados.</p>'; return; }
+    const letras = d.taxonomias || ['A', 'B', 'C', 'D'];
+    const ex = document.getElementById('atp-extraido');
+    if (ex && d.actualizado) ex.textContent = 'Actualizado al ' + d.actualizado.slice(8, 10) + '/' + d.actualizado.slice(5, 7) + '.';
+    const resumen = d.segmentos.map(s => `<tr><td class="name">${escHtml(s.nombre)}</td>${letras.map(L => `<td>${fmt((s.por[L] || []).length)}</td>`).join('')}</tr>`).join('');
+    const bloques = d.segmentos.map(s => {
+      const filas = s.productos.map(p => `<tr><td class="name">${escHtml(p)}</td>${letras.map(L => (s.por[L] || []).includes(p) ? '<td style="text-align:center;font-weight:700;color:#1a7f37">✓</td>' : '<td style="text-align:center;color:#b0b0b0">—</td>').join('')}</tr>`).join('');
+      return `<h3 class="subsection-title">${escHtml(s.nombre)}</h3>
+        <div class="table-scroll"><table>
+          <thead><tr class="cols"><th class="name-col">Infaltable</th>${letras.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+          <tbody>${filas}</tbody>
+          <tfoot><tr><td class="name">Cantidad de infaltables</td>${letras.map(L => `<td>${fmt((s.por[L] || []).length)}</td>`).join('')}</tr></tfoot>
+        </table></div>`;
+    }).join('');
+    cont.innerHTML = `
+      <h3 class="subsection-title">Resumen: cantidad de infaltables por segmento y taxonomía</h3>
+      <div class="table-scroll"><table>
+        <thead><tr class="cols"><th class="name-col">Segmento</th>${letras.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+        <tbody>${resumen}</tbody>
+      </table></div>
+      ${bloques}
+      <p class="foot-note">✓ = el producto es infaltable para esa taxonomía en ese segmento. MB, SB, LB, KB, XLB e IB son los tamaños de cada producto, como figuran en el listado de infaltables.</p>`;
+  }).catch(() => { cont.innerHTML = '<p class="section-note">No se pudieron cargar los infaltables.</p>'; });
 })();
 </script>
