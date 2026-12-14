@@ -1234,7 +1234,7 @@ td.ip-base.clickable{cursor:pointer}
     Medida en <b>kilogramos</b>. Acumulado del <b id="sub-periodo-inicio">01/09</b> hasta hoy, actualizado automáticamente por API dos
 
 
-    veces por día (días hábiles = lunes a viernes, el sábado cuenta medio día y el domingo no cuenta; el día en curso cuenta como trabajado recién cuando ya arrancó la venta, o sea cuando hay pedidos de al menos 15 clientes). <span id="sub-dias-venta"></span> El <b>Avance</b> es
+    veces por día (días hábiles = lunes a viernes, el sábado cuenta medio día y el domingo no cuenta; el día en curso no cuenta como trabajado hasta que termina la jornada de ventas, así la tendencia no baja por un día con ventas parciales). <span id="sub-dias-venta"></span> El <b>Avance</b> es
 
 
     contra el objetivo prorrateado a la fecha, no contra el objetivo total del mes.
@@ -4905,7 +4905,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-13-b';
+const BUILD = '2026-12-14-a';
 
 
 (function chequearVersion(){
