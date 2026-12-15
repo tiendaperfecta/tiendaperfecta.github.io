@@ -145,6 +145,9 @@ DIAS_CAP = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domi
 # a veces otros codigos (deposito, mayorista, otros canales) que no son parte
 # de este tablero.
 VENDEDORES_PEPSICO = {str(i) for i in range(1, 13)}
+# Vendedores con ventas que todavia no tienen fila en el panel (sin objetivo cargado, p. ej. la V13): sus kg se SUMAN
+# al total de la venta (acumulado, real, tendencia) pero no aparecen como fila. Salen en "otros" del avance_kg_vendedor.json.
+VENDEDORES_SIN_FILA = {"13"}
 
 # TipoDeVenta tal como lo devuelve el reporte (texto legible, no codigo).
 # Confirmado contra el mes completo (25/09): Venta, Devolucion por Rechazo,
@@ -474,7 +477,7 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
         if pedido_hasta and (l.get("fp") or l.get("fcomp") or "")[:10] > pedido_hasta.isoformat():
             continue
         codven = cod(l.get("ven"))
-        if codven not in VENDEDORES_PEPSICO:
+        if codven not in VENDEDORES_PEPSICO | VENDEDORES_SIN_FILA:
             continue
         a = articulo_de(cod(l.get("item")), cod(l.get("emp")))
         if not a:
@@ -493,7 +496,7 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
     # el acumulado (3.110 kg) y el "Real" (761 kg) coinciden con la fecha de entrega, no con la
     # de pedido (con pedido el acumulado daba 1.691 kg porque los pedidos del viernes se entregan el sabado).
     for l in lineas_pepsico(hoy - dt.timedelta(days=45), hoy, "entrega"):
-        if l.get("tipo") != "VEN" or cod(l.get("ven")) not in VENDEDORES_PEPSICO:
+        if l.get("tipo") != "VEN" or cod(l.get("ven")) not in VENDEDORES_PEPSICO | VENDEDORES_SIN_FILA:
             continue
         a = articulo_de(cod(l.get("item")), cod(l.get("emp")))
         tags = (a or {}).get("tags") or []
@@ -509,7 +512,7 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
     dias_pedido_grupo = {}     # fecha de pedido -> [kg *P01, kg *P02] (para reconstruir el acumulado de un dia pasado)
     dias_pedido_vg = {}        # codven -> fecha de pedido -> [kg *P01, kg *P02] (lo mismo, por vendedor)
     for l in lineas_pepsico(hoy - dt.timedelta(days=45), hoy, "pedido"):
-        if l.get("tipo") != "VEN" or cod(l.get("ven")) not in VENDEDORES_PEPSICO:
+        if l.get("tipo") != "VEN" or cod(l.get("ven")) not in VENDEDORES_PEPSICO | VENDEDORES_SIN_FILA:
             continue
         a = articulo_de(cod(l.get("item")), cod(l.get("emp")))
         tags = (a or {}).get("tags") or []
@@ -526,7 +529,7 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
     hoy_iso = hoy.isoformat()
     hace7, hace14 = (hoy - dt.timedelta(days=7)).isoformat(), (hoy - dt.timedelta(days=14)).isoformat()
     kg_vendedores = []
-    for codven in sorted(set(acc) | {c for c in VENDEDORES_PEPSICO if vend.get(c) in objetivos}, key=lambda c: int(c)):
+    for codven in sorted((set(acc) - VENDEDORES_SIN_FILA) | {c for c in VENDEDORES_PEPSICO if vend.get(c) in objetivos}, key=lambda c: int(c)):
         x = acc.get(codven, {"p1a": 0.0, "p2a": 0.0, "mn": 0.0, "dias": {}})
         nombre = vend.get(codven, codven)
         p1o, p2o = objetivos.get(nombre, (0.0, 0.0))
@@ -548,6 +551,20 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
             "ultima": round(dias_pedido.get(codven, {}).get(hace7, 0.0), 2),
             "acumuladoMN": round(x["mn"], 2),
         })
+    otros = []
+    for codven in sorted(VENDEDORES_SIN_FILA & set(acc), key=lambda c: int(c)):
+        x = acc[codven]
+        p1a, p2a = x["p1a"], x["p2a"]
+        ta = round(p1a + p2a, 2)
+        otros.append({
+            "n": vend.get(codven, codven), "p1a": round(p1a, 2), "p2a": round(p2a, 2), "ta": ta,
+            "promedio": round(ta / dias_trabajados, 2) if dias_trabajados else 0.0,
+            "tendencia": round(ta / dias_trabajados * dias_habiles, 2) if dias_trabajados else 0.0,
+            "real": round(dias_pedido.get(codven, {}).get(hoy_iso, 0.0), 2),
+            "penult": round(dias_pedido.get(codven, {}).get(hace14, 0.0), 2),
+            "ultima": round(dias_pedido.get(codven, {}).get(hace7, 0.0), 2),
+            "acumuladoMN": round(x["mn"], 2),
+        })
     print("Avance kg desde la base: objetivos de %s%s" % (mes_obj, "" if mes_obj == hoy.strftime("%Y-%m") else " (congelados)"))
 
     # Historial diario (selector de fecha): kg de los pedidos tomados cada dia, igual que el "Real" de Gescom.
@@ -557,8 +574,8 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
             historial_por_dia[fecha] = historial_por_dia.get(fecha, 0.0) + kg
     historial_out = [{"fecha": f, "kg": round(k, 2), "p1": round(dias_pedido_grupo.get(f, [0.0, 0.0])[0], 2),
                       "p2": round(dias_pedido_grupo.get(f, [0.0, 0.0])[1], 2),
-                      "v": {vend.get(cv, cv): round(dp[f], 2) for cv, dp in dias_pedido.items() if abs(dp.get(f, 0.0)) > 0.005},
-                      "vg": {vend.get(cv, cv): [round(g[f][0], 2), round(g[f][1], 2)] for cv, g in dias_pedido_vg.items() if f in g}}
+                      "v": {vend.get(cv, cv): round(dp[f], 2) for cv, dp in dias_pedido.items() if cv in VENDEDORES_PEPSICO and abs(dp.get(f, 0.0)) > 0.005},
+                      "vg": {vend.get(cv, cv): [round(g[f][0], 2), round(g[f][1], 2)] for cv, g in dias_pedido_vg.items() if cv in VENDEDORES_PEPSICO and f in g}}
                      for f, k in sorted(historial_por_dia.items()) if abs(k) > 0.005]
     if escribir_historial:
         escribir("historial_diario.json", historial_out)
@@ -569,6 +586,7 @@ def traer_avance_kg(api, hoy, dias_habiles, dias_trabajados, pedido_hasta=None, 
         "objetivoSB": round(sum(v["p2o"] for v in kg_vendedores), 2),
         "diasHabiles": dias_habiles, "diasTrabajados": dias_trabajados,
         "vendedores": kg_vendedores,
+        "otros": otros,
         "fuente": "base propia (renglones por fecha de entrega); objetivos de %s" % mes_obj,
     }
 
@@ -637,7 +655,7 @@ def corregir_historial_diario(filas, previo, hoy):
         for f in filas:
             if f.get("TipoDeVenta") != TIPO_VENTA or "PEPSICO" not in (f.get("Proveedor") or "").upper():
                 continue
-            if cod(f.get("CodVendedor")) not in VENDEDORES_PEPSICO:
+            if cod(f.get("CodVendedor")) not in VENDEDORES_PEPSICO | VENDEDORES_SIN_FILA:
                 continue
             a = por_desc.get((f.get("Articulo") or "").strip().upper())
             tags = (a or {}).get("tags") or []
@@ -650,7 +668,7 @@ def corregir_historial_diario(filas, previo, hoy):
                 d_["kg"] += kg_f
                 d_["p1" if "*P01" in tags else "p2"] += kg_f
                 nom_v = (f.get("Vendedor") or "").strip()
-                if nom_v:
+                if nom_v and cod(f.get("CodVendedor")) in VENDEDORES_PEPSICO:
                     d_["v"][nom_v] = d_["v"].get(nom_v, 0.0) + kg_f
                     gg = d_["vg"].setdefault(nom_v, [0.0, 0.0])
                     gg[0 if "*P01" in tags else 1] += kg_f
@@ -713,6 +731,12 @@ def aplicar_override_gescom(avance, hoy, dias_habiles, dias_trabajados):
             "real": round(o["real"], 2), "ultima": round(o["ultima"], 2), "penult": round(o["penult"], 2),
             "acumuladoMN": round(o["mn"], 2),
         })
+    if ov.get("otros") is not None:
+        # vendedores sin fila (V13): el reporte de Gescom no los trae, salen del detalle de ventas de Gescom
+        avance["otros"] = [{**o, "ta": round(num(o.get("p1a")) + num(o.get("p2a")), 2),
+                            "promedio": round((num(o.get("p1a")) + num(o.get("p2a"))) / dias_trabajados, 2) if dias_trabajados else 0.0,
+                            "tendencia": round((num(o.get("p1a")) + num(o.get("p2a"))) / dias_trabajados * dias_habiles, 2) if dias_trabajados else 0.0}
+                           for o in ov["otros"]]
     avance["fuente"] = "Gescom (reporte Avance de Ventas Pepsico, extraido %s) mientras la base no sincroniza; objetivos de %s" % (ov.get("extraido", ""), hoy.strftime("%Y-%m"))
     try:
         hist = json.loads((DIR / "historial_diario.json").read_text(encoding="utf-8"))
