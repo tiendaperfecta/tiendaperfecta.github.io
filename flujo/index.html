@@ -442,7 +442,7 @@ function grupoExcluido(f,g){ const k=f+'|'+g[0]+'|'+g[1]; if (k in E.exclGrupo) 
    24-48 h. La celda se pinta sola: verde si todos los cheques del día se debitaron, ámbar si su
    fecha ya pasó y falta alguno. Para las celdas con cheques del banco manda el banco, no el clic. */
 const COL_CHQ = {TP:'chq_tp', RL:'chq_rl'};
-const TIPO_CHQ = {'Pagado':'deb', 'Depósito en proceso':'dep'};   // el resto: sin depositar
+const TIPO_CHQ = {'Pagado':'deb', 'Cubierto':'deb', 'Depósito en proceso':'dep'};   // el resto: sin depositar. Cubierto: Franco avisa que hay fondos para el débito del día
 function chequesIdx(){
   const cb=E.chequesBanco, k=cb&&cb.items ? cb.leido+'|'+cb.items.length : '';
   if (chequesIdx.k===k) return chequesIdx.c;
@@ -481,7 +481,7 @@ function chequesSinCubrir(){
 const dmy = f => f.split('-').reverse().join('/');
 const sumar30 = f => iso(new Date(new Date(f+'T12:00:00').getTime()+30*864e5));
 function textoChq(x){
-  if (x.tipo==='deb') return '✔ debitado';
+  if (x.tipo==='deb') return x.estado==='Cubierto' ? '✔ cubierto, se debita en el día' : '✔ debitado';
   if (x.tipo==='dep') return '⏳ en depósito (se debita en 24-48 h)';
   return x.pago < leidoChq() ? `✖ sin depositar · puede caer hasta el ${dmy(sumar30(x.pago))}` : '· '+x.estado.toLowerCase();
 }

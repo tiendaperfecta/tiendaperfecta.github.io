@@ -20,7 +20,7 @@ try {
   git commit -q -m "chore(flujo): refresh data $(Get-Date -Format 'yyyy-MM-dd')" -- flujo/data.enc.json flujo/fecha.txt
   # los robots de axum/georgalos suben seguido: si el push choca, se rebasa y se reintenta
   for ($i = 1; $i -le 3; $i++) {
-    git push -q origin main
+    git push -q origin HEAD:main   # HEAD y no main: la carpeta puede estar en otra rama (15/12 quedaba sin publicar)
     if ($LASTEXITCODE -eq 0) { Anotar 'Actualizado y subido.'; exit 0 }
     git pull --rebase --autostash -q origin main
   }
