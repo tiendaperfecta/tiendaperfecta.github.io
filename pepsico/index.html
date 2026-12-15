@@ -4905,7 +4905,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-14-b';
+const BUILD = '2026-12-14-c';
 
 
 (function chequearVersion(){
@@ -11545,24 +11545,25 @@ if (kgAvanceMeta) {
 
 
   const m = kgAvanceMeta;
-
-
+  // Vendedores sin fila en la tabla (V13, todavia sin objetivo): sus kg se suman a los totales.
+  const otros = m.otros || [];
+  const otrosSum = k => otros.reduce((s,o)=>s+(Number(o[k])||0),0);
   diasRestantesGlobal = (m.diasHabiles||0) - (m.diasTrabajados||0);
 
 
   const diasVentaEl = document.getElementById('sub-dias-venta');
 
 
-  if (diasVentaEl) diasVentaEl.innerHTML = `Vamos <b>${fmt(m.diasTrabajados||0,1)} días de venta</b> de ${fmt(m.diasHabiles||0,1)} del mes (quedan ${fmt(Math.max(diasRestantesGlobal,0),1)}).`;
+  if (diasVentaEl) diasVentaEl.innerHTML = `Vamos <b>${fmt(m.diasTrabajados||0,1)} días de venta</b> de ${fmt(m.diasHabiles||0,1)} del mes (quedan ${fmt(Math.max(diasRestantesGlobal,0),1)}).` + (otros.length ? ` El total incluye ${fmt(otrosSum('ta'),1)} kg de ${otros.map(o=>escHtml(o.n)).join(', ')}, que todavía no tiene fila en la tabla.` : '');
 
 
-  const totPG = rows.reduce((s,r)=>s+r.p1o,0), acumPG = rows.reduce((s,r)=>s+r.p1a,0);
+  const totPG = rows.reduce((s,r)=>s+r.p1o,0), acumPG = rows.reduce((s,r)=>s+r.p1a,0) + otrosSum('p1a');
 
 
-  const totSB = rows.reduce((s,r)=>s+r.p2o,0), acumSB = rows.reduce((s,r)=>s+r.p2a,0);
+  const totSB = rows.reduce((s,r)=>s+r.p2o,0), acumSB = rows.reduce((s,r)=>s+r.p2a,0) + otrosSum('p2a');
 
 
-  const totTo = rows.reduce((s,r)=>s+r.to,0), totTa = rows.reduce((s,r)=>s+r.ta,0);
+  const totTo = rows.reduce((s,r)=>s+r.to,0), totTa = rows.reduce((s,r)=>s+r.ta,0) + otrosSum('ta');
 
 
   const ratio = m.diasHabiles ? m.diasTrabajados/m.diasHabiles : 0;
@@ -11586,13 +11587,13 @@ if (kgAvanceMeta) {
   document.getElementById('kpi-avance-fecha').innerHTML = `${fmt(pctTo,1)}<span class="unit">%</span>`;
 
 
-  const tendTotal = rows.reduce((s,r)=>s+r.tendencia,0);
+  const tendTotal = rows.reduce((s,r)=>s+r.tendencia,0) + otrosSum('tendencia');
 
 
   document.getElementById('kpi-tendencia').innerHTML = `${fmt(tendTotal)}<span class="unit">kg</span>`;
 
 
-  const realTotal = rows.reduce((s,r)=>s+r.real,0);
+  const realTotal = rows.reduce((s,r)=>s+r.real,0) + (realHoyViejo ? 0 : otrosSum('real'));
 
 
   realHoyActual = realTotal;
@@ -11673,7 +11674,7 @@ if (kgAvanceMeta) {
       <td>${fmt(totTo)}</td><td>${fmt(totTa)}</td><td>${fmt(pctTo,1)}%</td>
 
 
-      <td>${fmt(rows.reduce((s,r)=>s+r.promedio,0),1)}</td>
+      <td>${fmt(rows.reduce((s,r)=>s+r.promedio,0) + otrosSum('promedio'),1)}</td>
 
 
       <td>${fmt(medianecTotal,1)}</td>
@@ -11682,10 +11683,10 @@ if (kgAvanceMeta) {
       <td>${fmt(tendTotal)}</td>
 
 
-      <td class="col-sec">${fmt(rows.reduce((s,r)=>s+r.penult,0),1)}</td>
+      <td class="col-sec">${fmt(rows.reduce((s,r)=>s+r.penult,0) + otrosSum('penult'),1)}</td>
 
 
-      <td class="col-sec">${fmt(rows.reduce((s,r)=>s+r.ultima,0),1)}</td>
+      <td class="col-sec">${fmt(rows.reduce((s,r)=>s+r.ultima,0) + otrosSum('ultima'),1)}</td>
 
 
       <td>${fmt(realTotal,1)}</td>
