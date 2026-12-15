@@ -1441,6 +1441,9 @@ td.ip-base.clickable{cursor:pointer}
     <button type="button" class="tab-btn" data-tab-btn="mi-negocio">Mi Negocio+</button>
 
 
+    <button type="button" class="tab-btn" data-tab-btn="incentivo-atr">Incentivo ATR</button>
+
+
     <button type="button" class="tab-btn" data-tab-btn="cobertura">Cobertura</button>
 
 
@@ -2997,6 +3000,16 @@ td.ip-base.clickable{cursor:pointer}
 
 
 
+
+  <div class="tab-panel" data-tab-panel="incentivo-atr">
+
+  <h2 class="section-title" id="atr-titulo">Incentivo ATR</h2>
+  <p class="section-note">
+    Avance de cada vendedor en el incentivo ATR. El <b>total</b> pondera tres indicadores: <b>Sell Out Salty (PH + Global)</b> 50 %, <b>Cobertura H&amp;L (A&amp;B)</b> 20 % y <b>Frecuencia de compra</b> 30 %.
+    El <b>avance</b> es lo real sobre el objetivo (la frecuencia se topa en 110 %). <span id="atr-fuente"></span>
+  </p>
+  <div id="atr-contenido"><p class="section-note">Cargando…</p></div>
+  </div>
 
   <div class="tab-panel" data-tab-panel="actualizacion-tp">
 
@@ -4905,7 +4918,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-a';
+const BUILD = '2026-12-15-b';
 
 
 (function chequearVersion(){
@@ -13458,6 +13471,42 @@ if (!MES_SEL) {
 })();
 </script>
 
+<script>
+// Solapa Incentivo ATR: pepsico/incentivo_atr.json (planilla "Incentivo ATR 3.0", avance por vendedor y ranking)
+(function pintarIncentivoAtr(){
+  const cont = document.getElementById('atr-contenido');
+  if (!cont) return;
+  fetch('incentivo_atr.json' + CACHE_BUST).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.vendedores) { cont.innerHTML = '<p class="section-note">No hay datos del incentivo cargados.</p>'; return; }
+    const tit = document.getElementById('atr-titulo'); if (tit && d.titulo) tit.textContent = d.titulo;
+    const fu = document.getElementById('atr-fuente'); if (fu && d.fuente) fu.textContent = 'Fuente: ' + d.fuente + '.';
+    const pill = av => { const c = av >= 100 ? 'cob-verde' : av >= 90 ? 'cob-amarillo' : 'cob-rojo'; return `<span class="pill ${c}">${fmt(av, 1)}%</span>`; };
+    const pc = n => fmt(n, 1) + '%';
+    const V = d.vendedores;
+    const filas = V.map(v => `<tr>
+      <td>${v.cod}</td><td class="name">${escHtml(v.n)}</td>
+      <td>${fmt(v.so[0], 2)}</td><td>${fmt(v.so[1], 2)}</td><td>${pill(v.so[2])}</td>
+      <td>${fmt(v.cob[0], 0)}%</td><td>${pc(v.cob[1])}</td><td>${pill(v.cob[2])}</td>
+      <td>${pc(v.fr[0])}</td><td>${pc(v.fr[1])}</td><td>${pill(v.fr[2])}</td>
+      <td><b>${fmt(v.total, 2)}%</b></td><td>${fmt(v.ranking, 0)}</td></tr>`).join('');
+    const mejor = V.reduce((a, b) => (b.total > a.total ? b : a), V[0]);
+    cont.innerHTML = `
+      <div class="table-scroll"><table>
+        <thead>
+          <tr class="cols"><th rowspan="2">Cód.</th><th rowspan="2" class="name-col">Participante</th>
+            <th colspan="3">Sell Out Salty (PH + Global) · ${d.pesos.so}%</th>
+            <th colspan="3">Cobertura H&amp;L (A&amp;B) · ${d.pesos.cob}%</th>
+            <th colspan="3">Frecuencia de compra · ${d.pesos.fr}%</th>
+            <th rowspan="2">Total</th><th rowspan="2">Ranking</th></tr>
+          <tr class="cols"><th>Objetivo</th><th>Real</th><th>Avance</th><th>Objetivo</th><th>Real</th><th>Avance</th><th>Objetivo</th><th>Real</th><th>Avance</th></tr>
+        </thead>
+        <tbody>${filas}</tbody>
+      </table></div>
+      <p class="foot-note">Mejor total del equipo: <b>${escHtml(mejor.n)}</b> con ${fmt(mejor.total, 2)}%. Colores del avance: verde 100 % o más, amarillo de 90 % a 99,9 %, rojo menos de 90 %.
+      El ranking es la posición del vendedor entre todos los participantes del incentivo, tal como figura en la planilla. Los datos se cargan a mano desde esa planilla: para actualizarlos hay que pasar la planilla nueva.</p>`;
+  }).catch(() => { cont.innerHTML = '<p class="section-note">No se pudieron cargar los datos del incentivo.</p>'; });
+})();
+</script>
 <script>
 // Solapa Actualización de Tienda Perfecta: pepsico/infaltables_tp.json (infaltables por segmento y taxonomía, del Excel "Infaltables Costa")
 (function pintarActualizacionTp(){
