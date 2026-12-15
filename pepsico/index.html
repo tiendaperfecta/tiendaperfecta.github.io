@@ -1648,7 +1648,7 @@ td.ip-base.clickable{cursor:pointer}
           <th></th>
 
 
-          <th>Objetivo</th><th>Acumulado</th><th>Avance</th><th>Promedio</th><th>Media Nec.</th><th>Tendencia cierre</th><th class="col-sec">Penúlt. Vis.</th><th class="col-sec">Últ. Vis.</th><th>Real hoy</th><th>Venta $ (sin IVA)</th>
+          <th>Objetivo</th><th>Acumulado</th><th>Avance</th><th>Promedio</th><th>Media Nec.</th><th>Tendencia cierre</th><th class="col-sec">Penúlt. Vis.</th><th class="col-sec">Últ. Vis.</th><th>Real hoy</th><th>Venta $ (sin IVA) · Obj. $ (c/IVA)</th>
 
 
           <th></th>
@@ -2464,7 +2464,7 @@ td.ip-base.clickable{cursor:pointer}
     Invendible y Rechazos. No resta devoluciones ni canjes (esos se ven en sus solapas) y no está prorrateado contra
 
 
-    ningún objetivo en $.
+    el objetivo en $: el objetivo de cada vendedor (final con IVA, cargado desde el Excel de cierre) se muestra debajo de su venta, con el % de la venta con IVA (× 1,21) sobre ese objetivo del mes completo.
 
 
   </p>
@@ -4905,7 +4905,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-14-c';
+const BUILD = '2026-12-14-d';
 
 
 (function chequearVersion(){
@@ -8239,8 +8239,23 @@ let rows = [];
 
 
 let kgAvanceMeta = null;
+// Celda "Venta $": venta sin IVA + (si hay objetivo cargado para ese mes) objetivo en $ final con IVA y % de cumplimiento
+function objetivoVentaDe(nombre){
+  if (!objetivosVenta || !objetivosVenta.vendedores) return 0;
+  if (((kgAvanceMeta && kgAvanceMeta.fecha) || '').slice(0, 7) !== objetivosVenta.mes) return 0;
+  return Number(objetivosVenta.vendedores[nombre]) || 0;
+}
+function celdaVentaObjetivo(venta, objetivo){
+  let html = '$ ' + fmt(venta);
+  if (objetivo > 0) {
+    const iva = (objetivosVenta && objetivosVenta.iva) || 1.21;
+    html += `<div class="venta-obj" style="font-size:.78em;opacity:.8;white-space:nowrap" title="Objetivo en $ del mes, final con IVA. % = venta con IVA (venta × ${String(iva).replace('.', ',')}) ÷ objetivo.">Obj. $ ${fmt(objetivo)} · ${fmt(venta * iva / objetivo * 100, 1)}%</div>`;
+  }
+  return html;
+}
 
 
+let objetivosVenta = null;    // objetivos en $ (final con IVA) por vendedor, cargados a mano desde el Excel de cierre
 let realHoyViejo = false;     // el "real" del archivo es de un dia anterior: hoy todavia no tiene pedidos cargados
 
 
@@ -8250,13 +8265,11 @@ const rowsReadyPromise = Promise.all([
   fetch(BASE + 'avance_kg_vendedor.json' + CACHE_BUST).then(r => r.json()),
 
 
-  ventaVendedorPromise,
-
-
-]).then(([data, venta]) => {
-
-
+    ventaVendedorPromise,
+  fetch(BASE + 'objetivos_venta.json' + CACHE_BUST).then(r => r.ok ? r.json() : null).catch(() => null),
+]).then(([data, venta, objVenta]) => {
   kgAvanceMeta = data;
+  objetivosVenta = objVenta;
 
 
   // "Real hoy" = pedidos del dia en que se armo el archivo. Si ese dia no es hoy (todavia no corrio la
@@ -11692,7 +11705,7 @@ if (kgAvanceMeta) {
       <td>${fmt(realTotal,1)}</td>
 
 
-      <td>$ ${fmt(ventaTotal)}</td>
+            <td>${celdaVentaObjetivo(ventaTotal, rows.reduce((s,r)=>s+objetivoVentaDe(r.n),0))}</td>
 
 
       <td></td>
@@ -11860,12 +11873,8 @@ tbody.innerHTML = rows.map(r => `
     <td>${fmt(r.real,1)}</td>
 
 
-    <td>$ ${fmt(r.venta)}</td>
-
-
+        <td>${celdaVentaObjetivo(r.venta, objetivoVentaDe(r.n))}</td>
     <td></td>
-
-
     <td><input class="compromiso-input" data-vendedor="${r.n}" data-grupo="pg" type="number" step="1" placeholder="cargando…" disabled /></td>
 
 
