@@ -4918,7 +4918,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-b';
+const BUILD = '2026-12-15-c';
 
 
 (function chequearVersion(){
@@ -13430,6 +13430,37 @@ if (!MES_SEL) {
     const detRows = (alt.detalle || []).map(x => `<tr><td>${dm(x.fecha)}</td><td>${escHtml(x.codigo)}</td><td class="name">${escHtml(x.razon)}</td><td class="name">${escHtml(x.subramo)}</td><td class="name">${escHtml(x.vendedor)}</td></tr>`).join('')
       || '<tr><td colspan="5">Todavía no hay altas AFH este mes.</td></tr>';
     const money = n => n == null ? '—' : '$ ' + fmt(n, 2);
+    const pr = d.presupuestoCombos;
+    let presupuestoHtml = '';
+    if (pr) {
+      const uso = pr.uso;
+      const usados = uso ? uso.usados : null;
+      const saldo = usados == null ? null : Math.max((pr.combos || 0) - usados, 0);
+      const usoRows = uso ? (uso.porVendedor || []).map(x => `<tr><td class="name">${escHtml(x.n)}</td><td>${fmt(x.combos)}</td></tr>`).join('') : '';
+      const usoDet = uso && (uso.detalle || []).length ? `<h3 class="subsection-title">Detalle de los combos usados</h3>
+        <div class="table-scroll"><table>
+          <thead><tr class="cols"><th class="name-col">Fecha</th><th class="name-col">Cliente</th><th class="name-col">Vendedor</th><th class="name-col">Combo</th><th>Unidades</th></tr></thead>
+          <tbody>${uso.detalle.map(x => `<tr><td>${escHtml(x.fecha)}</td><td class="name">${escHtml(x.cliente)} · ${escHtml(x.razon)}</td><td class="name">${escHtml(x.vendedor)}</td><td class="name">${escHtml(x.combo)} ${escHtml(x.nombre)}</td><td>${escHtml(x.unidades)}</td></tr>`).join('')}</tbody>
+        </table></div>` : '';
+      presupuestoHtml = `
+      <h3 class="subsection-title">Presupuesto de combos AFH</h3>
+      <div class="table-scroll"><table>
+        <thead><tr class="cols"><th class="name-col">Región</th><th class="name-col">Nombre BI</th><th>Objetivo mensual</th><th>Incorporados</th><th>Combos</th><th>Extra combo</th></tr></thead>
+        <tbody><tr><td class="name">${escHtml(pr.region)}</td><td class="name">${escHtml(pr.nombreBi)}</td><td>${fmt(pr.objetivoMensual)}</td><td>${fmt(pr.incorporados)}</td><td>${fmt(pr.combos)}</td><td>${money(pr.extraCombo)}</td></tr></tbody>
+      </table></div>
+      ${uso ? `<div class="ficha-grid">
+        <div class="ficha-card"><h4>Combos AFH usados — ${escHtml(nombreMesAfh(d.mes))}</h4>
+          <div class="mn-obj-valor">${fmt(usados)} <small>de ${fmt(pr.combos)}</small></div>
+          <small>${usados ? 'quedan ' + fmt(saldo) + ' del presupuesto' : 'ningún vendedor usó los combos AFH (quedan los ' + fmt(saldo) + ' del presupuesto)'} — Gescom al ${dm(uso.hasta)}</small></div>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr class="cols"><th class="name-col">Vendedor</th><th>Combos usados</th></tr></thead>
+        <tbody>${usoRows}</tbody>
+        <tfoot><tr><td class="name">Total</td><td>${fmt(usados)}</td></tr></tfoot>
+      </table></div>
+      ${usoDet}` : '<p class="section-note">Todavía no hay datos de uso de los combos.</p>'}
+      <p class="foot-note">Cuadro de presupuesto de combos AFH cargado a mano. El uso se arma buscando los combos 480000001 a 480000005 en las ventas de Gescom del mes (entregas del mes completo); se actualiza con cada parche del panel.</p>`;
+    }
     const comboRows = (d.combos || []).map(x => `<tr><td>${escHtml(x.id)}</td><td class="name">${escHtml(x.nombre)}</td><td>${money(x.precioListaIva)}</td><td>${money(x.precioComboIva)}</td><td>${x.descuento == null ? '—' : fmt(x.descuento, 0) + '%'}</td></tr>`).join('');
     cont.innerHTML = `
       <div class="ficha-grid">
@@ -13442,6 +13473,7 @@ if (!MES_SEL) {
           <small>en ${fmt((d.subramos || []).length)} subramos (censo de Gescom)</small></div>
       </div>
 
+      ${presupuestoHtml}
       <h3 class="subsection-title">Subramos que entran en AFH</h3>
       <div class="table-scroll"><table>
         <thead><tr class="cols"><th class="name-col">Subramo</th><th>Clientes</th></tr></thead>
