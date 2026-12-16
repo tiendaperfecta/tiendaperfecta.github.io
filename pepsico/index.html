@@ -4076,6 +4076,9 @@ td.ip-base.clickable{cursor:pointer}
 
 
 
+  <div id="combos-presupuesto"></div>
+
+
   <div class="table-scroll">
 
 
@@ -4918,7 +4921,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-d';
+const BUILD = '2026-12-15-e';
 
 
 (function chequearVersion(){
@@ -10100,6 +10103,35 @@ fetch('combos_datos.json' + CACHE_BUST).then(r => r.json()).then(d => {
   renderComboBloque('comboMn', d.mn, COMBO_MN_LABELS);
 
 
+}).catch(() => {});
+
+// Presupuesto de combos del mes (pepsico/presupuesto_combos.json) contra lo usado: combos tradicionales (Axum) + Mi Negocio
+Promise.all([
+  fetch('combos_datos.json' + CACHE_BUST).then(r => r.json()),
+  fetch('presupuesto_combos.json' + CACHE_BUST).then(r => r.ok ? r.json() : null)
+]).then(([d, p]) => {
+  const cont = document.getElementById('combos-presupuesto');
+  if (!cont || !p || !d || !d.axum || !d.mn) return;
+  const suma = b => (b.rows || []).reduce((s, r) => s + (r.reconocer || 0), 0);
+  const axum = suma(d.axum), mn = suma(d.mn);
+  const usado = axum + mn;
+  const saldo = p.presupuesto - usado;
+  const pctUsado = p.presupuesto ? usado / p.presupuesto * 100 : 0;
+  const money = n => '$ ' + fmt(n);
+  cont.innerHTML = `
+    <div class="tp-summary">
+      <div class="tp-total-card">
+        <div class="tp-total-title">Presupuesto de combos ${escHtml(p.etiqueta || '')} — ${escHtml(p.distribuidor || '')}</div>
+        <div class="tp-tiles" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+          <div class="tp-tile"><div class="v">${money(p.presupuesto)}</div><div class="l">Presupuesto</div></div>
+          <div class="tp-tile"><div class="v">${money(axum)}</div><div class="l">Combos tradicionales (Axum)</div></div>
+          <div class="tp-tile"><div class="v">${money(mn)}</div><div class="l">Combos Mi Negocio</div></div>
+          <div class="tp-tile"><div class="v">${money(usado)}</div><div class="l">Usado (suma)</div></div>
+          <div class="tp-tile"><div class="v ${saldo >= 0 ? 'good' : 'bad'}">${money(saldo)}</div><div class="l">Saldo (presupuesto − usado)</div></div>
+        </div>
+        <p class="foot-note" style="margin-top:10px">Se usó el ${fmt(pctUsado, 1)}% del presupuesto. Lo usado es el A Reconocer de los combos tradicionales (Axum) más el de Mi Negocio, del período ${escHtml(d.periodoAxum || '')}. No incluye los Pep Vouchers. Presupuesto por distribuidor para ${escHtml(p.etiqueta || '')}, cargado a mano.</p>
+      </div>
+    </div>`;
 }).catch(() => {});
 
 
