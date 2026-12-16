@@ -133,7 +133,7 @@ def bajar():
         tok = gescom._token(s) if skip % 8 == 0 else tok
         pag = gescom._traer(
             s, tok, "ventas/api/v2/get?fechadesde=%s&fechahasta=%s&pagesize=500"
-            "&pagestotake=2&pagestoskip=%d" % (hoy - dt.timedelta(days=30),
+            "&pagestotake=1&pagestoskip=%d" % (hoy - dt.timedelta(days=30),
                                                hoy + dt.timedelta(days=1), skip), timeout=300)
         if not pag:
             break
@@ -141,7 +141,7 @@ def bajar():
                     "imp": v.get("importeTotal"),
                     "ok": bool((v.get("comprobantePrincipal") or {}).get("numeroComprobante"))}
                    for v in pag]
-        skip += 2
+        skip += 1  # de a 500: con 1000 por pedido la base da 500 de dia (16/12/2026)
     return detallado, padre_de, clientes, conds, vends, ventas
 
 
