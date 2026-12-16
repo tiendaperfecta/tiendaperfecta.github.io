@@ -3,6 +3,42 @@
  "diaSemana": "miercoles",
  "bySeller": [
   {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "ruta": 41,
+   "visitadosDeRuta": 10,
+   "pendientes": 31,
+   "fueraDeRuta": 1,
+   "pct": 24.4
+  },
+  {
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "ruta": 38,
+   "visitadosDeRuta": 8,
+   "pendientes": 30,
+   "fueraDeRuta": 16,
+   "pct": 21.1
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "ruta": 33,
+   "visitadosDeRuta": 2,
+   "pendientes": 31,
+   "fueraDeRuta": 0,
+   "pct": 6.1
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "ruta": 40,
+   "visitadosDeRuta": 1,
+   "pendientes": 39,
+   "fueraDeRuta": 0,
+   "pct": 2.5
+  },
+  {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
    "ruta": 34,
@@ -17,7 +53,7 @@
    "ruta": 41,
    "visitadosDeRuta": 0,
    "pendientes": 41,
-   "fueraDeRuta": 0,
+   "fueraDeRuta": 10,
    "pct": 0.0
   },
   {
@@ -26,15 +62,6 @@
    "ruta": 25,
    "visitadosDeRuta": 0,
    "pendientes": 25,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "12",
-   "vendedor": "Agustin Pogorzelski",
-   "ruta": 38,
-   "visitadosDeRuta": 0,
-   "pendientes": 38,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -48,6 +75,15 @@
    "pct": 0.0
   },
   {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
+  },
+  {
    "sellerId": "3",
    "vendedor": "Ezequiel Hack",
    "ruta": 52,
@@ -57,38 +93,11 @@
    "pct": 0.0
   },
   {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "ruta": 40,
-   "visitadosDeRuta": 0,
-   "pendientes": 40,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "ruta": 33,
-   "visitadosDeRuta": 0,
-   "pendientes": 33,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "6",
    "vendedor": "Camila Martinez",
    "ruta": 37,
    "visitadosDeRuta": 0,
    "pendientes": 37,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
-   "ruta": 41,
-   "visitadosDeRuta": 0,
-   "pendientes": 41,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -104,9 +113,9 @@
   {
    "sellerId": "9",
    "vendedor": "Ludmila Aylen Martinez",
-   "ruta": 44,
+   "ruta": 45,
    "visitadosDeRuta": 0,
-   "pendientes": 44,
+   "pendientes": 45,
    "fueraDeRuta": 0,
    "pct": 0.0
   }
@@ -750,18 +759,6 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    },
    {
-    "clientId": "1332",
-    "nombre": "FRUTICEL TOUCH S.R.L.",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
-    "clientId": "1451",
-    "nombre": "ESPINOSA FEDERICO MANUEL",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Panaderia_D"
-   },
-   {
     "clientId": "1534",
     "nombre": "GAITERO RUBEN ALBERTO",
     "localidad": "MAR DEL PLATA",
@@ -822,12 +819,6 @@
     "taxonomia": "Autoservicio Tradicional_Z"
    },
    {
-    "clientId": "2131",
-    "nombre": "PETTINA PATRICIA RAQUEL",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
-   },
-   {
     "clientId": "2172",
     "nombre": "ALCOBA PABLO DANIEL",
     "localidad": "MAR DEL PLATA",
@@ -838,12 +829,6 @@
     "nombre": "AMORETTI MARIANO DANIEL",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_B"
-   },
-   {
-    "clientId": "2175",
-    "nombre": "LOPEZ RAFAEL LEOPOLDO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_C"
    },
    {
     "clientId": "2288",
@@ -862,12 +847,6 @@
     "nombre": "BASSO MARIA CECILIA",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "2476",
-    "nombre": "HECTOR OMAR BOMBINO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
    },
    {
     "clientId": "2484",
@@ -900,18 +879,6 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    },
    {
-    "clientId": "3304",
-    "nombre": "liliana miguez",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "3780",
-    "nombre": "MIRIAM CRISTINA HILL",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_D"
-   },
-   {
     "clientId": "4099",
     "nombre": "RODOLFO RICARDO RUGGERI",
     "localidad": "MAR DEL PLATA",
@@ -928,12 +895,6 @@
     "nombre": "VARELA MARGARITA",
     "localidad": "Mar del Plata",
     "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "4292",
-    "nombre": "SERGIO ANDRES VENTURA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Fiambreria_C"
    },
    {
     "clientId": "780",
@@ -1154,6 +1115,7 @@
     "taxonomia": "Almacen/Despensa_C"
    }
   ],
+  "20": [],
   "3": [
    {
     "clientId": "1001",
@@ -1512,12 +1474,6 @@
     "taxonomia": "Estacion de Servicio_B"
    },
    {
-    "clientId": "1948",
-    "nombre": "CREMONA SA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Mayoristas_A"
-   },
-   {
     "clientId": "2263",
     "nombre": "CREMONA SA",
     "localidad": "MAR DEL PLATA",
@@ -1718,12 +1674,6 @@
     "taxonomia": "Almacen/Despensa_D"
    },
    {
-    "clientId": "1561",
-    "nombre": "CAPUANO NAZARENO ALBERTO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
-   },
-   {
     "clientId": "1608",
     "nombre": "fernando Andres pichinini",
     "localidad": "MAR DEL PLATA",
@@ -1752,12 +1702,6 @@
     "nombre": "RAMONA MABEL ALDERETE",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Autoservicio Tradicional_D"
-   },
-   {
-    "clientId": "2801",
-    "nombre": "HUANG XIAOFENG",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_A"
    },
    {
     "clientId": "2804",
@@ -2136,12 +2080,6 @@
   ],
   "7": [
    {
-    "clientId": "1244",
-    "nombre": "Melanie Johana ramell",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "139",
     "nombre": "YUEYING CHEN",
     "localidad": "MAR DEL PLATA",
@@ -2178,12 +2116,6 @@
     "taxonomia": "Almacen/Despensa_D"
    },
    {
-    "clientId": "189",
-    "nombre": "LOBOS VERONICA BEATRIZ",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Almacen/Despensa_C"
-   },
-   {
     "clientId": "1892",
     "nombre": "NICADELO SA",
     "localidad": "Mar del Plata",
@@ -2202,28 +2134,10 @@
     "taxonomia": "Almacen/Despensa_A"
    },
    {
-    "clientId": "237",
-    "nombre": "HUGO DANIEL MONTENEGRO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_B"
-   },
-   {
-    "clientId": "2426",
-    "nombre": "MONICA ELVIRA BENGOCHEA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
-   },
-   {
     "clientId": "2469",
     "nombre": "CUMELCAN S R L",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Estacion de Servicio - NO OFICIALES_B"
-   },
-   {
-    "clientId": "2475",
-    "nombre": "PLACE SILVINA ALEJANDRA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Estacion de Servicio - NO OFICIALES_A"
    },
    {
     "clientId": "27",
@@ -2256,22 +2170,10 @@
     "taxonomia": "Dietetica_D"
    },
    {
-    "clientId": "3130",
-    "nombre": "MAXIMILIANO FERNANDEZ CUARTO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "323",
     "nombre": "VICINTIN CAROLINA SILVANA",
     "localidad": "Mar del Plata",
     "taxonomia": "Panaderia_A"
-   },
-   {
-    "clientId": "3562",
-    "nombre": "JORGELINA VALERIA VIDELA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
    },
    {
     "clientId": "3782",
@@ -2296,12 +2198,6 @@
     "nombre": "Gonzales Claudia Patricia",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "413",
-    "nombre": "LUCAS ELIZONDO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_D"
    },
    {
     "clientId": "4393",
@@ -2362,18 +2258,6 @@
     "nombre": "IRUBAT S.A.",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
-    "clientId": "7648",
-    "nombre": "LIN SHAOQING",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_B"
-   },
-   {
-    "clientId": "7650",
-    "nombre": "GUOWEI CHEN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_C"
    },
    {
     "clientId": "823",
@@ -2714,6 +2598,12 @@
     "nombre": "SERVICIOS LUARCA",
     "localidad": "Mar del Plata",
     "taxonomia": "Estacion de Servicio - NO OFICIALES_Z"
+   },
+   {
+    "clientId": "2257",
+    "nombre": "Doncajulu s.a",
+    "localidad": "Mar del Plata",
+    "taxonomia": "Fiambreria_Z"
    },
    {
     "clientId": "235",
