@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-i';
+const BUILD = '2026-12-15-j';
 
 
 (function chequearVersion(){
@@ -7667,13 +7667,15 @@ const PEHUAMAR_SUB_OBJ = 30;
 const PEHUAMAR_SUB_LABELS = {Matambrito:"Pehuamar Matambrito", Chimichurri:"Pehuamar Chimichurri", LisaAcanalada90:"Pehuamar Lisa + Acanalada x90g"};
 
 
-const LAYS_SUB_OBJ = 30;
+const LAYS_SUB_OBJ = 50;   // Lays Rusticas: objetivo de cobertura 50% (los 3 sabores)
 
 
 const LAYS_SUB_LABELS = {Caprese:"Lays Rústicas Caprese", SalMarina:"Lays Rústicas Sal Marina", LimonHierbas:"Lays Rústicas Limón y Hierbas"};
 
 
 const TOSTITOS_SUB_OBJ = 30;
+// Tostitos Hierbas y Limon 90g: objetivo de cobertura por vendedor (% sobre la base A+B)
+const TOSTITOS_G90_OBJ = {'Maria Noelia Madia':38, 'Julian Nuñez':47, 'Ezequiel Hack':37, 'Lucas Giayetto':44, 'Nicolas Martinez':34, 'Camila Martinez':25, 'Ramiro Rando':27, 'Martinica Rodriguez':34, 'Ludmila Aylen Martinez':52, 'Matias Parada':38, 'Melanie Larrama':30, 'Agustin Pogorzelski':28};
 
 
 const TOSTITOS_SUB_LABELS = {G144:"Tostitos Hierbas y Limón 144g", G90:"Tostitos Hierbas y Limón 90g"};
@@ -7763,7 +7765,7 @@ function renderInnovaciones(){
   const laysHtml = Object.keys(LAYS_SUB_LABELS).map(k => `<div class="lays-side"><div class="lays-main">${productSubTable(laysSubRows, 'lays', k, LAYS_SUB_LABELS[k], LAYS_SUB_OBJ)}</div><div class="lays-img lays-img-${k}" role="img" aria-label="${LAYS_SUB_LABELS[k]}"></div></div>`).join('');
 
 
-  const tostitosHtml = Object.keys(TOSTITOS_SUB_LABELS).map(k => `<div class="lays-side"><div class="lays-main">${productSubTable(tostitosSubRows, 'tostitos', k, TOSTITOS_SUB_LABELS[k], TOSTITOS_SUB_OBJ)}</div><div class="lays-img lays-img-Tostitos" role="img" aria-label="Tostitos Hierbas y Limón"></div></div>`).join('');
+  const tostitosHtml = Object.keys(TOSTITOS_SUB_LABELS).map(k => `<div class="lays-side"><div class="lays-main">${productSubTable(tostitosSubRows, 'tostitos', k, TOSTITOS_SUB_LABELS[k], k === 'G90' ? TOSTITOS_G90_OBJ : TOSTITOS_SUB_OBJ)}</div><div class="lays-img lays-img-Tostitos" role="img" aria-label="Tostitos Hierbas y Limón"></div></div>`).join('');
 
 
   // foto del paquete al costado de la tabla de cada producto de Pehuamar
@@ -7820,16 +7822,25 @@ function tierCobertura(p){ return p>=100 ? 'cob-verde' : p>=60 ? 'cob-amarillo' 
 function productSubTable(rowsData, grupo, key, label, obj){
 
 
+  // obj: numero (mismo objetivo para todos) o {vendedor: objetivo}
+
+
+  const objDe = n => (obj && typeof obj === 'object') ? (Number(obj[n]) || 0) : obj;
+
+
   const items = rowsData.map(r => {
 
 
     const cob = r.universo ? r[key] / r.universo * 100 : 0;
 
 
-    const cump = obj ? cob / obj * 100 : 0;
+    const o = objDe(r.n);
 
 
-    return {n: r.n, universo: r.universo, count: r[key], cob, cump};
+    const cump = o ? cob / o * 100 : 0;
+
+
+    return {n: r.n, universo: r.universo, count: r[key], cob, cump, obj: o};
 
 
   });
@@ -7844,7 +7855,10 @@ function productSubTable(rowsData, grupo, key, label, obj){
   const totCob = totU ? totC/totU*100 : 0;
 
 
-  const totCump = obj ? totCob / obj * 100 : 0;
+  const totObj = (obj && typeof obj === 'object') ? (totU ? items.reduce((s,i)=>s+i.obj*i.universo,0)/totU : 0) : obj;
+
+
+  const totCump = totObj ? totCob / totObj * 100 : 0;
 
 
   const grupoClave = `${grupo}_${key}`;
@@ -7865,13 +7879,13 @@ function productSubTable(rowsData, grupo, key, label, obj){
       <tbody>
 
 
-        ${items.map(i => `<tr><td class="clickable" onclick="drillSubproducto('${i.n}','${grupoClave}','${label}')">${i.n}</td><td class="ip-base" style="text-align:right">${fmt(i.universo,0)}</td><td style="text-align:right">${fmt(i.count,0)}</td><td style="text-align:right">${fmt(obj,0)}%</td><td style="text-align:right">${fmt(i.cob,1)}%</td><td style="text-align:right"><span class="pill ${tierCobertura(i.cump)}">${fmt(i.cump,1)}%</span></td></tr>`).join('')}
+        ${items.map(i => `<tr><td class="clickable" onclick="drillSubproducto('${i.n}','${grupoClave}','${label}')">${i.n}</td><td class="ip-base" style="text-align:right">${fmt(i.universo,0)}</td><td style="text-align:right">${fmt(i.count,0)}</td><td style="text-align:right">${fmt(i.obj,0)}%</td><td style="text-align:right">${fmt(i.cob,1)}%</td><td style="text-align:right"><span class="pill ${tierCobertura(i.cump)}">${fmt(i.cump,1)}%</span></td></tr>`).join('')}
 
 
       </tbody>
 
 
-      <tfoot><tr style="font-weight:700"><td>Total PepsiCo</td><td class="ip-base" style="text-align:right">${fmt(totU,0)}</td><td style="text-align:right">${fmt(totC,0)}</td><td style="text-align:right">${fmt(obj,0)}%</td><td style="text-align:right">${fmt(totCob,1)}%</td><td style="text-align:right"><span class="pill ${tierCobertura(totCump)}">${fmt(totCump,1)}%</span></td></tr></tfoot>
+      <tfoot><tr style="font-weight:700"><td>Total PepsiCo</td><td class="ip-base" style="text-align:right">${fmt(totU,0)}</td><td style="text-align:right">${fmt(totC,0)}</td><td style="text-align:right">${fmt(totObj, Number.isInteger(totObj) ? 0 : 1)}%</td><td style="text-align:right">${fmt(totCob,1)}%</td><td style="text-align:right"><span class="pill ${tierCobertura(totCump)}">${fmt(totCump,1)}%</span></td></tr></tfoot>
 
 
     </table>
