@@ -4918,7 +4918,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-c';
+const BUILD = '2026-12-15-d';
 
 
 (function chequearVersion(){
@@ -13436,7 +13436,6 @@ if (!MES_SEL) {
       const uso = pr.uso;
       const usados = uso ? uso.usados : null;
       const saldo = usados == null ? null : Math.max((pr.combos || 0) - usados, 0);
-      const usoRows = uso ? (uso.porVendedor || []).map(x => `<tr><td class="name">${escHtml(x.n)}</td><td>${fmt(x.combos)}</td></tr>`).join('') : '';
       const usoDet = uso && (uso.detalle || []).length ? `<h3 class="subsection-title">Detalle de los combos usados</h3>
         <div class="table-scroll"><table>
           <thead><tr class="cols"><th class="name-col">Fecha</th><th class="name-col">Cliente</th><th class="name-col">Vendedor</th><th class="name-col">Combo</th><th>Unidades</th></tr></thead>
@@ -13453,11 +13452,6 @@ if (!MES_SEL) {
           <div class="mn-obj-valor">${fmt(usados)} <small>de ${fmt(pr.combos)}</small></div>
           <small>${usados ? 'quedan ' + fmt(saldo) + ' del presupuesto' : 'ningún vendedor usó los combos AFH (quedan los ' + fmt(saldo) + ' del presupuesto)'} — Gescom al ${dm(uso.hasta)}</small></div>
       </div>
-      <div class="table-scroll"><table>
-        <thead><tr class="cols"><th class="name-col">Vendedor</th><th>Combos usados</th></tr></thead>
-        <tbody>${usoRows}</tbody>
-        <tfoot><tr><td class="name">Total</td><td>${fmt(usados)}</td></tr></tfoot>
-      </table></div>
       ${usoDet}` : '<p class="section-note">Todavía no hay datos de uso de los combos.</p>'}
       <p class="foot-note">Cuadro de presupuesto de combos AFH cargado a mano. El uso se arma buscando los combos 480000001 a 480000005 en las ventas de Gescom del mes (entregas del mes completo); se actualiza con cada parche del panel.</p>`;
     }
