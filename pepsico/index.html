@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-g';
+const BUILD = '2026-12-15-h';
 
 
 (function chequearVersion(){
@@ -7301,11 +7301,21 @@ const ventaVendedorPromise = fetch(BASE + 'venta_vendedor.json' + CACHE_BUST).th
 
 
 let frescuraData = null;
+let frescuraSacados = 0;
 
 
 fetch(BASE + 'frescura_data.json' + CACHE_BUST).then(r => r.json()).then(data => {
 
 
+  // Articulos en rojo que ya se vendieron y se sacan del seguimiento (solo para la foto del 14/12; una foto nueva vuelve a mostrar todo).
+  // Se deja el 3DMEGAQUESO23GX120 (3D x 23 g).
+  const FRESCURA_SACAR = {tomada: '2026-12-14', codigos: ['300052790', '300050336', '300060192', '300052757']};
+  frescuraSacados = 0;
+  if (data && data.tomada === FRESCURA_SACAR.tomada && Array.isArray(data.articulos)) {
+    const antes = data.articulos.length;
+    data.articulos = data.articulos.filter(a => !FRESCURA_SACAR.codigos.includes(String(a.codigo)));
+    frescuraSacados = antes - data.articulos.length;
+  }
   frescuraData = data;
 
 
@@ -7983,7 +7993,7 @@ function renderFrescura() {
     const [fy, fm, fd] = frescuraData.vendidoHasta.slice(0, 10).split('-');
 
 
-    setTextoSiExiste('fresc-act', `Vendido calculado con Gescom al ${fd}/${fm}${frescuraData.vendidoHasta.length > 10 ? ' ' + frescuraData.vendidoHasta.slice(11, 16) : ''}.`);
+    setTextoSiExiste('fresc-act', `Vendido calculado con Gescom al ${fd}/${fm}${frescuraData.vendidoHasta.length > 10 ? ' ' + frescuraData.vendidoHasta.slice(11, 16) : ''}.` + (frescuraSacados ? ` Se sacaron ${frescuraSacados} artículos en rojo que ya se vendieron (queda el 3D x 23 g).` : ''));
 
 
   }
