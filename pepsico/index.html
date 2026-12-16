@@ -1648,7 +1648,7 @@ td.ip-base.clickable{cursor:pointer}
           <th></th>
 
 
-          <th>Objetivo</th><th>Acumulado</th><th>Avance</th><th>Promedio</th><th>Media Nec.</th><th>Tendencia cierre</th><th class="col-sec">Penúlt. Vis.</th><th class="col-sec">Últ. Vis.</th><th>Real hoy</th><th>Venta $ (sin IVA) · Obj. $ (c/IVA)</th>
+          <th>Objetivo</th><th>Acumulado</th><th>Avance</th><th>Promedio</th><th>Media Nec.</th><th>Tendencia cierre</th><th class="col-sec">Penúlt. Vis.</th><th class="col-sec">Últ. Vis.</th><th>Real hoy</th><th>Venta $ (sin IVA)</th>
 
 
           <th></th>
@@ -2464,7 +2464,7 @@ td.ip-base.clickable{cursor:pointer}
     Invendible y Rechazos. No resta devoluciones ni canjes (esos se ven en sus solapas) y no está prorrateado contra
 
 
-    el objetivo en $: el objetivo de cada vendedor (final con IVA, cargado desde el Excel de cierre) se muestra debajo de su venta, con el % de la venta con IVA (× 1,21) sobre ese objetivo del mes completo.
+    el objetivo en $ (por ahora no se muestra el objetivo en pesos).
 
 
   </p>
@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-15-f';
+const BUILD = '2026-12-15-g';
 
 
 (function chequearVersion(){
@@ -8162,9 +8162,10 @@ function objetivoVentaDe(nombre){
   if (((kgAvanceMeta && kgAvanceMeta.fecha) || '').slice(0, 7) !== objetivosVenta.mes) return 0;
   return Number(objetivosVenta.vendedores[nombre]) || 0;
 }
+const MOSTRAR_OBJETIVO_VENTA = false;   // por ahora no se muestra el objetivo en $ debajo de la venta (los datos siguen cargados en objetivos_venta.json)
 function celdaVentaObjetivo(venta, objetivo){
   let html = '$ ' + fmt(venta);
-  if (objetivo > 0) {
+  if (MOSTRAR_OBJETIVO_VENTA && objetivo > 0) {
     const iva = (objetivosVenta && objetivosVenta.iva) || 1.21;
     html += `<div class="venta-obj" style="font-size:.78em;opacity:.8;white-space:nowrap" title="Objetivo en $ del mes, final con IVA. % = venta con IVA (venta × ${String(iva).replace('.', ',')}) ÷ objetivo.">Obj. $ ${fmt(objetivo)} · ${fmt(venta * iva / objetivo * 100, 1)}%</div>`;
   }
