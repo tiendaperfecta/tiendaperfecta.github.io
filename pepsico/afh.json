@@ -1,9 +1,9 @@
 {
  "mes": "2026-12",
  "hasta": "2026-12-17",
- "extraido": "2026-12-17 07:08",
+ "extraido": "2026-12-17 15:18",
  "objetivoAltas": 15,
- "totalClientes": 218,
+ "totalClientes": 220,
  "subramos": [
   {
    "nombre": "Carniceria/Granja",
@@ -26,11 +26,11 @@
    "clientes": 14
   },
   {
-   "nombre": "Rotiseria",
-   "clientes": 9
+   "nombre": "Temporada",
+   "clientes": 11
   },
   {
-   "nombre": "Temporada",
+   "nombre": "Rotiseria",
    "clientes": 9
   },
   {
@@ -87,11 +87,15 @@
   }
  ],
  "altas": {
-  "total": 11,
+  "total": 14,
   "porVendedor": [
    {
     "n": "Sin vendedor",
-    "altas": 8
+    "altas": 10
+   },
+   {
+    "n": "Agustin Pogorzelski",
+    "altas": 1
    },
    {
     "n": "Ezequiel Hack",
@@ -104,10 +108,6 @@
    {
     "n": "Ramiro Rando",
     "altas": 1
-   },
-   {
-    "n": "Agustin Pogorzelski",
-    "altas": 0
    },
    {
     "n": "Camila Martinez",
@@ -143,6 +143,30 @@
    }
   ],
   "detalle": [
+   {
+    "fecha": "2026-12-17",
+    "codigo": "2271",
+    "razon": "Bidevich Carlos David",
+    "subramo": "Temporada",
+    "vendedor": "Sin vendedor",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-17",
+    "codigo": "2271",
+    "razon": "Bidevich Carlos David",
+    "subramo": "Temporada",
+    "vendedor": "Sin vendedor",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-17",
+    "codigo": "2275",
+    "razon": "REYES DANIEL HORACIO",
+    "subramo": "Rotiseria",
+    "vendedor": "Agustin Pogorzelski",
+    "estado": "Activo"
+   },
    {
     "fecha": "2026-12-15",
     "codigo": "2270",
@@ -821,7 +845,7 @@
   "fuente": "Cuadro de presupuesto de combos AFH (cargado a mano desde la imagen)",
   "uso": {
    "hasta": "2026-12-17",
-   "usados": 1,
+   "usados": 2,
    "porVendedor": [
     {
      "n": "Maria Noelia Madia",
@@ -833,7 +857,7 @@
     },
     {
      "n": "Ezequiel Hack",
-     "combos": 0
+     "combos": 2
     },
     {
      "n": "Lucas Giayetto",
@@ -873,6 +897,28 @@
     }
    ],
    "detalle": [
+    {
+     "fuente": "det_entrega.tmp",
+     "fecha": "18-12-2026",
+     "cliente": "1472",
+     "razon": "LENTINO ALBERTO DANIEL",
+     "vendedor": "Ezequiel Hack",
+     "combo": "480000005",
+     "nombre": "Global MB 7+3",
+     "unidades": "14,00",
+     "comprobante": "VEN0000-00219021"
+    },
+    {
+     "fuente": "det_entrega.tmp",
+     "fecha": "18-12-2026",
+     "cliente": "1472",
+     "razon": "LENTINO ALBERTO DANIEL",
+     "vendedor": "Ezequiel Hack",
+     "combo": "480000005",
+     "nombre": "Global MB 7+3",
+     "unidades": "6,00",
+     "comprobante": "VEN0000-00219021"
+    },
     {
      "fuente": "det_entrega.tmp",
      "fecha": "16-12-2026",
