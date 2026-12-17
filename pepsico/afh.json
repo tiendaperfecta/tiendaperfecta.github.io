@@ -1,9 +1,9 @@
 {
  "mes": "2026-12",
- "hasta": "2026-12-15",
- "extraido": "2026-12-15 21:07",
+ "hasta": "2026-12-17",
+ "extraido": "2026-12-17 07:08",
  "objetivoAltas": 15,
- "totalClientes": 217,
+ "totalClientes": 218,
  "subramos": [
   {
    "nombre": "Carniceria/Granja",
@@ -31,7 +31,7 @@
   },
   {
    "nombre": "Temporada",
-   "clientes": 8
+   "clientes": 9
   },
   {
    "nombre": "Canchas de Futbol",
@@ -87,11 +87,11 @@
   }
  ],
  "altas": {
-  "total": 8,
+  "total": 11,
   "porVendedor": [
    {
     "n": "Sin vendedor",
-    "altas": 5
+    "altas": 8
    },
    {
     "n": "Ezequiel Hack",
@@ -177,6 +177,14 @@
    },
    {
     "fecha": "2026-12-09",
+    "codigo": "2227",
+    "razon": "SELENE MAIA GONCALVES",
+    "subramo": "Temporada",
+    "vendedor": "Sin vendedor",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-09",
     "codigo": "2238",
     "razon": "Jairo omar goicoechea",
     "subramo": "Dietetica",
@@ -186,6 +194,22 @@
    {
     "fecha": "2026-12-04",
     "codigo": "2210",
+    "razon": "ALONSO PEDRO",
+    "subramo": "Temporada",
+    "vendedor": "Sin vendedor",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-04",
+    "codigo": "2210",
+    "razon": "ALONSO PEDRO",
+    "subramo": "Temporada",
+    "vendedor": "Sin vendedor",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-04",
+    "codigo": "2213",
     "razon": "ALONSO PEDRO",
     "subramo": "Temporada",
     "vendedor": "Sin vendedor",
@@ -796,8 +820,8 @@
   "extraCombo": 54604.5,
   "fuente": "Cuadro de presupuesto de combos AFH (cargado a mano desde la imagen)",
   "uso": {
-   "hasta": "2026-12-15",
-   "usados": 0,
+   "hasta": "2026-12-17",
+   "usados": 1,
    "porVendedor": [
     {
      "n": "Maria Noelia Madia",
@@ -848,7 +872,30 @@
      "combos": 0
     }
    ],
-   "detalle": [],
+   "detalle": [
+    {
+     "fuente": "det_entrega.tmp",
+     "fecha": "16-12-2026",
+     "cliente": "2270",
+     "razon": "Rizzardi Marcos Elías",
+     "vendedor": "Shamira Flores",
+     "combo": "480000002",
+     "nombre": "On Premise MB 8+2",
+     "unidades": "10,00",
+     "comprobante": "FAC-A0003-00089827"
+    },
+    {
+     "fuente": "det_entrega.tmp",
+     "fecha": "16-12-2026",
+     "cliente": "2270",
+     "razon": "Rizzardi Marcos Elías",
+     "vendedor": "Shamira Flores",
+     "combo": "480000002",
+     "nombre": "On Premise MB 8+2",
+     "unidades": "5,00",
+     "comprobante": "FAC-A0003-00089827"
+    }
+   ],
    "nota": "Busca los combos 480000001 a 480000005 en las ventas de Gescom del mes (por codigo de combo, promocion, articulo o descripcion), con entregas del mes completo."
   }
  }
