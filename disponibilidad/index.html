@@ -105,6 +105,13 @@
   .pill.Pedir { color: var(--warn); }
   .pill.OK { color: var(--ok); }
   .pill.Exceso, .pill.Sin { color: var(--muted); }
+  /* Días de stock: barra de 0 a 28 días con el objetivo (14) marcado en el medio */
+  .ds-bar { position: relative; display: inline-block; width: 7rem; height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; vertical-align: middle; }
+  .ds-bar > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ok); }
+  .ds-bar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--fg); }
+  .ds-bar.Quiebre > i { background: var(--bad); } .ds-bar.Pedir > i { background: var(--warn); } .ds-bar.Exceso > i, .ds-bar.Sin > i { background: var(--muted); }
+  td.ds-Quiebre { color: var(--bad); } td.ds-Pedir { color: var(--warn); } td.ds-OK { color: var(--ok); } td.ds-Exceso, td.ds-Sin { color: var(--muted); }
+  @media (max-width: 640px) { #dias td.art { min-width: 7.5rem; } }
   .pill.si { color: var(--ok); }
   .pill.no { color: var(--bad); }
   input[type=file] { font: inherit; font-size: .9rem; color: var(--fg); max-width: 100%; }
@@ -125,6 +132,7 @@
 
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button class="tab" id="tab-pedido" type="button" role="tab" data-v="pedido" aria-selected="true" aria-controls="pedido">Pedido sugerido</button>
+    <button class="tab" id="tab-dias" type="button" role="tab" data-v="dias" aria-selected="false" aria-controls="dias">Días de stock</button>
     <button class="tab" id="tab-objetivo" type="button" role="tab" data-v="objetivo" aria-selected="false" aria-controls="objetivo">Objetivo de compra</button>
     <button class="tab" id="tab-disponibilidad" type="button" role="tab" data-v="disponibilidad" aria-selected="false" aria-controls="disponibilidad">Disponibilidad</button>
     <button class="tab" id="tab-negados" type="button" role="tab" data-v="negados" aria-selected="false" aria-controls="negados">Negados</button>
@@ -182,7 +190,7 @@
     </section>
 
     <section class="card">
-      <h2>Días de stock de los 20 más vendidos</h2>
+      <h2>Días de stock de los 15 más vendidos</h2>
       <p class="note">La línea marca los días exigidos. Rojo: menos de 3 días. Ámbar: por debajo del objetivo.</p>
       <div class="chart" id="p-chart"></div>
     </section>
@@ -344,6 +352,37 @@
     <p class="note">Disponibilidad = artículos activos del mes que tienen al menos un remito de ingreso de PepsiCo (REMI-I) con fecha dentro del mes ÷ artículos activos de la lista. Un remito cargado tarde en Gescom cuenta igual en el mes de su fecha. La lista sale del Excel que manda PepsiCo: columna Material SAP (el código de Gescom) y Vigencia = 1.</p>
   </div>
 
+  <!-- ===================== DÍAS DE STOCK ===================== -->
+  <div class="view" id="dias" role="tabpanel" aria-labelledby="tab-dias" hidden>
+    <p class="lead" id="ds-lead">Leyendo stock y ventas de Base Gescom…</p>
+
+    <section class="kpis" aria-label="Días de stock contra el objetivo">
+      <div class="kpi" id="ds-tot-box"><span class="l">Días de stock del depósito</span><span class="v" id="ds-tot">—</span><span class="n">objetivo 14 días</span><div class="bar" aria-hidden="true"><div id="ds-tot-bar"></div></div></div>
+      <div class="kpi" id="ds-prom-box"><span class="l">Promedio por SKU</span><span class="v" id="ds-prom">—</span><span class="n" id="ds-prom-n"></span></div>
+      <div class="kpi" id="ds-bajo-box"><span class="l">Bajo 14 días</span><span class="v" id="ds-bajo">—</span><span class="n" id="ds-bajo-n"></span></div>
+      <div class="kpi"><span class="l">Más de 28 días</span><span class="v" id="ds-exc">—</span><span class="n">SKU con exceso</span></div>
+    </section>
+
+    <section class="card">
+      <h2>Por producto</h2>
+      <div class="row">
+        <div class="chips" id="ds-chips" role="group" aria-label="Filtrar por días de stock"></div>
+        <input class="search" id="ds-q" type="search" placeholder="Buscar artículo o código" aria-label="Buscar artículo o código">
+      </div>
+      <div class="tbox">
+        <table>
+          <thead><tr>
+            <th class="l hide-sm"><span>Código</span></th><th class="l"><span>Artículo</span></th><th class="hide-sm"><span>Stock hoy</span></th>
+            <th class="hide-sm"><span>Venta diaria</span></th><th><span>Días</span></th><th class="l hide-sm"><span>Contra 14 días</span></th><th class="l hide-sm"><span>Estado</span></th>
+          </tr></thead>
+          <tbody id="ds-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="note">Días de stock = stock de hoy ÷ venta diaria promedio de los últimos 28 días, en unidades, sin contar los camiones en camino. Días del depósito = todo el stock en pesos (a costo) ÷ la venta diaria en pesos: pesan más los SKU que más se venden. Promedio por SKU = promedio simple de los días de cada SKU con venta: unos pocos SKU con mucho exceso lo tiran para arriba. Quiebre: menos de 3 días. Bajo objetivo: menos de 14. En objetivo: de 14 a 28. Exceso: más de 28 (los mismos cortes que el Pedido sugerido). La barra marca el objetivo en el medio.</p>
+  </div>
+
   <!-- ===================== NEGADOS ===================== -->
   <div class="view" id="negados" role="tabpanel" aria-labelledby="tab-negados" hidden>
     <section class="card" aria-label="Cargar artículo negado" id="n-carga">
@@ -420,7 +459,7 @@
     tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v)));
     document.querySelectorAll('.view').forEach((p) => { p.hidden = p.id !== v; });
     try { history.replaceState(null, '', '#' + v); } catch (e) { /* sin historial */ }
-    if (v === 'pedido') pedidoRender(); else if (v === 'objetivo') objRender(); else if (v === 'disponibilidad') dispRender(); else negRender();
+    if (v === 'pedido') pedidoRender(); else if (v === 'objetivo') objRender(); else if (v === 'disponibilidad') dispRender(); else if (v === 'dias') diasRender(); else negRender();
   }
   tabs.forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.v)));
 
@@ -679,6 +718,7 @@ FROM fin ORDER BY bultos * costo_bulto DESC, venta_28d DESC`;
     if (vista === 'pedido') pedidoChart(rows);
     pedidoTabla();
     if (vista === 'disponibilidad') dispRender();
+    if (vista === 'dias') diasRender();
   }
 
   function pedidoTabla() {
@@ -719,7 +759,7 @@ FROM fin ORDER BY bultos * costo_bulto DESC, venta_28d DESC`;
   function pedidoChart(all) {
     const box = $('p-chart');
     box.replaceChildren();
-    const rows = all.filter((r) => Number(r.venta_diaria) > 0).sort((a, c) => c.venta_diaria - a.venta_diaria).slice(0, 20);
+    const rows = all.filter((r) => Number(r.venta_diaria) > 0).sort((a, c) => c.venta_diaria - a.venta_diaria).slice(0, 15);
     if (!rows.length) return;
     const W = Math.max(300, box.clientWidth || 700), rowH = 22, top = 22, bottom = 8, H = top + rows.length * rowH + bottom;
     const objetivo = P.cobertura, xmax = Math.max(objetivo * 2, 1);
@@ -771,6 +811,95 @@ FROM fin ORDER BY bultos * costo_bulto DESC, venta_28d DESC`;
       ta.remove();
     });
   });
+
+  /* ===================== DÍAS DE STOCK ===================== */
+  // Días de stock de cada SKU contra el objetivo de PepsiCo. Usa las filas del Pedido sugerido, sin las
+  // cajas en camino: mide el stock que hay hoy en el depósito.
+  const DS_OBJ = 14;
+  const DS_BANDAS = [
+    { k: 'Quiebre', t: 'Quiebre', pill: 'Quiebre' },
+    { k: 'Bajo', t: 'Bajo objetivo', pill: 'Pedir' },
+    { k: 'En', t: 'En objetivo', pill: 'OK' },
+    { k: 'Exceso', t: 'Exceso', pill: 'Exceso' },
+    { k: 'Sin', t: 'Sin venta', pill: 'Sin' },
+  ];
+  // Mismos cortes que el estado del Pedido sugerido: 3 días, el objetivo y el doble del objetivo.
+  const dsBanda = (d) => d == null ? 'Sin' : d < 3 ? 'Quiebre' : d < DS_OBJ ? 'Bajo' : d > 2 * DS_OBJ ? 'Exceso' : 'En';
+  const DS = { filtro: 'Todos', q: '', filas: [] };
+
+  function diasRender() {
+    if (!P.rows) {
+      $('ds-lead').textContent = P.error ? 'No se pudo leer Base Gescom: mirá el aviso en Pedido sugerido.' : 'Leyendo stock y ventas de Base Gescom…';
+      return;
+    }
+    DS.filas = P.rows.map((r) => {
+      const stock = Math.max(Number(r.stock_hoy) || 0, 0), diario = (Number(r.venta_28d) || 0) / 28, upb = Number(r.upb) || 0;
+      const d = diario > 0 ? stock / diario : null;
+      // La banda sale del número que se ve: 28,0 es En objetivo, no Exceso.
+      return { r, stock, diario, d, b: dsBanda(d == null ? d : Math.round(d * 10) / 10), cu: upb ? (Number(r.costo_bulto) || 0) / upb : 0 };
+    }).sort((a, c) => (a.d == null ? 1e9 : a.d) - (c.d == null ? 1e9 : c.d));
+    const conVenta = DS.filas.filter((f) => f.d != null);
+    const stockPesos = DS.filas.reduce((s, f) => s + f.stock * f.cu, 0), ventaPesos = DS.filas.reduce((s, f) => s + f.diario * f.cu, 0);
+    const tot = ventaPesos > 0 ? stockPesos / ventaPesos : null;
+    const prom = conVenta.length ? conVenta.reduce((s, f) => s + f.d, 0) / conVenta.length : null;
+    const cuenta = (k) => DS.filas.filter((f) => f.b === k).length;
+    const bajo = cuenta('Quiebre') + cuenta('Bajo'), sinStock = conVenta.filter((f) => f.stock === 0).length;
+    const enObj = (d) => d != null && d >= DS_OBJ && d <= 2 * DS_OBJ;
+    const r0 = P.rows[0] || {};
+    $('ds-lead').textContent = 'Stock al ' + ddmmaa(r0.fecha_stock) + ' contra la venta diaria promedio del ' + ddmm(r0.ventas_desde) + ' al ' + ddmm(r0.ventas_hasta)
+      + '. El objetivo es tener ' + DS_OBJ + ' días de stock de cada SKU.';
+    $('ds-tot').textContent = tot == null ? '—' : n1.format(tot) + ' días';
+    $('ds-tot-box').className = 'kpi ' + (enObj(tot) ? 'is-ok' : 'is-bad');
+    $('ds-tot-bar').style.width = (tot == null ? 0 : Math.min(tot / DS_OBJ, 1) * 100) + '%';
+    $('ds-prom').textContent = prom == null ? '—' : n1.format(prom) + ' días';
+    $('ds-prom-box').className = 'kpi ' + (enObj(prom) ? 'is-ok' : 'is-bad');
+    $('ds-prom-n').textContent = 'promedio simple de ' + conVenta.length + ' SKU con venta';
+    $('ds-bajo').textContent = n0.format(bajo);
+    $('ds-bajo-box').className = 'kpi ' + (bajo ? 'is-bad' : 'is-ok');
+    $('ds-bajo-n').textContent = 'de ' + DS.filas.length + ' SKU' + (sinStock ? ', ' + sinStock + ' sin stock' : '');
+    $('ds-exc').textContent = n0.format(cuenta('Exceso'));
+    const chips = [{ k: 'Todos', t: 'Todos', n: DS.filas.length }, ...DS_BANDAS.map((x) => ({ k: x.k, t: x.t, n: cuenta(x.k) }))].filter((c) => c.k === 'Todos' || c.n);
+    if (!chips.some((c) => c.k === DS.filtro)) DS.filtro = 'Todos';
+    $('ds-chips').replaceChildren(...chips.map((c) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = c.k;
+      b.setAttribute('aria-pressed', String(c.k === DS.filtro)); b.textContent = c.t + ' · ' + c.n;
+      return b;
+    }));
+    diasTabla();
+  }
+
+  function diasTabla() {
+    const q = DS.q.trim().toLowerCase();
+    const ver = DS.filas.filter((f) => (DS.filtro === 'Todos' || f.b === DS.filtro) && (!q || (f.r.codigo + ' ' + f.r.articulo).toLowerCase().includes(q)));
+    const tb = $('ds-body');
+    if (!ver.length) {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = 7; td.className = 'l empty'; td.textContent = 'No hay artículos con ese filtro.';
+      tr.appendChild(td); tb.replaceChildren(tr); return;
+    }
+    tb.replaceChildren(...ver.map((f) => {
+      const bd = DS_BANDAS.find((x) => x.k === f.b);
+      const tr = fila([[String(f.r.codigo), 'l m hide-sm'], [f.r.articulo || '', 'l art'], [n0.format(f.stock), 'hide-sm'],
+        [n1.format(f.diario), 'hide-sm'], [f.d == null ? '—' : n1.format(f.d), 'b ds-' + bd.pill]]);
+      const barra = document.createElement('td'); barra.className = 'l hide-sm';
+      const s = document.createElement('span'); s.className = 'ds-bar ' + bd.pill; s.setAttribute('aria-hidden', 'true');
+      const i = document.createElement('i'); i.style.width = (f.d == null ? 100 : Math.min(f.d / (2 * DS_OBJ), 1) * 100) + '%';
+      s.appendChild(i); barra.appendChild(s);
+      const est = document.createElement('td'); est.className = 'l hide-sm';
+      const p = document.createElement('span'); p.className = 'pill ' + bd.pill; p.textContent = bd.t; est.appendChild(p);
+      tr.append(barra, est);
+      return tr;
+    }));
+  }
+
+  $('ds-chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    DS.filtro = b.dataset.k;
+    $('ds-chips').querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    diasTabla();
+  });
+  $('ds-q').addEventListener('input', (e) => { DS.q = e.target.value; diasTabla(); });
 
   /* ===================== OBJETIVO DE COMPRA ===================== */
   const O = { mes: mesHoy, objetivos: {}, recibido: {}, cargadoObj: false, cargadoRec: false, puedeEditar: null, db: null, guardando: false };
@@ -1215,7 +1344,7 @@ FROM fin ORDER BY bultos * costo_bulto DESC, venta_28d DESC`;
   /* ---------- Arranque ---------- */
   let mcpListo = false;
   const h = location.hash.slice(1);
-  mostrar(h === 'objetivo' || h === 'disponibilidad' || h === 'negados' ? h : 'pedido');
+  mostrar(h === 'objetivo' || h === 'disponibilidad' || h === 'dias' || h === 'negados' ? h : 'pedido');
 
   (async () => {
     mcpNs = await claude.use('mcp');
