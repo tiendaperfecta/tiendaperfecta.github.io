@@ -3,11 +3,47 @@
  "diaSemana": "viernes",
  "bySeller": [
   {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "ruta": 43,
+   "visitadosDeRuta": 4,
+   "pendientes": 39,
+   "fueraDeRuta": 0,
+   "pct": 9.3
+  },
+  {
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "ruta": 35,
+   "visitadosDeRuta": 3,
+   "pendientes": 32,
+   "fueraDeRuta": 0,
+   "pct": 8.6
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "ruta": 37,
+   "visitadosDeRuta": 2,
+   "pendientes": 35,
+   "fueraDeRuta": 0,
+   "pct": 5.4
+  },
+  {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "ruta": 35,
+   "visitadosDeRuta": 1,
+   "pendientes": 34,
+   "fueraDeRuta": 2,
+   "pct": 2.9
+  },
+  {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
-   "ruta": 38,
+   "ruta": 37,
    "visitadosDeRuta": 0,
-   "pendientes": 38,
+   "pendientes": 37,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -17,7 +53,7 @@
    "ruta": 22,
    "visitadosDeRuta": 0,
    "pendientes": 22,
-   "fueraDeRuta": 0,
+   "fueraDeRuta": 3,
    "pct": 0.0
   },
   {
@@ -26,15 +62,6 @@
    "ruta": 32,
    "visitadosDeRuta": 0,
    "pendientes": 32,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "12",
-   "vendedor": "Agustin Pogorzelski",
-   "ruta": 35,
-   "visitadosDeRuta": 0,
-   "pendientes": 35,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -57,6 +84,15 @@
    "pct": 0.0
   },
   {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
+  },
+  {
    "sellerId": "3",
    "vendedor": "Ezequiel Hack",
    "ruta": 34,
@@ -71,33 +107,6 @@
    "ruta": 56,
    "visitadosDeRuta": 0,
    "pendientes": 56,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "ruta": 37,
-   "visitadosDeRuta": 0,
-   "pendientes": 37,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "ruta": 35,
-   "visitadosDeRuta": 0,
-   "pendientes": 35,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
-   "ruta": 43,
-   "visitadosDeRuta": 0,
-   "pendientes": 43,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -223,12 +232,6 @@
     "nombre": "KIOSMDQ",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_B"
-   },
-   {
-    "clientId": "1629",
-    "nombre": "GONZALEZ URQUIZA GABRIEL",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_C"
    },
    {
     "clientId": "1658",
@@ -681,18 +684,6 @@
   ],
   "12": [
    {
-    "clientId": "1860",
-    "nombre": "SABELOTE SA",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Autoservicio Tradicional_C"
-   },
-   {
-    "clientId": "2045",
-    "nombre": "SE PICA",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Fiambreria_Z"
-   },
-   {
     "clientId": "2215",
     "nombre": "Miguel Eduardo Freites sarmiento",
     "localidad": "Mar del Plata",
@@ -745,12 +736,6 @@
     "nombre": "DURAND CLAUDIA GABRIELA",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_D"
-   },
-   {
-    "clientId": "3408",
-    "nombre": "GABRIELA GIANGUALANO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_D"
    },
    {
     "clientId": "3545",
@@ -1042,7 +1027,7 @@
     "clientId": "2030",
     "nombre": "SANTIAGO SIRLEY",
     "localidad": "Mar del Plata",
-    "taxonomia": "Kiosco/Maxikiosco_Z"
+    "taxonomia": "Kiosco/Maxikiosco_C"
    },
    {
     "clientId": "2193",
@@ -1129,6 +1114,7 @@
     "taxonomia": "Kiosco/Maxikiosco_C"
    }
   ],
+  "20": [],
   "3": [
    {
     "clientId": "1003",
@@ -1687,12 +1673,6 @@
     "taxonomia": "Almacen/Despensa_D"
    },
    {
-    "clientId": "2848",
-    "nombre": "LA CURVA DE OTAMENDI S.R.L",
-    "localidad": "COMANDANTE NICANOR OTAMENDI",
-    "taxonomia": "Estacion de Servicio - NO OFICIALES_B"
-   },
-   {
     "clientId": "3098",
     "nombre": "María Lourdes Potin",
     "localidad": "Comandante Nicanor Otamendi",
@@ -1715,12 +1695,6 @@
     "nombre": "Dora Liliana Bravo",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "421",
-    "nombre": "DANIEL HORACIO ATLANTE",
-    "localidad": "COMANDANTE NICANOR OTAMENDI",
-    "taxonomia": "Almacen/Despensa_D"
    },
    {
     "clientId": "427",
@@ -1933,12 +1907,6 @@
     "nombre": "BARDERI MARIA JOSE",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "1351",
-    "nombre": "MATO MANUEL",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_A"
    },
    {
     "clientId": "1476",
@@ -2243,12 +2211,6 @@
     "taxonomia": "Almacen/Despensa_A"
    },
    {
-    "clientId": "1999",
-    "nombre": "LOPEZ ARIEL GEMAN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_C"
-   },
-   {
     "clientId": "2000",
     "nombre": "MARTINEZ MARIA FERNANDA",
     "localidad": "MAR DEL PLATA",
@@ -2309,12 +2271,6 @@
     "taxonomia": "Almacen/Despensa_C"
    },
    {
-    "clientId": "3294",
-    "nombre": "LEONARDO ANDRES CACERES",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "3331",
     "nombre": "RICARDO CARMELO MINNI",
     "localidad": "MAR DEL PLATA",
@@ -2355,18 +2311,6 @@
     "nombre": "DIEGO FEDERICO FUOCO",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
-    "clientId": "4651",
-    "nombre": "IMPEXP IDNO S.A.",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_A"
-   },
-   {
-    "clientId": "4681",
-    "nombre": "AROHA ARGENTINA S.A.",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Mayoristas_B"
    }
   ],
   "8": [
