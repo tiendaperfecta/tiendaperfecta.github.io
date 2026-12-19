@@ -3,6 +3,42 @@
  "diaSemana": "sabado",
  "bySeller": [
   {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "ruta": 8,
+   "visitadosDeRuta": 1,
+   "pendientes": 7,
+   "fueraDeRuta": 5,
+   "pct": 12.5
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "ruta": 26,
+   "visitadosDeRuta": 3,
+   "pendientes": 23,
+   "fueraDeRuta": 1,
+   "pct": 11.5
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "ruta": 31,
+   "visitadosDeRuta": 3,
+   "pendientes": 28,
+   "fueraDeRuta": 0,
+   "pct": 9.7
+  },
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "ruta": 22,
+   "visitadosDeRuta": 2,
+   "pendientes": 20,
+   "fueraDeRuta": 0,
+   "pct": 9.1
+  },
+  {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
    "ruta": 12,
@@ -12,20 +48,11 @@
    "pct": 0.0
   },
   {
-   "sellerId": "10",
-   "vendedor": "Matias Parada",
-   "ruta": 22,
-   "visitadosDeRuta": 0,
-   "pendientes": 22,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "11",
    "vendedor": "Melanie Larrama",
-   "ruta": 26,
+   "ruta": 27,
    "visitadosDeRuta": 0,
-   "pendientes": 26,
+   "pendientes": 27,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -39,6 +66,15 @@
    "pct": 0.0
   },
   {
+   "sellerId": "13",
+   "vendedor": "Ursula Rando",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
+  },
+  {
    "sellerId": "2",
    "vendedor": "Julian Nuñez",
    "ruta": 9,
@@ -46,6 +82,15 @@
    "pendientes": 9,
    "fueraDeRuta": 0,
    "pct": 0.0
+  },
+  {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
   },
   {
    "sellerId": "3",
@@ -57,39 +102,12 @@
    "pct": 0.0
   },
   {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "ruta": 31,
-   "visitadosDeRuta": 0,
-   "pendientes": 31,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "ruta": 26,
-   "visitadosDeRuta": 0,
-   "pendientes": 26,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "ruta": 8,
-   "visitadosDeRuta": 0,
-   "pendientes": 8,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "7",
    "vendedor": "Ramiro Rando",
    "ruta": 18,
    "visitadosDeRuta": 0,
    "pendientes": 18,
-   "fueraDeRuta": 0,
+   "fueraDeRuta": 1,
    "pct": 0.0
   },
   {
@@ -194,12 +212,6 @@
     "taxonomia": "Almacen/Despensa_C"
    },
    {
-    "clientId": "1457",
-    "nombre": "ESTEBAN GERMAN ALESSANDRINI",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
     "clientId": "2048",
     "nombre": "MARCELA ALVAREZ",
     "localidad": "Mar del Plata",
@@ -222,12 +234,6 @@
     "nombre": "YANFENG CHI",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "2661",
-    "nombre": "BRANDO SOCIEDAD ANONIMA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Estacion de Servicio - YPF_C"
    },
    {
     "clientId": "2681",
@@ -436,6 +442,12 @@
     "taxonomia": "Resto de Tradicionales_Z"
    },
    {
+    "clientId": "2287",
+    "nombre": "CHOCOCHIA S.A.",
+    "localidad": "Mar del Plata",
+    "taxonomia": "Kiosco/Maxikiosco_A"
+   },
+   {
     "clientId": "2442",
     "nombre": "MARIA LAURA PEREZ BLANCO",
     "localidad": "MAR DEL PLATA",
@@ -564,6 +576,7 @@
     "taxonomia": "Kiosco/Maxikiosco_B"
    }
   ],
+  "13": [],
   "2": [
    {
     "clientId": "1057",
@@ -620,6 +633,7 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    }
   ],
+  "20": [],
   "3": [
    {
     "clientId": "1078",
@@ -762,12 +776,6 @@
     "taxonomia": "Carniceria/Granja_C"
    },
    {
-    "clientId": "2522",
-    "nombre": "LUCIA ANDREA GONZALEZ Y JULIETA NATALIA GONZALEZ S",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "2534",
     "nombre": "GISELA MARIA GONZALEZ",
     "localidad": "MAR DEL PLATA",
@@ -804,12 +812,6 @@
     "taxonomia": "Almacen/Despensa_D"
    },
    {
-    "clientId": "4016",
-    "nombre": "CLAUDIO NICOLAS PEREYRA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_A"
-   },
-   {
     "clientId": "426",
     "nombre": "MARTA SUSANA BERARDO",
     "localidad": "MAR DEL PLATA",
@@ -838,12 +840,6 @@
     "nombre": "ANA MARIA ALVAREZ",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Autoservicio Tradicional_D"
-   },
-   {
-    "clientId": "571",
-    "nombre": "LUCENA ELIZABET ROMINA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
    },
    {
     "clientId": "655",
@@ -902,18 +898,6 @@
     "taxonomia": "Kiosco/Maxikiosco_C"
    },
    {
-    "clientId": "178",
-    "nombre": "MARIEL PEREZ",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "181",
-    "nombre": "Susana Amor",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Almacen/Despensa_B"
-   },
-   {
     "clientId": "19",
     "nombre": "SHUYING CHEN",
     "localidad": "MAR DEL PLATA",
@@ -960,12 +944,6 @@
     "nombre": "MARIA AMANCAY LEDESMA TORRES",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Panaderia_C"
-   },
-   {
-    "clientId": "3401",
-    "nombre": "SANDRA LILIANA BANEGAS",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_B"
    },
    {
     "clientId": "3418",
@@ -1047,12 +1025,6 @@
    }
   ],
   "6": [
-   {
-    "clientId": "1045",
-    "nombre": "XING FENGYAN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_B"
-   },
    {
     "clientId": "1049",
     "nombre": "YANG CHENQUN",

@@ -26,9 +26,628 @@
   "llegada": "09:00",
   "salida": "14:00"
  },
- "rows": [],
- "resumen": {},
+ "rows": [
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "1",
+   "vendedor": "Maria Noelia Madia",
+   "clientId": "3708",
+   "nombre": "CHOCOCHIA S.A.",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_A",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 316857.38,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "08:51",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "clientId": "2661",
+   "nombre": "BRANDO SOCIEDAD ANONIMA",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Estacion de Servicio - YPF_C",
+   "canal": "PROXIMITY",
+   "enRuta": true,
+   "minutos": 6.3,
+   "visito": true,
+   "hora": "09:10",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "clientId": "1457",
+   "nombre": "ESTEBAN GERMAN ALESSANDRINI",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_C",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 0.0,
+   "visito": true,
+   "hora": "09:10",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "clientId": "1164",
+   "nombre": "SALINAS CHICO S.A",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Estacion de Servicio - NO OFICIALES_C",
+   "canal": "PROXIMITY",
+   "enRuta": true,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 184020.8,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "06:44",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "13",
+   "vendedor": "Ursula Rando",
+   "clientId": "2254",
+   "nombre": "Romina Barcia",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Kiosco/Maxikiosco_Z",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 66071.44,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "07:16",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "2",
+   "vendedor": "Julian Nuñez",
+   "clientId": "4290",
+   "nombre": "ALBA MARIA TZAMALOF",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 25071.49,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "08:51",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "clientId": "3401",
+   "nombre": "SANDRA LILIANA BANEGAS",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 91785.82,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "09:10",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "clientId": "426",
+   "nombre": "MARTA SUSANA BERARDO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_A",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 152143.23,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "09:10",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "clientId": "1045",
+   "nombre": "XING FENGYAN",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Autoservicio Tradicional_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 2,
+   "monto": 198357.29,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "09:11",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "clientId": "2115",
+   "nombre": "LUIS PAULO TOMAS",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Dietetica_B",
+   "canal": "AWAY FROM HOME",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 45357.18,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "09:14",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "clientId": "4016",
+   "nombre": "CLAUDIO NICOLAS PEREYRA",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_A",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 3.3,
+   "visito": true,
+   "hora": "09:07",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "clientId": "2522",
+   "nombre": "LUCIA ANDREA GONZALEZ Y JULIETA NATALIA GONZALEZ S",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 1.1,
+   "visito": true,
+   "hora": "09:06",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "clientId": "571",
+   "nombre": "LUCENA ELIZABET ROMINA",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 0.3,
+   "visito": true,
+   "hora": "08:55",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "clientId": "2074",
+   "nombre": "HUCHAIME AGUSTINA",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Kiosco/Maxikiosco_Z",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": "08:26",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "sin_visita"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "clientId": "426",
+   "nombre": "MARTA SUSANA BERARDO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_A",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": "08:55",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "sin_visita"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "clientId": "3401",
+   "nombre": "SANDRA LILIANA BANEGAS",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 14.6,
+   "visito": true,
+   "hora": "09:01",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "clientId": "178",
+   "nombre": "MARIEL PEREZ",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Almacen/Despensa_C",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 8.1,
+   "visito": true,
+   "hora": "08:46",
+   "pedidos": 1,
+   "monto": 30285.74,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "08:54",
+   "estado": "vendio"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "clientId": "181",
+   "nombre": "Susana Amor",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Almacen/Despensa_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 5.6,
+   "visito": true,
+   "hora": "08:40",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "clientId": "838",
+   "nombre": "KEVIN MONZON",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Kiosco/Maxikiosco_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.1,
+   "visito": true,
+   "hora": "08:57",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "1045",
+   "nombre": "XING FENGYAN",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Autoservicio Tradicional_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": true,
+   "minutos": 13.2,
+   "visito": true,
+   "hora": "09:03",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "105",
+   "nombre": "LAUREANO FULCO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_C",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 4.0,
+   "visito": true,
+   "hora": "08:58",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "515",
+   "nombre": "Sabrina Ayelen smereka",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Kiosco/Maxikiosco_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 1.2,
+   "visito": true,
+   "hora": "09:02",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "4740",
+   "nombre": "LEILA AYELEN IRIZAR BLANCO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_C",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.5,
+   "visito": true,
+   "hora": "08:53",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "1345",
+   "nombre": "FRESH FOOD MARPLATENSE",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Panaderia_D",
+   "canal": "AWAY FROM HOME",
+   "enRuta": false,
+   "minutos": 0.1,
+   "visito": true,
+   "hora": "08:54",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "clientId": "1477",
+   "nombre": "FRUTICEL TOUCH S.R.L.",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_C",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.1,
+   "visito": true,
+   "hora": "08:55",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "clientId": "1440",
+   "nombre": "Maria lorena desipio",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Cadena Regional_D",
+   "canal": "Large Format",
+   "enRuta": false,
+   "minutos": 0.1,
+   "visito": true,
+   "hora": "09:12",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-19",
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "clientId": "1186",
+   "nombre": "LAPRIMARDEL FULL S.R.L",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Estacion de Servicio - NO OFICIALES_B",
+   "canal": "PROXIMITY",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 163500.2,
+   "fechaVenta": "2026-12-19",
+   "horaVenta": "08:50",
+   "estado": "vendio_sin_pasar"
+  }
+ ],
+ "resumen": {
+  "vendio_sin_pasar": 9,
+  "paso_sin_vender": 15,
+  "sin_visita": 2,
+  "vendio": 1
+ },
  "bySeller": [
+  {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "inicioJornada": "08:53",
+   "finJornada": "09:19",
+   "entradaZona": "08:53",
+   "salidaZona": "09:19",
+   "zonaConfiable": true,
+   "primera": "08:53",
+   "ultima": "09:03",
+   "visitas": 6,
+   "minutosTotal": 19.1,
+   "minutosPromedio": 3.2,
+   "pedidos": 0,
+   "monto": 0.0,
+   "pasoSinVender": 6,
+   "km": 6.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "inicioJornada": "08:31",
+   "finJornada": "09:16",
+   "entradaZona": "08:31",
+   "salidaZona": "09:16",
+   "zonaConfiable": true,
+   "primera": "08:40",
+   "ultima": "09:01",
+   "visitas": 4,
+   "minutosTotal": 28.4,
+   "minutosPromedio": 7.1,
+   "pedidos": 1,
+   "monto": 30285.74,
+   "pasoSinVender": 3,
+   "km": 17.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "inicioJornada": "08:42",
+   "finJornada": "09:07",
+   "entradaZona": "08:42",
+   "salidaZona": "08:47",
+   "zonaConfiable": true,
+   "primera": "08:55",
+   "ultima": "09:07",
+   "visitas": 3,
+   "minutosTotal": 4.7,
+   "minutosPromedio": 1.6,
+   "pedidos": 0,
+   "monto": 0.0,
+   "pasoSinVender": 3,
+   "km": 10.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "inicioJornada": "09:10",
+   "finJornada": "09:10",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "09:10",
+   "ultima": "09:10",
+   "visitas": 2,
+   "minutosTotal": 6.3,
+   "minutosPromedio": 3.1,
+   "pedidos": 0,
+   "monto": 0.0,
+   "pasoSinVender": 2,
+   "km": 15.0,
+   "llegoTarde": true,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "inicioJornada": "09:12",
+   "finJornada": "09:20",
+   "entradaZona": "09:17",
+   "salidaZona": "09:20",
+   "zonaConfiable": true,
+   "primera": "09:12",
+   "ultima": "09:12",
+   "visitas": 1,
+   "minutosTotal": 0.1,
+   "minutosPromedio": 0.1,
+   "pedidos": 1,
+   "monto": 163500.2,
+   "pasoSinVender": 1,
+   "km": 11.0,
+   "llegoTarde": true,
+   "salioTemprano": false
+  },
   {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
@@ -42,30 +661,10 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
+   "pedidos": 1,
+   "monto": 316857.38,
    "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "10",
-   "vendedor": "Matias Parada",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
-   "pasoSinVender": 0,
-   "km": 0.0,
+   "km": 26.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -102,8 +701,28 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
+   "pedidos": 1,
+   "monto": 184020.8,
+   "pasoSinVender": 0,
+   "km": 0.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "13",
+   "vendedor": "Ursula Rando",
+   "inicioJornada": null,
+   "finJornada": null,
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": null,
+   "ultima": null,
+   "visitas": 0,
+   "minutosTotal": 0.0,
+   "minutosPromedio": 0,
+   "pedidos": 1,
+   "monto": 66071.44,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -122,8 +741,28 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
+   "pedidos": 1,
+   "monto": 25071.49,
+   "pasoSinVender": 0,
+   "km": 10.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "inicioJornada": null,
+   "finJornada": null,
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": null,
+   "ultima": null,
+   "visitas": 0,
+   "minutosTotal": 0.0,
+   "minutosPromedio": 0,
+   "pedidos": 5,
+   "monto": 487643.52,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -132,86 +771,6 @@
   {
    "sellerId": "3",
    "vendedor": "Ezequiel Hack",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
-   "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
-   "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
-   "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "inicioJornada": null,
-   "finJornada": null,
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": null,
-   "ultima": null,
-   "visitas": 0,
-   "minutosTotal": 0.0,
-   "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
-   "pasoSinVender": 0,
-   "km": 0.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
    "inicioJornada": null,
    "finJornada": null,
    "entradaZona": null,
@@ -270,8 +829,152 @@
    "salioTemprano": false
   }
  ],
- "timeline": {},
+ "timeline": {
+  "": [
+   {
+    "hora": "08:26",
+    "clientId": "2074",
+    "nombre": "HUCHAIME AGUSTINA"
+   }
+  ],
+  "5": [
+   {
+    "hora": "08:40",
+    "clientId": "181",
+    "nombre": "Susana Amor"
+   },
+   {
+    "hora": "08:46",
+    "clientId": "178",
+    "nombre": "MARIEL PEREZ"
+   },
+   {
+    "hora": "08:57",
+    "clientId": "838",
+    "nombre": "KEVIN MONZON"
+   },
+   {
+    "hora": "09:01",
+    "clientId": "3401",
+    "nombre": "SANDRA LILIANA BANEGAS"
+   }
+  ],
+  "6": [
+   {
+    "hora": "08:53",
+    "clientId": "4740",
+    "nombre": "LEILA AYELEN IRIZAR BLANCO"
+   },
+   {
+    "hora": "08:54",
+    "clientId": "1345",
+    "nombre": "FRESH FOOD MARPLATENSE"
+   },
+   {
+    "hora": "08:55",
+    "clientId": "1477",
+    "nombre": "FRUTICEL TOUCH S.R.L."
+   },
+   {
+    "hora": "08:57",
+    "clientId": "1045",
+    "nombre": "XING FENGYAN"
+   },
+   {
+    "hora": "08:58",
+    "clientId": "105",
+    "nombre": "LAUREANO FULCO"
+   },
+   {
+    "hora": "09:02",
+    "clientId": "515",
+    "nombre": "Sabrina Ayelen smereka"
+   }
+  ],
+  "4": [
+   {
+    "hora": "08:55",
+    "clientId": "426",
+    "nombre": "MARTA SUSANA BERARDO"
+   },
+   {
+    "hora": "08:55",
+    "clientId": "571",
+    "nombre": "LUCENA ELIZABET ROMINA"
+   },
+   {
+    "hora": "08:55",
+    "clientId": "4016",
+    "nombre": "CLAUDIO NICOLAS PEREYRA"
+   },
+   {
+    "hora": "09:00",
+    "clientId": "2522",
+    "nombre": "LUCIA ANDREA GONZALEZ Y JULIETA NATALIA GONZALEZ S"
+   }
+  ],
+  "10": [
+   {
+    "hora": "09:10",
+    "clientId": "1457",
+    "nombre": "ESTEBAN GERMAN ALESSANDRINI"
+   },
+   {
+    "hora": "09:10",
+    "clientId": "2661",
+    "nombre": "BRANDO SOCIEDAD ANONIMA"
+   },
+   {
+    "hora": "09:19",
+    "clientId": "990",
+    "nombre": "ROBERTO GUSTAVO GONZALEZ"
+   }
+  ],
+  "7": [
+   {
+    "hora": "09:12",
+    "clientId": "1440",
+    "nombre": "Maria lorena desipio"
+   }
+  ]
+ },
  "cobertura": [
+  {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "ruta": 8,
+   "visitadosDeRuta": 1,
+   "pendientes": 7,
+   "fueraDeRuta": 5,
+   "pct": 12.5
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "ruta": 26,
+   "visitadosDeRuta": 3,
+   "pendientes": 23,
+   "fueraDeRuta": 1,
+   "pct": 11.5
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "ruta": 31,
+   "visitadosDeRuta": 3,
+   "pendientes": 28,
+   "fueraDeRuta": 0,
+   "pct": 9.7
+  },
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "ruta": 22,
+   "visitadosDeRuta": 2,
+   "pendientes": 20,
+   "fueraDeRuta": 0,
+   "pct": 9.1
+  },
   {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
@@ -282,20 +985,11 @@
    "pct": 0.0
   },
   {
-   "sellerId": "10",
-   "vendedor": "Matias Parada",
-   "ruta": 22,
-   "visitadosDeRuta": 0,
-   "pendientes": 22,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "11",
    "vendedor": "Melanie Larrama",
-   "ruta": 26,
+   "ruta": 27,
    "visitadosDeRuta": 0,
-   "pendientes": 26,
+   "pendientes": 27,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -309,6 +1003,15 @@
    "pct": 0.0
   },
   {
+   "sellerId": "13",
+   "vendedor": "Ursula Rando",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
+  },
+  {
    "sellerId": "2",
    "vendedor": "Julian Nuñez",
    "ruta": 9,
@@ -316,6 +1019,15 @@
    "pendientes": 9,
    "fueraDeRuta": 0,
    "pct": 0.0
+  },
+  {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
   },
   {
    "sellerId": "3",
@@ -327,39 +1039,12 @@
    "pct": 0.0
   },
   {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "ruta": 31,
-   "visitadosDeRuta": 0,
-   "pendientes": 31,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "ruta": 26,
-   "visitadosDeRuta": 0,
-   "pendientes": 26,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "ruta": 8,
-   "visitadosDeRuta": 0,
-   "pendientes": 8,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "7",
    "vendedor": "Ramiro Rando",
    "ruta": 18,
    "visitadosDeRuta": 0,
    "pendientes": 18,
-   "fueraDeRuta": 0,
+   "fueraDeRuta": 1,
    "pct": 0.0
   },
   {
@@ -464,12 +1149,6 @@
     "taxonomia": "Almacen/Despensa_C"
    },
    {
-    "clientId": "1457",
-    "nombre": "ESTEBAN GERMAN ALESSANDRINI",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
     "clientId": "2048",
     "nombre": "MARCELA ALVAREZ",
     "localidad": "Mar del Plata",
@@ -492,12 +1171,6 @@
     "nombre": "YANFENG CHI",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "2661",
-    "nombre": "BRANDO SOCIEDAD ANONIMA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Estacion de Servicio - YPF_C"
    },
    {
     "clientId": "2681",
@@ -706,6 +1379,12 @@
     "taxonomia": "Resto de Tradicionales_Z"
    },
    {
+    "clientId": "2287",
+    "nombre": "CHOCOCHIA S.A.",
+    "localidad": "Mar del Plata",
+    "taxonomia": "Kiosco/Maxikiosco_A"
+   },
+   {
     "clientId": "2442",
     "nombre": "MARIA LAURA PEREZ BLANCO",
     "localidad": "MAR DEL PLATA",
@@ -834,6 +1513,7 @@
     "taxonomia": "Kiosco/Maxikiosco_B"
    }
   ],
+  "13": [],
   "2": [
    {
     "clientId": "1057",
@@ -890,6 +1570,7 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    }
   ],
+  "20": [],
   "3": [
    {
     "clientId": "1078",
@@ -1032,12 +1713,6 @@
     "taxonomia": "Carniceria/Granja_C"
    },
    {
-    "clientId": "2522",
-    "nombre": "LUCIA ANDREA GONZALEZ Y JULIETA NATALIA GONZALEZ S",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "2534",
     "nombre": "GISELA MARIA GONZALEZ",
     "localidad": "MAR DEL PLATA",
@@ -1074,12 +1749,6 @@
     "taxonomia": "Almacen/Despensa_D"
    },
    {
-    "clientId": "4016",
-    "nombre": "CLAUDIO NICOLAS PEREYRA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_A"
-   },
-   {
     "clientId": "426",
     "nombre": "MARTA SUSANA BERARDO",
     "localidad": "MAR DEL PLATA",
@@ -1108,12 +1777,6 @@
     "nombre": "ANA MARIA ALVAREZ",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Autoservicio Tradicional_D"
-   },
-   {
-    "clientId": "571",
-    "nombre": "LUCENA ELIZABET ROMINA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
    },
    {
     "clientId": "655",
@@ -1172,18 +1835,6 @@
     "taxonomia": "Kiosco/Maxikiosco_C"
    },
    {
-    "clientId": "178",
-    "nombre": "MARIEL PEREZ",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "181",
-    "nombre": "Susana Amor",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Almacen/Despensa_B"
-   },
-   {
     "clientId": "19",
     "nombre": "SHUYING CHEN",
     "localidad": "MAR DEL PLATA",
@@ -1230,12 +1881,6 @@
     "nombre": "MARIA AMANCAY LEDESMA TORRES",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Panaderia_C"
-   },
-   {
-    "clientId": "3401",
-    "nombre": "SANDRA LILIANA BANEGAS",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_B"
    },
    {
     "clientId": "3418",
@@ -1317,12 +1962,6 @@
    }
   ],
   "6": [
-   {
-    "clientId": "1045",
-    "nombre": "XING FENGYAN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_B"
-   },
    {
     "clientId": "1049",
     "nombre": "YANG CHENQUN",
@@ -1818,9 +2457,9 @@
   ]
  },
  "totales": {
-  "visitas": 0,
-  "minutos": 0.0,
-  "pedidos": 0,
-  "monto": 0.0
+  "visitas": 16,
+  "minutos": 58.6,
+  "pedidos": 11,
+  "monto": 1273450.57
  }
 }
