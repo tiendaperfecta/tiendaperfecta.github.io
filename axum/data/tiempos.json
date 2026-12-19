@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
  "diaSemana": "sabado",
- "jornadaCerrada": false,
+ "jornadaCerrada": true,
  "umbrales": {
   "llegada": "09:00",
   "salida": "14:00"
@@ -23,9 +23,9 @@
    "pedidos": 8,
    "monto": 1744755.37,
    "pasoSinVender": 34,
-   "km": 46.0,
+   "km": 57.0,
    "llegoTarde": true,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "6",
@@ -45,7 +45,27 @@
    "pasoSinVender": 34,
    "km": 20.0,
    "llegoTarde": false,
-   "salioTemprano": false
+   "salioTemprano": true
+  },
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "inicioJornada": "09:10",
+   "finJornada": "13:16",
+   "entradaZona": "13:12",
+   "salidaZona": "13:16",
+   "zonaConfiable": true,
+   "primera": "09:10",
+   "ultima": "13:14",
+   "visitas": 25,
+   "minutosTotal": 100.8,
+   "minutosPromedio": 4.0,
+   "pedidos": 17,
+   "monto": 1425284.14,
+   "pasoSinVender": 13,
+   "km": 35.0,
+   "llegoTarde": true,
+   "salioTemprano": true
   },
   {
    "sellerId": "7",
@@ -60,32 +80,32 @@
    "visitas": 25,
    "minutosTotal": 88.8,
    "minutosPromedio": 3.6,
-   "pedidos": 13,
-   "monto": 946553.55,
-   "pasoSinVender": 19,
+   "pedidos": 14,
+   "monto": 1004410.78,
+   "pasoSinVender": 18,
    "km": 23.0,
    "llegoTarde": true,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "4",
    "vendedor": "Lucas Giayetto",
    "inicioJornada": "08:42",
-   "finJornada": "12:32",
+   "finJornada": "13:02",
    "entradaZona": "08:42",
-   "salidaZona": "08:47",
+   "salidaZona": "13:02",
    "zonaConfiable": true,
    "primera": "08:55",
    "ultima": "12:32",
    "visitas": 21,
-   "minutosTotal": 142.6,
-   "minutosPromedio": 6.8,
-   "pedidos": 14,
-   "monto": 3291638.1,
+   "minutosTotal": 146.4,
+   "minutosPromedio": 7.0,
+   "pedidos": 16,
+   "monto": 3434565.5,
    "pasoSinVender": 12,
-   "km": 16.0,
+   "km": 22.0,
    "llegoTarde": false,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "5",
@@ -101,31 +121,11 @@
    "minutosTotal": 88.2,
    "minutosPromedio": 5.5,
    "pedidos": 12,
-   "monto": 1461066.04,
-   "pasoSinVender": 10,
-   "km": 44.0,
+   "monto": 1575641.18,
+   "pasoSinVender": 11,
+   "km": 46.0,
    "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "10",
-   "vendedor": "Matias Parada",
-   "inicioJornada": "09:10",
-   "finJornada": "11:44",
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": "09:10",
-   "ultima": "11:44",
-   "visitas": 11,
-   "minutosTotal": 99.8,
-   "minutosPromedio": 9.1,
-   "pedidos": 16,
-   "monto": 1360641.23,
-   "pasoSinVender": 2,
-   "km": 18.0,
-   "llegoTarde": true,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "12",
@@ -140,12 +140,12 @@
    "visitas": 9,
    "minutosTotal": 89.8,
    "minutosPromedio": 10.0,
-   "pedidos": 8,
-   "monto": 1795311.01,
+   "pedidos": 10,
+   "monto": 2218668.64,
    "pasoSinVender": 6,
-   "km": 8.0,
+   "km": 11.0,
    "llegoTarde": true,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "11",
@@ -200,10 +200,10 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 5,
-   "monto": 610565.76,
+   "pedidos": 6,
+   "monto": 1206351.7,
    "pasoSinVender": 0,
-   "km": 41.0,
+   "km": 61.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -220,8 +220,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 10,
-   "monto": 1181858.11,
+   "pedidos": 14,
+   "monto": 2137427.64,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -240,8 +240,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 6,
-   "monto": 1492915.65,
+   "pedidos": 7,
+   "monto": 1633130.1,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -280,8 +280,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 19,
-   "monto": 2487851.72,
+   "pedidos": 27,
+   "monto": 3074157.34,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -344,6 +344,21 @@
     "hora": "12:02",
     "clientId": "2445",
     "nombre": "Lizarraga Tolaba Matías Antonio"
+   },
+   {
+    "hora": "13:09",
+    "clientId": "2991",
+    "nombre": "Super Tejedor N 2631 S.r.l."
+   },
+   {
+    "hora": "13:10",
+    "clientId": "2022",
+    "nombre": "ANTONIO DI MEGLIO"
+   },
+   {
+    "hora": "13:12",
+    "clientId": "1016",
+    "nombre": "TOLABA CHOQUE WILSON GABRIEL"
    }
   ],
   "5": [
@@ -802,6 +817,81 @@
     "hora": "11:44",
     "clientId": "2681",
     "nombre": "MARINE GONZALEZ URQUIZA"
+   },
+   {
+    "hora": "13:08",
+    "clientId": "2926",
+    "nombre": "ROSA CECILIA NUÑEZ PAREDES"
+   },
+   {
+    "hora": "13:09",
+    "clientId": "989",
+    "nombre": "Iron servicios sa"
+   },
+   {
+    "hora": "13:09",
+    "clientId": "320",
+    "nombre": "BRANDO SOCIEDAD ANONIMA"
+   },
+   {
+    "hora": "13:09",
+    "clientId": "3781",
+    "nombre": "Salcedo Fernando"
+   },
+   {
+    "hora": "13:10",
+    "clientId": "40",
+    "nombre": "PAÑALERA UNIVERSAL"
+   },
+   {
+    "hora": "13:10",
+    "clientId": "1943",
+    "nombre": "GREGSAL GROUP SRL"
+   },
+   {
+    "hora": "13:10",
+    "clientId": "4541",
+    "nombre": "CINTIA LORENA DAGANI"
+   },
+   {
+    "hora": "13:10",
+    "clientId": "2443",
+    "nombre": "AMELIA CAROLINA ROSELLI"
+   },
+   {
+    "hora": "13:10",
+    "clientId": "1936",
+    "nombre": "HERNANDEZ SEBASTIAN PABLO"
+   },
+   {
+    "hora": "13:10",
+    "clientId": "3760",
+    "nombre": "NICADELO SA"
+   },
+   {
+    "hora": "13:11",
+    "clientId": "1317",
+    "nombre": "VAZQUEZ GUADALUPE CECILIA"
+   },
+   {
+    "hora": "13:11",
+    "clientId": "3317",
+    "nombre": "LEANDRO MAXIMILIANO ZUBIRIA"
+   },
+   {
+    "hora": "13:11",
+    "clientId": "1312",
+    "nombre": "MANDAGARAN MATTA JOSE"
+   },
+   {
+    "hora": "13:12",
+    "clientId": "1871",
+    "nombre": "GONZALEZ VIRGINIA CAROLINA"
+   },
+   {
+    "hora": "13:14",
+    "clientId": "2107",
+    "nombre": "LANDE MARIA DE LOS ÁNGELES"
    }
   ],
   "7": [
