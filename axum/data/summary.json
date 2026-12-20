@@ -1,9 +1,15 @@
 {
  "date": "2026-12-20",
- "totalNet": 750118.44,
- "totalGross": 907643.32,
- "orders": 5,
+ "totalNet": 1406081.24,
+ "totalGross": 1701358.33,
+ "orders": 8,
  "bySeller": [
+  {
+   "sellerId": "9",
+   "name": "Ludmila Aylen Martinez",
+   "orders": 1,
+   "total": 640143.44
+  },
   {
    "sellerId": "3",
    "name": "Ezequiel Hack",
@@ -27,26 +33,44 @@
    "name": "Julian Nuñez",
    "orders": 1,
    "total": 107357.14
+  },
+  {
+   "sellerId": "8",
+   "name": "Martinica Rodriguez",
+   "orders": 1,
+   "total": 89357.22
+  },
+  {
+   "sellerId": "5",
+   "name": "Nicolas Martinez",
+   "orders": 1,
+   "total": 64214.35
   }
  ],
  "byChannel": [
   {
-   "channel": "TRADITIONAL TRADE_C",
+   "channel": "TRADITIONAL TRADE_A",
    "orders": 2,
-   "total": 544428.92
+   "total": 835000.61
   },
   {
-   "channel": "TRADITIONAL TRADE_A",
-   "orders": 1,
-   "total": 194857.17
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 3,
+   "total": 633786.14
   },
   {
    "channel": "TRADITIONAL TRADE_D",
-   "orders": 2,
-   "total": 168357.23
+   "orders": 3,
+   "total": 232571.58
   }
  ],
  "topClients": [
+  {
+   "clientId": "375",
+   "name": "MATIAS LEONARDO HERRERA (Autoservicio Tradicional_A)",
+   "orders": 1,
+   "total": 640143.44
+  },
   {
    "clientId": "598",
    "name": "LIN DEKANG (Autoservicio Tradicional_C)",
@@ -66,10 +90,22 @@
    "total": 107357.14
   },
   {
+   "clientId": "1726",
+   "name": "EMAMAP S.R.L (Autoservicio Tradicional_C)",
+   "orders": 1,
+   "total": 89357.22
+  },
+  {
    "clientId": "1514",
    "name": "BUONOCORE MARCELO (Kiosco/Maxikiosco_C)",
    "orders": 1,
    "total": 74071.55
+  },
+  {
+   "clientId": "416",
+   "name": "Perniciaro (Kiosco/Maxikiosco_D)",
+   "orders": 1,
+   "total": 64214.35
   },
   {
    "clientId": "3130",
