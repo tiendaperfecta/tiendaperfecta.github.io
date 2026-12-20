@@ -1,29 +1,81 @@
 {
  "date": "2026-12-20",
- "totalNet": 161038.98,
- "totalGross": 194857.17,
- "orders": 1,
+ "totalNet": 750118.44,
+ "totalGross": 907643.32,
+ "orders": 5,
  "bySeller": [
+  {
+   "sellerId": "3",
+   "name": "Ezequiel Hack",
+   "orders": 1,
+   "total": 470357.38
+  },
   {
    "sellerId": "6",
    "name": "Camila Martinez",
    "orders": 1,
    "total": 194857.17
+  },
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 2,
+   "total": 135071.64
+  },
+  {
+   "sellerId": "2",
+   "name": "Julian Nuñez",
+   "orders": 1,
+   "total": 107357.14
   }
  ],
  "byChannel": [
   {
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 2,
+   "total": 544428.92
+  },
+  {
    "channel": "TRADITIONAL TRADE_A",
    "orders": 1,
    "total": 194857.17
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 2,
+   "total": 168357.23
   }
  ],
  "topClients": [
+  {
+   "clientId": "598",
+   "name": "LIN DEKANG (Autoservicio Tradicional_C)",
+   "orders": 1,
+   "total": 470357.38
+  },
   {
    "clientId": "4391",
    "name": "ANDRES SEBASTIAN TAYLOR (Almacen/Despensa_A)",
    "orders": 1,
    "total": 194857.17
+  },
+  {
+   "clientId": "2212",
+   "name": "NICOLAS FERNANDO JOFRE (Almacen/Despensa_D)",
+   "orders": 1,
+   "total": 107357.14
+  },
+  {
+   "clientId": "1514",
+   "name": "BUONOCORE MARCELO (Kiosco/Maxikiosco_C)",
+   "orders": 1,
+   "total": 74071.55
+  },
+  {
+   "clientId": "3130",
+   "name": "MAXIMILIANO FERNANDEZ CUARTO (Kiosco/Maxikiosco_D)",
+   "orders": 1,
+   "total": 61000.09
   }
  ]
 }
