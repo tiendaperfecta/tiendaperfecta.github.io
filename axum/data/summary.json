@@ -1,14 +1,14 @@
 {
  "date": "2026-12-20",
- "totalNet": 1406081.24,
- "totalGross": 1701358.33,
- "orders": 8,
+ "totalNet": 2061985.14,
+ "totalGross": 2495002.06,
+ "orders": 13,
  "bySeller": [
   {
    "sellerId": "9",
    "name": "Ludmila Aylen Martinez",
-   "orders": 1,
-   "total": 640143.44
+   "orders": 2,
+   "total": 870643.66
   },
   {
    "sellerId": "3",
@@ -17,10 +17,22 @@
    "total": 470357.38
   },
   {
+   "sellerId": "5",
+   "name": "Nicolas Martinez",
+   "orders": 2,
+   "total": 422429.04
+  },
+  {
    "sellerId": "6",
    "name": "Camila Martinez",
    "orders": 1,
    "total": 194857.17
+  },
+  {
+   "sellerId": "2",
+   "name": "Julian Nuñez",
+   "orders": 2,
+   "total": 146071.47
   },
   {
    "sellerId": "20",
@@ -29,10 +41,10 @@
    "total": 135071.64
   },
   {
-   "sellerId": "2",
-   "name": "Julian Nuñez",
+   "sellerId": "4",
+   "name": "Lucas Giayetto",
    "orders": 1,
-   "total": 107357.14
+   "total": 116714.45
   },
   {
    "sellerId": "8",
@@ -41,10 +53,10 @@
    "total": 89357.22
   },
   {
-   "sellerId": "5",
-   "name": "Nicolas Martinez",
+   "sellerId": "11",
+   "name": "Melanie Larrama",
    "orders": 1,
-   "total": 64214.35
+   "total": 49500.04
   }
  ],
  "byChannel": [
@@ -55,13 +67,18 @@
   },
   {
    "channel": "TRADITIONAL TRADE_C",
-   "orders": 3,
-   "total": 633786.14
+   "orders": 5,
+   "total": 789214.92
   },
   {
    "channel": "TRADITIONAL TRADE_D",
-   "orders": 3,
-   "total": 232571.58
+   "orders": 5,
+   "total": 512571.84
+  },
+  {
+   "channel": "PROXIMITY_A",
+   "orders": 1,
+   "total": 358214.69
   }
  ],
  "topClients": [
@@ -78,10 +95,28 @@
    "total": 470357.38
   },
   {
+   "clientId": "1167",
+   "name": "SERVICIOS LUARCA SA (Estacion de Servicio - NO OFICIALES_A)",
+   "orders": 1,
+   "total": 358214.69
+  },
+  {
+   "clientId": "3588",
+   "name": "CESAR ARIEL FALABELLA (Almacen/Despensa_D)",
+   "orders": 1,
+   "total": 230500.22
+  },
+  {
    "clientId": "4391",
    "name": "ANDRES SEBASTIAN TAYLOR (Almacen/Despensa_A)",
    "orders": 1,
    "total": 194857.17
+  },
+  {
+   "clientId": "2802",
+   "name": "CLAUDIA MARCELA CANDIDO (Autoservicio Tradicional_C)",
+   "orders": 1,
+   "total": 116714.45
   },
   {
    "clientId": "2212",
@@ -112,6 +147,18 @@
    "name": "MAXIMILIANO FERNANDEZ CUARTO (Kiosco/Maxikiosco_D)",
    "orders": 1,
    "total": 61000.09
+  },
+  {
+   "clientId": "3082",
+   "name": "VERONICA VICTORIA LOURO (Autoservicio Tradicional_D)",
+   "orders": 1,
+   "total": 49500.04
+  },
+  {
+   "clientId": "1131",
+   "name": "TOMATTIS EDUARDO ADRIAN (Almacen/Despensa_C)",
+   "orders": 1,
+   "total": 38714.33
   }
  ]
 }
