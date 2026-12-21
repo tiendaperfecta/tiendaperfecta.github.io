@@ -1,16 +1,18 @@
 {
- "generatedAt": "2026-12-21T11:16:39-03:00",
+ "generatedAt": "2026-12-21T16:58:33-03:00",
  "date": "2026-12-21",
- "errors": [],
+ "errors": [
+  "detalle: zona 12: HTTPSConnectionPool(host='gps.axumvm.com.ar', port=443): Read timed out. (read timeout=60)"
+ ],
  "pedidos": {
-  "traidos": 178,
-  "totalSegunApi": 178
+  "traidos": 404,
+  "totalSegunApi": 404
  },
  "formatoGps": {
-  "posicion": "'-38.0072628,-57.5701789,6,11:14 AM,134,,'",
+  "posicion": "'-38.0080785,-57.6216277,6,3:41 PM,4620,,'",
   "visitados": "{'sellerID': '1', 'visitedClient': '1089'}",
   "km": null,
-  "visitadosTotal": 132,
+  "visitadosTotal": 323,
   "kmError": null
  },
  "gescom": {
@@ -19,8 +21,8 @@
  },
  "alerta": "hay 5 llegadas tarde, sin casilla configurada",
  "detalle": {
-  "filas": 235,
-  "vendedores": 14,
+  "filas": 512,
+  "vendedores": 15,
   "diasEnHistoria": 121
  },
  "ordersOk": true,
