@@ -1,25 +1,28 @@
 {
- "generatedAt": "2026-12-22T09:19:18-03:00",
+ "generatedAt": "2026-12-22T14:44:42-03:00",
  "date": "2026-12-22",
- "errors": [],
+ "errors": [
+  "detalle: visitasConHora 2026-12-22: 500 Server Error: Internal Server Error for url: https://gps.axumvm.com.ar/LocationService.asmx/FindClientesVisitadosConTimestamp"
+ ],
  "pedidos": {
-  "traidos": 48,
-  "totalSegunApi": 48
+  "traidos": 384,
+  "totalSegunApi": 384
  },
  "formatoGps": {
-  "posicion": "'-38.0017256,-57.5561329,6,9:16 AM,158,,'",
-  "visitados": "{'sellerID': '10', 'visitedClient': '989'}",
+  "posicion": "'-37.9984109,-57.5591715,6,2:36 PM,485,,'",
+  "visitados": "{'sellerID': '1', 'visitedClient': '1123'}",
   "km": null,
-  "visitadosTotal": 22,
+  "visitadosTotal": 268,
   "kmError": null
  },
  "gescom": {
   "clientes": 2873,
   "zonas": 78
  },
+ "alerta": "hay 4 llegadas tarde, sin casilla configurada",
  "detalle": {
-  "filas": 62,
-  "vendedores": 15,
+  "filas": 464,
+  "vendedores": 16,
   "diasEnHistoria": 122
  },
  "ordersOk": true,
