@@ -1717,7 +1717,7 @@ td.ip-base.clickable{cursor:pointer}
     al lado se calcula solo (Compromiso ÷ Base). <b>Tienda Perfecta Portafolio Ideal</b>: Base = clientes con
 
 
-    oportunidad de portafolio (60%-79%) de la ruta de hoy, Compromiso = cuántos van a superar el 80%.
+    oportunidad de portafolio (40%-79%, taxonomía A y B) de la ruta de hoy, Compromiso = cuántos van a superar el 80%.
 
 
     <b>Clientes Activos Mi Negocio</b>: Base = clientes de la ruta de hoy que ya están registrados en la app pero todavía
@@ -1879,7 +1879,7 @@ td.ip-base.clickable{cursor:pointer}
     Frecuencia con Compra usa el universo de la ruta del día de hoy (misma fuente que <code>No compradores por
 
 
-    día</code>). Portafolio Ideal usa los clientes con oportunidad de portafolio (60%-79%) de la ruta del día de
+    día</code>). Portafolio Ideal usa los clientes con oportunidad de portafolio (40%-79%, taxonomía A y B) de la ruta del día de
 
 
     hoy, de la sección <code>Portafolio</code>. Clientes Activos Mi Negocio usa los clientes registrados en la app que todavía no compran
@@ -3383,7 +3383,7 @@ td.ip-base.clickable{cursor:pointer}
     Cobertura de portafolio sobre el universo de Tienda Perfecta (el mismo de la tarjeta "Universo TP"). Oportunidad de Portafolio =
 
 
-    clientes con cobertura entre 60% y 79% (ya tienen buena parte del portafolio pero no llegan al 80% que define
+    clientes de taxonomía A y B con cobertura entre 40% y 79% (ya tienen buena parte del portafolio pero no llegan al 80% que define
 
 
     Tienda Perfecta). Click en cualquier celda para ver el listado de clientes.
@@ -3410,7 +3410,7 @@ td.ip-base.clickable{cursor:pointer}
         <div class="tp-tile"><div class="v" id="port-prom">—</div><div class="l">Cobertura promedio</div></div>
 
 
-        <div class="tp-tile"><div class="v good" id="port-op">—</div><div class="l">Con oportunidad (60-79%)</div></div>
+        <div class="tp-tile"><div class="v good" id="port-op">—</div><div class="l">Con oportunidad (40-79%, A y B)</div></div>
 
 
         <div class="tp-tile"><div class="v" id="port-uni">—</div><div class="l">Universo TP</div></div>
@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-17-a';
+const BUILD = '2026-12-23-a';
 
 
 (function chequearVersion(){
@@ -8574,7 +8574,7 @@ function drillPortDia(vendedor, dia) {
     : portafolioDetalle.filter(c => c.vendedor === vendedor && c.dia === dia);
 
 
-  const sub = dia === 'Total' ? 'Todos los días — Oportunidad de Portafolio (60%-79%)' : `Ruta de ${dia} — Oportunidad de Portafolio (60%-79%)`;
+  const sub = dia === 'Total' ? 'Todos los días — Oportunidad de Portafolio (40%-79%, taxonomía A y B)' : `Ruta de ${dia} — Oportunidad de Portafolio (40%-79%, taxonomía A y B)`;
 
 
   openDrillPortafolio(vendedor, sub, list);
@@ -8595,7 +8595,7 @@ function drillPortSeg(vendedor, seg) {
     : portafolioDetalle.filter(c => c.vendedor === vendedor && c.seg === seg);
 
 
-  const sub = seg === 'Total' ? 'Todos los segmentos — Oportunidad de Portafolio (60%-79%)' : `Segmento ${seg} — Oportunidad de Portafolio (60%-79%)`;
+  const sub = seg === 'Total' ? 'Todos los segmentos — Oportunidad de Portafolio (40%-79%, taxonomía A y B)' : `Segmento ${seg} — Oportunidad de Portafolio (40%-79%, taxonomía A y B)`;
 
 
   openDrillPortafolio(vendedor, sub, list);
@@ -8859,7 +8859,7 @@ function drillPortTaxDia(vendedor, dia) {
   const sub = (dia === 'Total' ? 'Todos los días' : `Ruta de ${dia}`) + (portTaxSel === 'Todas' ? ' — todas las taxonomías' : ` — Taxonomía ${portTaxSel}`) +
 
 
-    ' — Oportunidad de Portafolio (60%-79%)';
+    ' — Oportunidad de Portafolio (40%-79%, taxonomía A y B)';
 
 
   openDrillPortafolio(vendedor, sub, list);
