@@ -8,8 +8,17 @@
    "ruta": 34,
    "visitadosDeRuta": 30,
    "pendientes": 4,
-   "fueraDeRuta": 19,
+   "fueraDeRuta": 27,
    "pct": 88.2
+  },
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "ruta": 41,
+   "visitadosDeRuta": 34,
+   "pendientes": 7,
+   "fueraDeRuta": 32,
+   "pct": 82.9
   },
   {
    "sellerId": "2",
@@ -21,13 +30,13 @@
    "pct": 75.8
   },
   {
-   "sellerId": "10",
-   "vendedor": "Matias Parada",
-   "ruta": 41,
-   "visitadosDeRuta": 31,
-   "pendientes": 10,
-   "fueraDeRuta": 26,
-   "pct": 75.6
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "ruta": 37,
+   "visitadosDeRuta": 28,
+   "pendientes": 9,
+   "fueraDeRuta": 28,
+   "pct": 75.7
   },
   {
    "sellerId": "5",
@@ -35,26 +44,17 @@
    "ruta": 33,
    "visitadosDeRuta": 24,
    "pendientes": 9,
-   "fueraDeRuta": 0,
+   "fueraDeRuta": 10,
    "pct": 72.7
-  },
-  {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "ruta": 37,
-   "visitadosDeRuta": 26,
-   "pendientes": 11,
-   "fueraDeRuta": 9,
-   "pct": 70.3
   },
   {
    "sellerId": "4",
    "vendedor": "Lucas Giayetto",
    "ruta": 40,
-   "visitadosDeRuta": 27,
-   "pendientes": 13,
+   "visitadosDeRuta": 29,
+   "pendientes": 11,
    "fueraDeRuta": 0,
-   "pct": 67.5
+   "pct": 72.5
   },
   {
    "sellerId": "12",
@@ -62,7 +62,7 @@
    "ruta": 39,
    "visitadosDeRuta": 26,
    "pendientes": 13,
-   "fueraDeRuta": 11,
+   "fueraDeRuta": 23,
    "pct": 66.7
   },
   {
@@ -71,7 +71,7 @@
    "ruta": 41,
    "visitadosDeRuta": 24,
    "pendientes": 17,
-   "fueraDeRuta": 9,
+   "fueraDeRuta": 22,
    "pct": 58.5
   },
   {
@@ -158,12 +158,6 @@
   ],
   "10": [
    {
-    "clientId": "1255",
-    "nombre": "GRUPO AIDA S.A.",
-    "localidad": "Santa Clara del Mar",
-    "taxonomia": "Autoservicio Tradicional_C"
-   },
-   {
     "clientId": "142",
     "nombre": "MARIANA PAULA MENDEZ",
     "localidad": "SANTA CLARA DEL MAR",
@@ -196,18 +190,6 @@
    {
     "clientId": "3699",
     "nombre": "GRUPO AIDA S.A.",
-    "localidad": "SANTA CLARA DEL MAR",
-    "taxonomia": "Autoservicio Tradicional_A"
-   },
-   {
-    "clientId": "4512",
-    "nombre": "MARIA SOLEDAD GUIRAO",
-    "localidad": "SANTA CLARA DEL MAR",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "822",
-    "nombre": "PABLO GABRIEL DI FELICE",
     "localidad": "SANTA CLARA DEL MAR",
     "taxonomia": "Autoservicio Tradicional_A"
    },
@@ -882,18 +864,6 @@
     "nombre": "CLAUDIA ELIZABETH GARCIA",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "946",
-    "nombre": "ANDREA CARINA FILOSI",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
-   },
-   {
-    "clientId": "95",
-    "nombre": "ZHENGLE NI",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_A"
    }
   ],
   "5": [
@@ -984,12 +954,6 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    },
    {
-    "clientId": "2316",
-    "nombre": "FERNANDEZ GUSTAVO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_C"
-   },
-   {
     "clientId": "2397",
     "nombre": "ARISTEO SRL",
     "localidad": "MAR DEL PLATA",
@@ -998,12 +962,6 @@
    {
     "clientId": "2562",
     "nombre": "DIEGO GASTON MIGUEL ETCHEVERRIA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "2563",
-    "nombre": "CARINA GABRIELA PORTA",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_C"
    },
