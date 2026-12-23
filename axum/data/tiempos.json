@@ -48,26 +48,6 @@
    "salioTemprano": true
   },
   {
-   "sellerId": "10",
-   "vendedor": "Matias Parada",
-   "inicioJornada": "09:13",
-   "finJornada": "15:04",
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": "09:13",
-   "ultima": "15:04",
-   "visitas": 48,
-   "minutosTotal": 144.2,
-   "minutosPromedio": 3.0,
-   "pedidos": 43,
-   "monto": 4883102.89,
-   "pasoSinVender": 23,
-   "km": 55.0,
-   "llegoTarde": true,
-   "salioTemprano": false
-  },
-  {
    "sellerId": "2",
    "vendedor": "Julian Nuñez",
    "inicioJornada": "09:35",
@@ -80,9 +60,9 @@
    "visitas": 38,
    "minutosTotal": 99.5,
    "minutosPromedio": 2.6,
-   "pedidos": 35,
-   "monto": 9736701.31,
-   "pasoSinVender": 17,
+   "pedidos": 41,
+   "monto": 9935187.36,
+   "pasoSinVender": 15,
    "km": 71.0,
    "llegoTarde": true,
    "salioTemprano": false
@@ -91,20 +71,40 @@
    "sellerId": "12",
    "vendedor": "Agustin Pogorzelski",
    "inicioJornada": "08:08",
-   "finJornada": "14:08",
+   "finJornada": "15:53",
    "entradaZona": "08:08",
-   "salidaZona": "14:08",
+   "salidaZona": "15:53",
    "zonaConfiable": true,
    "primera": "08:36",
-   "ultima": "14:03",
-   "visitas": 34,
-   "minutosTotal": 211.0,
-   "minutosPromedio": 6.2,
-   "pedidos": 23,
-   "monto": 2240117.69,
-   "pasoSinVender": 21,
-   "km": 35.0,
+   "ultima": "15:43",
+   "visitas": 37,
+   "minutosTotal": 219.1,
+   "minutosPromedio": 5.9,
+   "pedidos": 35,
+   "monto": 2794260.97,
+   "pasoSinVender": 20,
+   "km": 40.0,
    "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "10",
+   "vendedor": "Matias Parada",
+   "inicioJornada": "09:16",
+   "finJornada": "15:04",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "09:16",
+   "ultima": "15:04",
+   "visitas": 31,
+   "minutosTotal": 141.4,
+   "minutosPromedio": 4.6,
+   "pedidos": 43,
+   "monto": 4883102.89,
+   "pasoSinVender": 6,
+   "km": 57.0,
+   "llegoTarde": true,
    "salioTemprano": false
   },
   {
@@ -130,21 +130,21 @@
   {
    "sellerId": "5",
    "vendedor": "Nicolas Martinez",
-   "inicioJornada": "08:24",
+   "inicioJornada": "09:22",
    "finJornada": "12:48",
    "entradaZona": null,
    "salidaZona": null,
    "zonaConfiable": false,
-   "primera": "08:24",
+   "primera": "09:22",
    "ultima": "12:48",
-   "visitas": 28,
-   "minutosTotal": 152.9,
-   "minutosPromedio": 5.5,
-   "pedidos": 36,
-   "monto": 10002416.91,
-   "pasoSinVender": 8,
-   "km": 160.0,
-   "llegoTarde": false,
+   "visitas": 25,
+   "minutosTotal": 142.0,
+   "minutosPromedio": 5.7,
+   "pedidos": 41,
+   "monto": 10275202.69,
+   "pasoSinVender": 7,
+   "km": 169.0,
+   "llegoTarde": true,
    "salioTemprano": true
   },
   {
@@ -180,8 +180,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 25,
-   "monto": 4119477.22,
+   "pedidos": 28,
+   "monto": 4190834.38,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -240,8 +240,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 48,
-   "monto": 5089132.31,
+   "pedidos": 52,
+   "monto": 5215560.95,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -260,8 +260,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 20,
-   "monto": 8583391.8,
+   "pedidos": 52,
+   "monto": 9294710.33,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -320,8 +320,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 46,
-   "monto": 9760509.34,
+   "pedidos": 47,
+   "monto": 9793452.32,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -645,9 +645,89 @@
     "nombre": "LANDE MARIA DE LOS ÁNGELES"
    },
    {
+    "hora": "09:13",
+    "clientId": "1871",
+    "nombre": "GONZALEZ VIRGINIA CAROLINA"
+   },
+   {
+    "hora": "09:13",
+    "clientId": "1016",
+    "nombre": "TOLABA CHOQUE WILSON GABRIEL"
+   },
+   {
+    "hora": "09:13",
+    "clientId": "1312",
+    "nombre": "MANDAGARAN MATTA JOSE"
+   },
+   {
+    "hora": "09:13",
+    "clientId": "3317",
+    "nombre": "LEANDRO MAXIMILIANO ZUBIRIA"
+   },
+   {
+    "hora": "09:14",
+    "clientId": "1317",
+    "nombre": "VAZQUEZ GUADALUPE CECILIA"
+   },
+   {
+    "hora": "09:14",
+    "clientId": "3760",
+    "nombre": "NICADELO SA"
+   },
+   {
+    "hora": "09:14",
+    "clientId": "2022",
+    "nombre": "ANTONIO DI MEGLIO"
+   },
+   {
+    "hora": "09:14",
+    "clientId": "1936",
+    "nombre": "HERNANDEZ SEBASTIAN PABLO"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "2443",
+    "nombre": "AMELIA CAROLINA ROSELLI"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "4541",
+    "nombre": "CINTIA LORENA DAGANI"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "1943",
+    "nombre": "GREGSAL GROUP SRL"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "40",
+    "nombre": "PAÑALERA UNIVERSAL"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "1457",
+    "nombre": "ESTEBAN GERMAN ALESSANDRINI"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "2661",
+    "nombre": "BRANDO SOCIEDAD ANONIMA"
+   },
+   {
     "hora": "09:15",
     "clientId": "3550",
     "nombre": "ORELLANA JOSE LUIS"
+   },
+   {
+    "hora": "09:15",
+    "clientId": "3781",
+    "nombre": "Salcedo Fernando"
+   },
+   {
+    "hora": "09:16",
+    "clientId": "2355",
+    "nombre": "KAWSAY AYLLU S.A"
    },
    {
     "hora": "09:31",
@@ -723,6 +803,81 @@
     "hora": "14:12",
     "clientId": "1658",
     "nombre": "GABRIELA RUBI"
+   },
+   {
+    "hora": "14:46",
+    "clientId": "469",
+    "nombre": "COLAIZZO DAMARIS CELESTE"
+   },
+   {
+    "hora": "14:58",
+    "clientId": "824",
+    "nombre": "Lago Gabriel"
+   },
+   {
+    "hora": "14:59",
+    "clientId": "1396",
+    "nombre": "DON FELIX S A"
+   },
+   {
+    "hora": "15:05",
+    "clientId": "4611",
+    "nombre": "CHEGGFIELD SOCIEDAD ANONIMA"
+   },
+   {
+    "hora": "15:05",
+    "clientId": "1455",
+    "nombre": "PAULUZZI NINA"
+   },
+   {
+    "hora": "15:05",
+    "clientId": "1041",
+    "nombre": "YAN LI"
+   },
+   {
+    "hora": "15:05",
+    "clientId": "862",
+    "nombre": "EMPRENDIMIENTOS SALBEN SRL"
+   },
+   {
+    "hora": "15:05",
+    "clientId": "1169",
+    "nombre": "PARQUE CONSTITUCION SRL"
+   },
+   {
+    "hora": "15:05",
+    "clientId": "1873",
+    "nombre": "MOLLITIAM NL SA"
+   },
+   {
+    "hora": "15:18",
+    "clientId": "619",
+    "nombre": "AUTOSERVICO SIGLO XXI"
+   },
+   {
+    "hora": "15:19",
+    "clientId": "3389",
+    "nombre": "Mariano Dumas"
+   },
+   {
+    "hora": "15:20",
+    "clientId": "924",
+    "nombre": "MARIANA NATALIN GÓMEZ"
+   },
+   {
+    "hora": "15:24",
+    "clientId": "1381",
+    "nombre": "LLANOS LANDEO CAMILA ALDANA"
+   },
+   {
+    "hora": "15:26",
+    "clientId": "390",
+    "nombre": "BARGA MARIANA ISABEL"
+   },
+   {
+    "hora": "15:26",
+    "clientId": "4199",
+    "nombre": "FERNANDO NAHUEL CORREA"
    },
    {
     "hora": "15:30",
@@ -925,6 +1080,21 @@
     "hora": "15:22",
     "clientId": "2249",
     "nombre": "CINTIA PATRICIA VIDELA"
+   },
+   {
+    "hora": "15:22",
+    "clientId": "1382",
+    "nombre": "ASARO ROQUE ANTONIO"
+   },
+   {
+    "hora": "15:34",
+    "clientId": "1865",
+    "nombre": "ASENSIO FERNANDO AGUSTIN"
+   },
+   {
+    "hora": "15:35",
+    "clientId": "1038",
+    "nombre": "CHEN ZHENYU"
    }
   ],
   "6": [
@@ -1176,86 +1346,6 @@
   ],
   "10": [
    {
-    "hora": "09:13",
-    "clientId": "1871",
-    "nombre": "GONZALEZ VIRGINIA CAROLINA"
-   },
-   {
-    "hora": "09:13",
-    "clientId": "1016",
-    "nombre": "TOLABA CHOQUE WILSON GABRIEL"
-   },
-   {
-    "hora": "09:13",
-    "clientId": "1312",
-    "nombre": "MANDAGARAN MATTA JOSE"
-   },
-   {
-    "hora": "09:13",
-    "clientId": "3317",
-    "nombre": "LEANDRO MAXIMILIANO ZUBIRIA"
-   },
-   {
-    "hora": "09:14",
-    "clientId": "1317",
-    "nombre": "VAZQUEZ GUADALUPE CECILIA"
-   },
-   {
-    "hora": "09:14",
-    "clientId": "3760",
-    "nombre": "NICADELO SA"
-   },
-   {
-    "hora": "09:14",
-    "clientId": "2022",
-    "nombre": "ANTONIO DI MEGLIO"
-   },
-   {
-    "hora": "09:14",
-    "clientId": "1936",
-    "nombre": "HERNANDEZ SEBASTIAN PABLO"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "2443",
-    "nombre": "AMELIA CAROLINA ROSELLI"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "4541",
-    "nombre": "CINTIA LORENA DAGANI"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "1943",
-    "nombre": "GREGSAL GROUP SRL"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "40",
-    "nombre": "PAÑALERA UNIVERSAL"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "1457",
-    "nombre": "ESTEBAN GERMAN ALESSANDRINI"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "2661",
-    "nombre": "BRANDO SOCIEDAD ANONIMA"
-   },
-   {
-    "hora": "09:15",
-    "clientId": "3781",
-    "nombre": "Salcedo Fernando"
-   },
-   {
-    "hora": "09:16",
-    "clientId": "2355",
-    "nombre": "KAWSAY AYLLU S.A"
-   },
-   {
     "hora": "09:16",
     "clientId": "320",
     "nombre": "BRANDO SOCIEDAD ANONIMA"
@@ -1414,11 +1504,6 @@
     "hora": "14:23",
     "clientId": "80",
     "nombre": "CR 88 Santa Clara"
-   },
-   {
-    "hora": "15:00",
-    "clientId": "1396",
-    "nombre": "DON FELIX S A"
    },
    {
     "hora": "15:04",
