@@ -937,6 +937,25 @@
    "fecha": "2026-12-24",
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
+   "clientId": "1121",
+   "nombre": "SABELOTE S.A.",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Autoservicio Tradicional_B",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 1.3,
+   "visito": true,
+   "hora": "15:15",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-24",
+   "sellerId": "1",
+   "vendedor": "Maria Noelia Madia",
    "clientId": "1486",
    "nombre": "Pollop Patamar S.A",
    "localidad": "Mar del Plata",
@@ -3616,6 +3635,25 @@
    "fecha": "2026-12-24",
    "sellerId": "12",
    "vendedor": "Agustin Pogorzelski",
+   "clientId": "1382",
+   "nombre": "ASARO ROQUE ANTONIO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Estacion de Servicio_D",
+   "canal": "PROXIMITY",
+   "enRuta": true,
+   "minutos": 9.6,
+   "visito": true,
+   "hora": "14:26",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-24",
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
    "clientId": "2418",
    "nombre": "CRUDO Y QUESO",
    "localidad": "MAR DEL PLATA",
@@ -5601,6 +5639,25 @@
    "minutos": 0.2,
    "visito": true,
    "hora": "11:28",
+   "pedidos": 0,
+   "monto": 0,
+   "fechaVenta": null,
+   "horaVenta": null,
+   "estado": "paso_sin_vender"
+  },
+  {
+   "fecha": "2026-12-24",
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "clientId": "2195",
+   "nombre": "Porras Pablo Damián",
+   "localidad": "Mar del Plata",
+   "taxonomia": "Autoservicio Tradicional_Z",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.2,
+   "visito": true,
+   "hora": "15:34",
    "pedidos": 0,
    "monto": 0,
    "fechaVenta": null,
@@ -9276,7 +9333,7 @@
   }
  ],
  "resumen": {
-  "paso_sin_vender": 194,
+  "paso_sin_vender": 197,
   "vendio": 73,
   "sin_visita": 49,
   "vendio_sin_pasar": 143
@@ -9286,19 +9343,19 @@
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
    "inicioJornada": "09:35",
-   "finJornada": "14:00",
+   "finJornada": "15:15",
    "entradaZona": null,
    "salidaZona": null,
    "zonaConfiable": false,
    "primera": "09:35",
-   "ultima": "14:00",
-   "visitas": 58,
-   "minutosTotal": 133.6,
+   "ultima": "15:15",
+   "visitas": 59,
+   "minutosTotal": 134.9,
    "minutosPromedio": 2.3,
    "pedidos": 16,
    "monto": 1673215.19,
-   "pasoSinVender": 49,
-   "km": 46.0,
+   "pasoSinVender": 50,
+   "km": 80.0,
    "llegoTarde": true,
    "salioTemprano": false
   },
@@ -9338,7 +9395,7 @@
    "pedidos": 20,
    "monto": 3469149.29,
    "pasoSinVender": 30,
-   "km": 19.0,
+   "km": 23.0,
    "llegoTarde": true,
    "salioTemprano": true
   },
@@ -9366,21 +9423,21 @@
    "sellerId": "4",
    "vendedor": "Lucas Giayetto",
    "inicioJornada": "08:35",
-   "finJornada": "11:49",
+   "finJornada": "15:34",
    "entradaZona": null,
    "salidaZona": null,
    "zonaConfiable": false,
    "primera": "08:35",
-   "ultima": "11:49",
-   "visitas": 27,
-   "minutosTotal": 89.5,
-   "minutosPromedio": 3.3,
+   "ultima": "15:34",
+   "visitas": 28,
+   "minutosTotal": 89.7,
+   "minutosPromedio": 3.2,
    "pedidos": 10,
    "monto": 1500469.22,
-   "pasoSinVender": 21,
-   "km": 32.0,
+   "pasoSinVender": 22,
+   "km": 38.0,
    "llegoTarde": false,
-   "salioTemprano": true
+   "salioTemprano": false
   },
   {
    "sellerId": "5",
@@ -9398,7 +9455,7 @@
    "pedidos": 16,
    "monto": 1542857.02,
    "pasoSinVender": 14,
-   "km": 33.0,
+   "km": 34.0,
    "llegoTarde": true,
    "salioTemprano": true
   },
@@ -9406,21 +9463,21 @@
    "sellerId": "12",
    "vendedor": "Agustin Pogorzelski",
    "inicioJornada": "09:08",
-   "finJornada": "13:41",
+   "finJornada": "14:26",
    "entradaZona": "11:59",
    "salidaZona": "12:19",
    "zonaConfiable": true,
    "primera": "09:08",
-   "ultima": "13:41",
-   "visitas": 14,
-   "minutosTotal": 86.5,
-   "minutosPromedio": 6.2,
+   "ultima": "14:26",
+   "visitas": 15,
+   "minutosTotal": 96.1,
+   "minutosPromedio": 6.4,
    "pedidos": 15,
    "monto": 3195099.77,
-   "pasoSinVender": 5,
-   "km": 35.0,
+   "pasoSinVender": 6,
+   "km": 279.0,
    "llegoTarde": true,
-   "salioTemprano": true
+   "salioTemprano": false
   },
   {
    "sellerId": "2",
@@ -9438,7 +9495,7 @@
    "pedidos": 29,
    "monto": 4679936.21,
    "pasoSinVender": 6,
-   "km": 78.0,
+   "km": 94.0,
    "llegoTarde": true,
    "salioTemprano": true
   },
@@ -9911,6 +9968,11 @@
     "hora": "11:49",
     "clientId": "727",
     "nombre": "las Marías"
+   },
+   {
+    "hora": "15:34",
+    "clientId": "2195",
+    "nombre": "Porras Pablo Damián"
    }
   ],
   "6": [
@@ -11093,6 +11155,11 @@
     "hora": "13:58",
     "clientId": "4724",
     "nombre": "GERONIMO ERRECALDE"
+   },
+   {
+    "hora": "15:15",
+    "clientId": "1121",
+    "nombre": "SABELOTE S.A."
    }
   ],
   "2": [
@@ -11145,7 +11212,7 @@
    "ruta": 30,
    "visitadosDeRuta": 21,
    "pendientes": 9,
-   "fueraDeRuta": 36,
+   "fueraDeRuta": 37,
    "pct": 70.0
   },
   {
@@ -11190,17 +11257,17 @@
    "ruta": 44,
    "visitadosDeRuta": 18,
    "pendientes": 26,
-   "fueraDeRuta": 9,
+   "fueraDeRuta": 10,
    "pct": 40.9
   },
   {
    "sellerId": "12",
    "vendedor": "Agustin Pogorzelski",
    "ruta": 51,
-   "visitadosDeRuta": 12,
-   "pendientes": 39,
+   "visitadosDeRuta": 13,
+   "pendientes": 38,
    "fueraDeRuta": 1,
-   "pct": 23.5
+   "pct": 25.5
   },
   {
    "sellerId": "11",
@@ -11769,12 +11836,6 @@
     "nombre": "THIAGO Y PILAR SRL",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "1382",
-    "nombre": "ASARO ROQUE ANTONIO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Estacion de Servicio_D"
    },
    {
     "clientId": "1384",
@@ -13616,8 +13677,8 @@
   ]
  },
  "totales": {
-  "visitas": 267,
-  "minutos": 736.9,
+  "visitas": 270,
+  "minutos": 748.0,
   "pedidos": 273,
   "monto": 80988793.08
  }
