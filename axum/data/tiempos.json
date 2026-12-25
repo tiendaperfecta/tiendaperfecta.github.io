@@ -1,7 +1,7 @@
 {
  "date": "2026-12-25",
  "diaSemana": "viernes",
- "jornadaCerrada": false,
+ "jornadaCerrada": true,
  "umbrales": {
   "llegada": "09:00",
   "salida": "14:00"
@@ -20,10 +20,10 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
+   "pedidos": 1,
+   "monto": 54000.07,
    "pasoSinVender": 0,
-   "km": 0.0,
+   "km": 1.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -83,7 +83,7 @@
    "pedidos": 0,
    "monto": 0.0,
    "pasoSinVender": 0,
-   "km": 0.0,
+   "km": 1.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -122,6 +122,26 @@
    "minutosPromedio": 0,
    "pedidos": 0,
    "monto": 0.0,
+   "pasoSinVender": 0,
+   "km": 1.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "inicioJornada": null,
+   "finJornada": null,
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": null,
+   "ultima": null,
+   "visitas": 0,
+   "minutosTotal": 0.0,
+   "minutosPromedio": 0,
+   "pedidos": 1,
+   "monto": 126643.0,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,

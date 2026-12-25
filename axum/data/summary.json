@@ -1,9 +1,46 @@
 {
  "date": "2026-12-25",
- "totalNet": 0,
- "totalGross": 0,
- "orders": 0,
- "bySeller": [],
- "byChannel": [],
- "topClients": []
+ "totalNet": 149291.8,
+ "totalGross": 180643.07,
+ "orders": 2,
+ "bySeller": [
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 1,
+   "total": 126643.0
+  },
+  {
+   "sellerId": "1",
+   "name": "Maria Noelia Madia",
+   "orders": 1,
+   "total": 54000.07
+  }
+ ],
+ "byChannel": [
+  {
+   "channel": "TRADITIONAL TRADE_Z",
+   "orders": 1,
+   "total": 126643.0
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 1,
+   "total": 54000.07
+  }
+ ],
+ "topClients": [
+  {
+   "clientId": "2215",
+   "name": "Miguel Eduardo Freites sarmiento (Almacen/Despensa_Z)",
+   "orders": 1,
+   "total": 126643.0
+  },
+  {
+   "clientId": "4629",
+   "name": "JEREMIAS ERRECALDE (Almacen/Despensa_D)",
+   "orders": 1,
+   "total": 54000.07
+  }
+ ]
 }
