@@ -48,6 +48,25 @@
   },
   {
    "fecha": "2026-12-25",
+   "sellerId": "1",
+   "vendedor": "Maria Noelia Madia",
+   "clientId": "5040",
+   "nombre": "NICADELO",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Kiosco/Maxikiosco_A",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 160357.11,
+   "fechaVenta": "2026-12-25",
+   "horaVenta": "17:58",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-25",
    "sellerId": "20",
    "vendedor": "Deposito",
    "clientId": "2215",
@@ -64,10 +83,29 @@
    "fechaVenta": "2026-12-25",
    "horaVenta": "11:53",
    "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2026-12-25",
+   "sellerId": "9",
+   "vendedor": "Ludmila Aylen Martinez",
+   "clientId": "3588",
+   "nombre": "CESAR ARIEL FALABELLA",
+   "localidad": "MIRAMAR",
+   "taxonomia": "Almacen/Despensa_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 234857.27,
+   "fechaVenta": "2026-12-25",
+   "horaVenta": "15:42",
+   "estado": "vendio_sin_pasar"
   }
  ],
  "resumen": {
-  "vendio_sin_pasar": 2
+  "vendio_sin_pasar": 4
  },
  "bySeller": [
   {
@@ -83,8 +121,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 1,
-   "monto": 54000.07,
+   "pedidos": 2,
+   "monto": 214357.18,
    "pasoSinVender": 0,
    "km": 1.0,
    "llegoTarde": false,
@@ -343,8 +381,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
+   "pedidos": 1,
+   "monto": 234857.27,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -1670,7 +1708,7 @@
  "totales": {
   "visitas": 0,
   "minutos": 0.0,
-  "pedidos": 2,
-  "monto": 180643.07
+  "pedidos": 4,
+  "monto": 575857.45
  }
 }
