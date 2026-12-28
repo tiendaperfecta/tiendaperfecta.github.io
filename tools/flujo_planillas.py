@@ -276,6 +276,33 @@ def debitos_del_banco(pagos, notas):
                                        for x in sorted(items, key=lambda x: x['venc'])]}
 data['debitosBanco'] = debitos_del_banco(data['pagos'], data['notas'])
 
+# --- PRESTAMOS (pedido de Franco, 23/12/2026): cuotas reales de Galicia (Financiaciones > Prestamos) y
+# las de Nacion estimadas, en tools/prestamos.secret (no se sube). Desde octubre 2026. La planilla repite
+# todos los meses la misma cuota del SGR ('reemplaza'): se saca y va la real, en su fecha.
+def prestamos(pagos, notas):
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prestamos.secret')
+    if not os.path.exists(ruta):
+        return {}
+    snap = json.load(open(ruta, encoding='utf-8'))
+    for f in list(pagos):
+        if f >= FLETES_DESDE.isoformat() and pagos[f].get('prestamos') == snap['reemplaza']:
+            del pagos[f]['prestamos']
+            if not pagos[f]:
+                del pagos[f]
+    pagadas = {}
+    for x in snap['cuotas']:
+        f, k = x['fecha'], x['fecha'] + '|prestamos'
+        p = pagos.setdefault(f, {})
+        p['prestamos'] = round(p.get('prestamos', 0) + x['monto'], 2)
+        txt = '%s%s $%s (%s)' % (x['nombre'], ' cuota ' + x['cuota'] if x['cuota'] else '',
+                                 '{:,.0f}'.format(x['monto']).replace(',', '.'), x['estado'])
+        notas[k] = notas[k] + ' · ' + txt if k in notas else txt
+        if x['estado'] == 'pagada':
+            pagadas[k] = 'ok'
+    print('prestamos (lectura del %s): %d cuotas' % (snap['leido'], len(snap['cuotas'])))
+    return pagadas
+prestamos_pagados = prestamos(data['pagos'], data['notas'])
+
 # --- PAGOS HECHOS (pedido de Franco, 11/12/2026): celdas de la planilla ya revisadas contra las
 # transferencias de Galicia y las facturas impagas de Gescom, en tools/pagos-hechos.secret (no se sube):
 # {"AAAA-MM-DD|columna": ["ok" pagado | "pend" pagado en parte, "de donde sale"]}. El panel las marca
@@ -290,7 +317,7 @@ def pagos_hechos(notas):
         notas[k] = notas[k] + ' · ' + txt if k in notas else txt
     print('pagos hechos: %d marcas' % len(marcas))
     return {k: v[0] for k, v in marcas.items()}
-data['marcas'] = pagos_hechos(data['notas'])
+data['marcas'] = {**prestamos_pagados, **pagos_hechos(data['notas'])}
 # --- caja tesoreria
 def caja_file(mes):
     c=[p for p in glob.glob('W:/Tesoreria/Finanzas_Diarias_*.xlsx') if MESES[mes-1][:4] in norm(os.path.basename(p))]
