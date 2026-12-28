@@ -1,20 +1,20 @@
 {
  "date": "2026-12-27",
- "totalNet": 646222.46,
- "totalGross": 781929.15,
- "orders": 9,
+ "totalNet": 993212.15,
+ "totalGross": 1201786.67,
+ "orders": 14,
  "bySeller": [
   {
    "sellerId": "20",
    "name": "Deposito",
-   "orders": 6,
-   "total": 503286.07
+   "orders": 9,
+   "total": 634643.26
   },
   {
    "sellerId": "2",
    "name": "Julian Nuñez",
-   "orders": 1,
-   "total": 164643.02
+   "orders": 3,
+   "total": 453143.34
   },
   {
    "sellerId": "5",
@@ -31,27 +31,33 @@
  ],
  "byChannel": [
   {
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 7,
+   "total": 488500.48
+  },
+  {
    "channel": "TRADITIONAL TRADE_A",
    "orders": 3,
    "total": 321571.79
   },
   {
    "channel": "TRADITIONAL TRADE_D",
-   "orders": 1,
-   "total": 164643.02
-  },
-  {
-   "channel": "TRADITIONAL TRADE_C",
-   "orders": 4,
-   "total": 164142.97
+   "orders": 2,
+   "total": 217785.89
   },
   {
    "channel": "TRADITIONAL TRADE_B",
-   "orders": 1,
-   "total": 131571.38
+   "orders": 2,
+   "total": 173928.52
   }
  ],
  "topClients": [
+  {
+   "clientId": "26",
+   "name": "PAEZ IGNACIO ROBERTO (Kiosco/Maxikiosco_C)",
+   "orders": 2,
+   "total": 288500.32
+  },
   {
    "clientId": "2519",
    "name": "PRAISOLO S.A. (Kiosco/Maxikiosco_D)",
@@ -87,6 +93,24 @@
    "name": "OPPEDISANO ARTURO MIGUEL (Kiosco/Maxikiosco_A)",
    "orders": 1,
    "total": 82571.46
+  },
+  {
+   "clientId": "3082",
+   "name": "VERONICA VICTORIA LOURO (Autoservicio Tradicional_D)",
+   "orders": 1,
+   "total": 53142.87
+  },
+  {
+   "clientId": "2176",
+   "name": "PROXIMORESTO S A (Almacen/Despensa_B)",
+   "orders": 1,
+   "total": 42357.14
+  },
+  {
+   "clientId": "1131",
+   "name": "TOMATTIS EDUARDO ADRIAN (Almacen/Despensa_C)",
+   "orders": 1,
+   "total": 35857.18
   },
   {
    "clientId": "533",
