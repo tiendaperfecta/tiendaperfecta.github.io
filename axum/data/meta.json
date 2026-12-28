@@ -1,17 +1,27 @@
 {
- "generatedAt": "2026-12-27T22:44:54-03:00",
- "date": "2026-12-27",
- "errors": [
-  "gps: list index out of range"
- ],
+ "generatedAt": "2026-12-28T09:19:55-03:00",
+ "date": "2026-12-28",
+ "errors": [],
  "pedidos": {
-  "traidos": 14,
-  "totalSegunApi": 14
+  "traidos": 39,
+  "totalSegunApi": 39
+ },
+ "formatoGps": {
+  "posicion": "'-37.9990714,-57.5451702,1,9:17 AM,121,,'",
+  "visitados": "{'sellerID': '1', 'visitedClient': '1123'}",
+  "km": null,
+  "visitadosTotal": 54,
+  "kmError": null
  },
  "gescom": {
-  "clientes": 2881,
+  "clientes": 2889,
   "zonas": 78
  },
+ "detalle": {
+  "filas": 84,
+  "vendedores": 14,
+  "diasEnHistoria": 128
+ },
  "ordersOk": true,
- "gpsOk": false
+ "gpsOk": true
 }
