@@ -2302,7 +2302,7 @@ td.ip-base.clickable{cursor:pointer}
   <p class="foot-note">
 
 
-    Fuente: Power BI "Mi Negocio +" (PepsiCo), cierre de septiembre 2026, cruzado con la ruta de preventa de
+    Fuente: Power BI "Mi Negocio +" (PepsiCo, página Detalle Clientes del mes), cruzado con la ruta de preventa de
 
 
     <code>Clientes Claude.xlsx</code>.
@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-29-a';
+const BUILD = '2026-12-29-b';
 
 
 (function chequearVersion(){
@@ -6046,7 +6046,7 @@ async function renderFichaVendedor(){
         : `<small>obj. ${fmt(objMnProrr.autonomos[v])} · sin dato</small>`) : '') +
 
 
-      '<small>Registrados, activos y Fully Digital: cierre de septiembre.' + (AUTON ? ` Autónomos: octubre hasta el ${fechaCorta(AUTON.hasta)}.` : '') + '</small>'));
+      '<small>Registrados, activos y Fully Digital: Power BI hasta el ' + MN_PBI_HASTA + '.' + (AUTON ? ` Autónomos: hasta el ${fechaCorta(AUTON.hasta)}.` : '') + '</small>'));
 
 
   }
@@ -8241,6 +8241,7 @@ const rowsReadyPromise = Promise.all([
 
 
 
+const MN_PBI_HASTA = '27/12';   // hasta cuando llegan los datos de Power BI de Mi Negocio: actualizar con cada 'actualizame mi negocio'
 const mnRows = [
 
 
@@ -8281,11 +8282,7 @@ const mnRows = [
 
 
 ];
-
-
-
-
-
+if (!MES_SEL) setTextoSiExiste('mn-cierre-txt', (NOMBRES_MES[parseInt(hoyISO().slice(5,7),10)] || '').toLowerCase() + ' ' + hoyISO().slice(0,4) + ' al ' + MN_PBI_HASTA + ' (mes en curso)');
 let marcaVendRows = [];
 
 
@@ -10835,7 +10832,7 @@ function pintarObjetivosMn(tot, shareTot) {
     <p class="section-note">Se prorratean por vendedor según su universo (columna "/ objetivo" de la tabla de abajo).
 
 
-    Registrados, activos y Fully Digital son del Power BI del mes (página Detalle de Mi Negocio+, datos hasta el 27/12); el sell out digital sale de Gescom.${to.provisorio ? ' <b>Objetivos provisorios: son los de noviembre hasta que se carguen los de diciembre.</b>' : ''}</p>
+    Registrados, activos y Fully Digital son del Power BI del mes (página Detalle de Mi Negocio+, datos hasta el ${MN_PBI_HASTA}); el sell out digital sale de Gescom.${to.provisorio ? ' <b>Objetivos provisorios: son los de noviembre hasta que se carguen los de diciembre.</b>' : ''}</p>
 
 
     <div class="ficha-grid">
