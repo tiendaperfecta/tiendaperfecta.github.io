@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-29-b';
+const BUILD = '2026-12-29-c';
 
 
 (function chequearVersion(){
@@ -11697,7 +11697,8 @@ if (kgAvanceMeta) {
     const acumMN = mnRowsConAcum.reduce((s,r)=>s+r.acumuladoMN,0);
 
 
-    const pctMN = totTa ? acumMN / totTa * 100 : 0;
+    const taSin = totTa - otrosSum('ta');   // misma base que la tabla de abajo: los 12 vendedores (sin Shamira Flores, que no tiene fila)
+    const pctMN = taSin ? acumMN / taSin * 100 : 0;
 
 
     document.getElementById('mn-pct').innerHTML = fmt(pctMN,1) + '<span class="unit">%</span>';
@@ -11706,7 +11707,7 @@ if (kgAvanceMeta) {
     document.getElementById('mn-fill').style.width = Math.min(pctMN,100) + '%';
 
 
-    document.getElementById('mn-acum-txt').textContent = `Acumulado ${fmt(acumMN)} kg de ${fmt(totTa)} kg Pepsico`;
+    document.getElementById('mn-acum-txt').textContent = `Acumulado ${fmt(acumMN)} kg de ${fmt(taSin)} kg Pepsico` + (otros.length ? ` (12 vendedores, sin ${otros.map(o=>o.n).join(', ')})` : '');
 
 
     const faltan = MN_SELLOUT_OBJ - pctMN;
