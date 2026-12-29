@@ -3,6 +3,51 @@
  "diaSemana": "martes",
  "bySeller": [
   {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "ruta": 40,
+   "visitadosDeRuta": 6,
+   "pendientes": 34,
+   "fueraDeRuta": 0,
+   "pct": 15.0
+  },
+  {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "ruta": 42,
+   "visitadosDeRuta": 6,
+   "pendientes": 36,
+   "fueraDeRuta": 0,
+   "pct": 14.3
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "ruta": 42,
+   "visitadosDeRuta": 4,
+   "pendientes": 38,
+   "fueraDeRuta": 0,
+   "pct": 9.5
+  },
+  {
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "ruta": 39,
+   "visitadosDeRuta": 2,
+   "pendientes": 37,
+   "fueraDeRuta": 2,
+   "pct": 5.1
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "ruta": 43,
+   "visitadosDeRuta": 1,
+   "pendientes": 42,
+   "fueraDeRuta": 0,
+   "pct": 2.3
+  },
+  {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
    "ruta": 29,
@@ -30,15 +75,6 @@
    "pct": 0.0
   },
   {
-   "sellerId": "12",
-   "vendedor": "Agustin Pogorzelski",
-   "ruta": 39,
-   "visitadosDeRuta": 0,
-   "pendientes": 39,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "13",
    "vendedor": "Ursula Rando",
    "ruta": 14,
@@ -57,47 +93,20 @@
    "pct": 0.0
   },
   {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
+  },
+  {
    "sellerId": "3",
    "vendedor": "Ezequiel Hack",
    "ruta": 44,
    "visitadosDeRuta": 0,
    "pendientes": 44,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "ruta": 43,
-   "visitadosDeRuta": 0,
-   "pendientes": 43,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "ruta": 42,
-   "visitadosDeRuta": 0,
-   "pendientes": 42,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "ruta": 42,
-   "visitadosDeRuta": 0,
-   "pendientes": 42,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
-   "ruta": 40,
-   "visitadosDeRuta": 0,
-   "pendientes": 40,
    "fueraDeRuta": 0,
    "pct": 0.0
   },
@@ -122,9 +131,9 @@
   {
    "sellerId": "9",
    "vendedor": "Ludmila Aylen Martinez",
-   "ruta": 35,
+   "ruta": 36,
    "visitadosDeRuta": 0,
-   "pendientes": 35,
+   "pendientes": 36,
    "fueraDeRuta": 0,
    "pct": 0.0
   }
@@ -732,12 +741,6 @@
   ],
   "12": [
    {
-    "clientId": "1009",
-    "nombre": "XIAO YAN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_C"
-   },
-   {
     "clientId": "1018",
     "nombre": "IGLESIAS PAMELA",
     "localidad": "MAR DEL PLATA",
@@ -808,12 +811,6 @@
     "nombre": "NORMA BEATRIZ VIGANO",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
-    "clientId": "1697",
-    "nombre": "EMILIANO ORLOV",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Fiambreria_A"
    },
    {
     "clientId": "1722",
@@ -1306,6 +1303,7 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    }
   ],
+  "20": [],
   "3": [
    {
     "clientId": "1132",
@@ -1796,12 +1794,6 @@
     "taxonomia": "Canchas de Futbol_B"
    },
    {
-    "clientId": "596",
-    "nombre": "HE LIQUIN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_B"
-   },
-   {
     "clientId": "753",
     "nombre": "RUBEN OMAR PUCCIA",
     "localidad": "MAR DEL PLATA",
@@ -1846,18 +1838,6 @@
     "taxonomia": "Kiosco/Maxikiosco_A"
    },
    {
-    "clientId": "187",
-    "nombre": "COOPERATIVA DE TRABAJO MARSUR LIMITADA",
-    "localidad": "LAS ARMAS",
-    "taxonomia": "Autoservicio Tradicional_D"
-   },
-   {
-    "clientId": "188",
-    "nombre": "VIRGINIA GABRIELA BROGGI",
-    "localidad": "LAS ARMAS",
-    "taxonomia": "Almacen/Despensa_D"
-   },
-   {
     "clientId": "2803",
     "nombre": "TAMARA MORAD",
     "localidad": "Maipú",
@@ -1874,12 +1854,6 @@
     "nombre": "MERLO JAVIER HORACIO",
     "localidad": "Maipú",
     "taxonomia": "Almacen/Despensa_C"
-   },
-   {
-    "clientId": "343",
-    "nombre": "PATRICIA ALEJANDRA TAPIA",
-    "localidad": "Maipú",
-    "taxonomia": "Autoservicio Tradicional_D"
    },
    {
     "clientId": "351",
@@ -2032,12 +2006,6 @@
     "taxonomia": "Estacion de Servicio - NO OFICIALES_C"
    },
    {
-    "clientId": "471",
-    "nombre": "Ruiz Cristina",
-    "localidad": "Maipú",
-    "taxonomia": "Almacen/Despensa_C"
-   },
-   {
     "clientId": "486",
     "nombre": "Lucas Alejandro Kees",
     "localidad": "Maipú",
@@ -2154,12 +2122,6 @@
     "taxonomia": "Kiosco/Maxikiosco_C"
    },
    {
-    "clientId": "1481",
-    "nombre": "NATALIO TURANO MERCEDES GABRIE",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "1733",
     "nombre": "SUSANA ELVIRA NORBERTO",
     "localidad": "MAR DEL PLATA",
@@ -2170,18 +2132,6 @@
     "nombre": "BIOCCA MARCELO ELISEO",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_D"
-   },
-   {
-    "clientId": "1902",
-    "nombre": "CREMONA SA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Mayoristas_C"
-   },
-   {
-    "clientId": "1905",
-    "nombre": "LA PETTY SEGUNDA GENERACION SA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_C"
    },
    {
     "clientId": "1954",
@@ -2244,12 +2194,6 @@
     "taxonomia": "Fiambreria_C"
    },
    {
-    "clientId": "3168",
-    "nombre": "CHOCOCHIA S.A.",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_B"
-   },
-   {
     "clientId": "3289",
     "nombre": "GUSTAVO ANDRES POLITTI",
     "localidad": "MAR DEL PLATA",
@@ -2280,19 +2224,7 @@
     "taxonomia": "Limpieza_A"
    },
    {
-    "clientId": "4346",
-    "nombre": "SANTA RECETA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Dietetica_D"
-   },
-   {
     "clientId": "4436",
-    "nombre": "KIOSMDQ",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_B"
-   },
-   {
-    "clientId": "4466",
     "nombre": "KIOSMDQ",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_B"
@@ -2354,12 +2286,6 @@
     "taxonomia": "Almacen/Despensa_C"
    },
    {
-    "clientId": "1335",
-    "nombre": "MARCELA ANDREA PERALTA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_C"
-   },
-   {
     "clientId": "1464",
     "nombre": "Jeribatz cárnico srl",
     "localidad": "Mar del Plata",
@@ -2372,28 +2298,10 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    },
    {
-    "clientId": "195",
-    "nombre": "PATRICIA BEATRIZ FARIAS",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_D"
-   },
-   {
     "clientId": "197",
     "nombre": "MATHIEUR JOEL CARLOS",
     "localidad": "SIERRA DE LOS PADRES",
     "taxonomia": "Autoservicio Tradicional_C"
-   },
-   {
-    "clientId": "198",
-    "nombre": "MONICA RAQUEL SANTUCHO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "199",
-    "nombre": "ZHANG CHAOPING",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_A"
    },
    {
     "clientId": "200",
@@ -2430,12 +2338,6 @@
     "nombre": "PEDRO ALBERTO MARTIN",
     "localidad": "SIERRA DE LOS PADRES",
     "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
-    "clientId": "214",
-    "nombre": "SULLIVAN SERGIO AGUSTIN Y SULLIVAN MARIA SOLEDAD S",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_A"
    },
    {
     "clientId": "215",
@@ -2520,12 +2422,6 @@
     "nombre": "AYELEN BELEN PAREDES",
     "localidad": "SIERRA DE LOS PADRES",
     "taxonomia": "Autoservicio Tradicional_A"
-   },
-   {
-    "clientId": "3485",
-    "nombre": "JERIBATZ CARNICO SRL",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_A"
    },
    {
     "clientId": "3585",
@@ -2952,6 +2848,12 @@
     "nombre": "Pleiler Ramona Francisca",
     "localidad": "Miramar",
     "taxonomia": "Kiosco/Maxikiosco_B"
+   },
+   {
+    "clientId": "2290",
+    "nombre": "feito Flavio",
+    "localidad": "Miramar",
+    "taxonomia": "Resto de Tradicionales_Z"
    },
    {
     "clientId": "2465",
