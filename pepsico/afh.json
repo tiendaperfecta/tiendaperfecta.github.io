@@ -1,9 +1,9 @@
 {
  "mes": "2026-12",
  "hasta": "2026-12-29",
- "extraido": "2026-12-29 07:11",
+ "extraido": "2026-12-29 19:31",
  "objetivoAltas": 15,
- "totalClientes": 228,
+ "totalClientes": 229,
  "subramos": [
   {
    "nombre": "Carniceria/Granja",
@@ -23,7 +23,7 @@
   },
   {
    "nombre": "Temporada",
-   "clientes": 17
+   "clientes": 18
   },
   {
    "nombre": "Vinoteca",
@@ -87,11 +87,15 @@
   }
  ],
  "altas": {
-  "total": 11,
+  "total": 13,
   "porVendedor": [
    {
     "n": "Shamira Flores (V13)",
-    "altas": 5
+    "altas": 6
+   },
+   {
+    "n": "Ludmila Aylen Martinez",
+    "altas": 2
    },
    {
     "n": "Agustin Pogorzelski",
@@ -103,10 +107,6 @@
    },
    {
     "n": "Julian Nuñez",
-    "altas": 1
-   },
-   {
-    "n": "Ludmila Aylen Martinez",
     "altas": 1
    },
    {
@@ -143,6 +143,22 @@
    }
   ],
   "detalle": [
+   {
+    "fecha": "2026-12-29",
+    "codigo": "2343",
+    "razon": "GAUNA GABRIELA SOLEDAD",
+    "subramo": "Rotiseria",
+    "vendedor": "Shamira Flores (V13)",
+    "estado": "Activo"
+   },
+   {
+    "fecha": "2026-12-29",
+    "codigo": "2353",
+    "razon": "HIJOS DEL MAR SRL",
+    "subramo": "Hotel",
+    "vendedor": "Ludmila Aylen Martinez",
+    "estado": "Activo"
+   },
    {
     "fecha": "2026-12-28",
     "codigo": "2337",
@@ -875,6 +891,39 @@
    "detalle": [
     {
      "fuente": "det_entrega.tmp",
+     "fecha": "29-12-2026",
+     "cliente": "2270",
+     "razon": "Rizzardi Marcos Elías",
+     "vendedor": "Shamira Flores",
+     "combo": "480000005",
+     "nombre": "Global MB 7+3",
+     "unidades": "4,00",
+     "comprobante": "FAC-A0003-00091819"
+    },
+    {
+     "fuente": "det_entrega.tmp",
+     "fecha": "29-12-2026",
+     "cliente": "2270",
+     "razon": "Rizzardi Marcos Elías",
+     "vendedor": "Shamira Flores",
+     "combo": "480000005",
+     "nombre": "Global MB 7+3",
+     "unidades": "10,00",
+     "comprobante": "FAC-A0003-00091819"
+    },
+    {
+     "fuente": "det_entrega.tmp",
+     "fecha": "29-12-2026",
+     "cliente": "2270",
+     "razon": "Rizzardi Marcos Elías",
+     "vendedor": "Shamira Flores",
+     "combo": "480000005",
+     "nombre": "Global MB 7+3",
+     "unidades": "6,00",
+     "comprobante": "FAC-A0003-00091819"
+    },
+    {
+     "fuente": "det_entrega.tmp",
      "fecha": "28-12-2026",
      "cliente": "4757",
      "razon": "JOSE DANIEL VASQUEZ",
@@ -927,39 +976,6 @@
      "nombre": "Global SB 7+3",
      "unidades": "3,00",
      "comprobante": "FAC-A0010-00054390"
-    },
-    {
-     "fuente": "det_entrega.tmp",
-     "fecha": "26-12-2026",
-     "cliente": "2270",
-     "razon": "Rizzardi Marcos Elías",
-     "vendedor": "Shamira Flores",
-     "combo": "480000005",
-     "nombre": "Global MB 7+3",
-     "unidades": "4,00",
-     "comprobante": "VEN0000-00221738"
-    },
-    {
-     "fuente": "det_entrega.tmp",
-     "fecha": "26-12-2026",
-     "cliente": "2270",
-     "razon": "Rizzardi Marcos Elías",
-     "vendedor": "Shamira Flores",
-     "combo": "480000005",
-     "nombre": "Global MB 7+3",
-     "unidades": "10,00",
-     "comprobante": "VEN0000-00221738"
-    },
-    {
-     "fuente": "det_entrega.tmp",
-     "fecha": "26-12-2026",
-     "cliente": "2270",
-     "razon": "Rizzardi Marcos Elías",
-     "vendedor": "Shamira Flores",
-     "combo": "480000005",
-     "nombre": "Global MB 7+3",
-     "unidades": "6,00",
-     "comprobante": "VEN0000-00221738"
     },
     {
      "fuente": "det_entrega.tmp",
