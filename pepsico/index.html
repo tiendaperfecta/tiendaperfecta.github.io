@@ -4822,7 +4822,7 @@ td.ip-base.clickable{cursor:pointer}
 // Version de la pagina: se muestra abajo de todo y se compara con la publicada para avisar si el celular tiene una vieja.
 
 
-const BUILD = '2026-12-29-c';
+const BUILD = '2026-12-29-d';
 
 
 (function chequearVersion(){
@@ -8571,7 +8571,7 @@ function drillPortDia(vendedor, dia) {
     : portafolioDetalle.filter(c => c.vendedor === vendedor && c.dia === dia);
 
 
-  const sub = dia === 'Total' ? 'Todos los días — Oportunidad de Portafolio (40%-79%, taxonomía A y B)' : `Ruta de ${dia} — Oportunidad de Portafolio (40%-79%, taxonomía A y B)`;
+  const sub = dia === 'Total' ? 'Todos los días — Oportunidad de Portafolio (40%-79%, taxonomía A y B) · solo los que les toca esta semana' : `Ruta de ${dia} — Oportunidad de Portafolio (40%-79%, taxonomía A y B) · solo los que les toca esta semana`;
 
 
   openDrillPortafolio(vendedor, sub, list);
@@ -8592,7 +8592,7 @@ function drillPortSeg(vendedor, seg) {
     : portafolioDetalle.filter(c => c.vendedor === vendedor && c.seg === seg);
 
 
-  const sub = seg === 'Total' ? 'Todos los segmentos — Oportunidad de Portafolio (40%-79%, taxonomía A y B)' : `Segmento ${seg} — Oportunidad de Portafolio (40%-79%, taxonomía A y B)`;
+  const sub = seg === 'Total' ? 'Todos los segmentos — Oportunidad de Portafolio (40%-79%, taxonomía A y B) · solo los que les toca esta semana' : `Segmento ${seg} — Oportunidad de Portafolio (40%-79%, taxonomía A y B) · solo los que les toca esta semana`;
 
 
   openDrillPortafolio(vendedor, sub, list);
@@ -8856,7 +8856,7 @@ function drillPortTaxDia(vendedor, dia) {
   const sub = (dia === 'Total' ? 'Todos los días' : `Ruta de ${dia}`) + (portTaxSel === 'Todas' ? ' — todas las taxonomías' : ` — Taxonomía ${portTaxSel}`) +
 
 
-    ' — Oportunidad de Portafolio (40%-79%, taxonomía A y B)';
+    ' — Oportunidad de Portafolio (40%-79%, taxonomía A y B) · solo los que les toca esta semana';
 
 
   openDrillPortafolio(vendedor, sub, list);
