@@ -1,8 +1,8 @@
 {
  "date": "2026-12-29",
- "totalNet": 84429355.41,
- "totalGross": 102157314.45,
- "orders": 410,
+ "totalNet": 88860171.34,
+ "totalGross": 107518601.71,
+ "orders": 480,
  "bySeller": [
   {
    "sellerId": "1176",
@@ -13,32 +13,38 @@
   {
    "sellerId": "2",
    "name": "Julian Nuñez",
-   "orders": 46,
-   "total": 10479198.68
+   "orders": 48,
+   "total": 11509770.46
   },
   {
    "sellerId": "9",
    "name": "Ludmila Aylen Martinez",
-   "orders": 45,
-   "total": 10052745.24
+   "orders": 59,
+   "total": 10900459.95
   },
   {
    "sellerId": "7",
    "name": "Ramiro Rando",
-   "orders": 34,
-   "total": 5943206.84
+   "orders": 44,
+   "total": 6881349.92
   },
   {
    "sellerId": "5",
    "name": "Nicolas Martinez",
-   "orders": 24,
-   "total": 5562327.81
+   "orders": 35,
+   "total": 6245042.47
   },
   {
    "sellerId": "4",
    "name": "Lucas Giayetto",
-   "orders": 21,
-   "total": 4868016.77
+   "orders": 23,
+   "total": 5593517.3
+  },
+  {
+   "sellerId": "8",
+   "name": "Martinica Rodriguez",
+   "orders": 40,
+   "total": 4896707.54
   },
   {
    "sellerId": "3",
@@ -47,28 +53,16 @@
    "total": 4678614.07
   },
   {
-   "sellerId": "20",
-   "name": "Deposito",
-   "orders": 39,
-   "total": 3516716.3
+   "sellerId": "6",
+   "name": "Camila Martinez",
+   "orders": 41,
+   "total": 3755387.97
   },
   {
    "sellerId": "10",
    "name": "Matias Parada",
-   "orders": 31,
-   "total": 3494621.53
-  },
-  {
-   "sellerId": "8",
-   "name": "Martinica Rodriguez",
-   "orders": 28,
-   "total": 3460992.85
-  },
-  {
-   "sellerId": "6",
-   "name": "Camila Martinez",
-   "orders": 36,
-   "total": 3456887.99
+   "orders": 32,
+   "total": 3719050.2
   },
   {
    "sellerId": "11",
@@ -77,16 +71,22 @@
    "total": 3313949.81
   },
   {
-   "sellerId": "12",
-   "name": "Agustin Pogorzelski",
-   "orders": 22,
-   "total": 2723436.9
-  },
-  {
    "sellerId": "1",
    "name": "Maria Noelia Madia",
-   "orders": 19,
-   "total": 2605349.29
+   "orders": 33,
+   "total": 3147492.07
+  },
+  {
+   "sellerId": "12",
+   "name": "Agustin Pogorzelski",
+   "orders": 24,
+   "total": 2855437.03
+  },
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 36,
+   "total": 2020572.54
   },
   {
    "sellerId": "13",
@@ -98,28 +98,28 @@
  "byChannel": [
   {
    "channel": "s/canal",
-   "orders": 21,
+   "orders": 24,
    "total": 36014391.6
   },
   {
    "channel": "TRADITIONAL TRADE_A",
-   "orders": 98,
-   "total": 32219064.33
-  },
-  {
-   "channel": "TRADITIONAL TRADE_C",
-   "orders": 113,
-   "total": 10803038.58
+   "orders": 121,
+   "total": 34429707.84
   },
   {
    "channel": "TRADITIONAL TRADE_B",
-   "orders": 68,
-   "total": 9626450.72
+   "orders": 107,
+   "total": 11985736.73
+  },
+  {
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 115,
+   "total": 10963181.6
   },
   {
    "channel": "TRADITIONAL TRADE_D",
-   "orders": 72,
-   "total": 7257641.96
+   "orders": 74,
+   "total": 7471142.09
   },
   {
    "channel": "TRADITIONAL TRADE_Z",
@@ -145,6 +145,11 @@
    "channel": "PROXIMITY_C",
    "orders": 3,
    "total": 624603.46
+  },
+  {
+   "channel": "Mayorista_D",
+   "orders": 2,
+   "total": 525143.23
   },
   {
    "channel": "AWAY FROM HOME_B",
@@ -185,11 +190,6 @@
    "channel": "AWAY FROM HOME_C",
    "orders": 2,
    "total": 139642.88
-  },
-  {
-   "channel": "Mayorista_D",
-   "orders": 1,
-   "total": 107428.63
   }
  ],
  "topClients": [
@@ -260,6 +260,12 @@
    "total": 991358.0
   },
   {
+   "clientId": "4386",
+   "name": "CHEGGFIELD SOCIEDAD ANÓNIMA (Autoservicio Tradicional_A)",
+   "orders": 1,
+   "total": 899357.44
+  },
+  {
    "clientId": "192",
    "name": "KEES MARTIN ANDRES (Kiosco/Maxikiosco_A)",
    "orders": 2,
@@ -270,6 +276,12 @@
    "name": "Gastronomía Moma Mdp SA (Estacion de Servicio - NO OFICIALES_A)",
    "orders": 1,
    "total": 808000.81
+  },
+  {
+   "clientId": "4874",
+   "name": "CARINA ALEJANDRA CARRERES (Autoservicio Tradicional_B)",
+   "orders": 4,
+   "total": 787670.27
   },
   {
    "clientId": "199",
@@ -290,12 +302,6 @@
    "total": 756572.53
   },
   {
-   "clientId": "4874",
-   "name": "CARINA ALEJANDRA CARRERES (Autoservicio Tradicional_B)",
-   "orders": 3,
-   "total": 740741.7
-  },
-  {
    "clientId": "1371",
    "name": "GRUPO ADAPTAR S.A (Kiosco/Maxikiosco_A)",
    "orders": 1,
@@ -306,12 +312,6 @@
    "name": "CHEGGFIELD SOCIEDAD ANONIMA (Fiambreria_A)",
    "orders": 1,
    "total": 680000.56
-  },
-  {
-   "clientId": "2163",
-   "name": "NI ZHENGWANG (Autoservicio Tradicional_B)",
-   "orders": 2,
-   "total": 675309.74
   }
  ]
 }
