@@ -6,10 +6,46 @@
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
    "ruta": 34,
-   "visitadosDeRuta": 0,
-   "pendientes": 34,
+   "visitadosDeRuta": 4,
+   "pendientes": 30,
    "fueraDeRuta": 0,
-   "pct": 0.0
+   "pct": 11.8
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "ruta": 33,
+   "visitadosDeRuta": 2,
+   "pendientes": 31,
+   "fueraDeRuta": 0,
+   "pct": 6.1
+  },
+  {
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "ruta": 39,
+   "visitadosDeRuta": 2,
+   "pendientes": 37,
+   "fueraDeRuta": 0,
+   "pct": 5.1
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "ruta": 40,
+   "visitadosDeRuta": 2,
+   "pendientes": 38,
+   "fueraDeRuta": 0,
+   "pct": 5.0
+  },
+  {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "ruta": 41,
+   "visitadosDeRuta": 2,
+   "pendientes": 39,
+   "fueraDeRuta": 0,
+   "pct": 4.9
   },
   {
    "sellerId": "10",
@@ -30,13 +66,13 @@
    "pct": 0.0
   },
   {
-   "sellerId": "12",
-   "vendedor": "Agustin Pogorzelski",
-   "ruta": 39,
+   "sellerId": "13",
+   "vendedor": "Ursula Rando",
+   "ruta": 0,
    "visitadosDeRuta": 0,
-   "pendientes": 39,
+   "pendientes": 0,
    "fueraDeRuta": 0,
-   "pct": 0.0
+   "pct": null
   },
   {
    "sellerId": "2",
@@ -48,6 +84,15 @@
    "pct": 0.0
   },
   {
+   "sellerId": "20",
+   "vendedor": "Deposito",
+   "ruta": 0,
+   "visitadosDeRuta": 0,
+   "pendientes": 0,
+   "fueraDeRuta": 0,
+   "pct": null
+  },
+  {
    "sellerId": "3",
    "vendedor": "Ezequiel Hack",
    "ruta": 52,
@@ -57,39 +102,12 @@
    "pct": 0.0
   },
   {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "ruta": 40,
-   "visitadosDeRuta": 0,
-   "pendientes": 40,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "ruta": 33,
-   "visitadosDeRuta": 0,
-   "pendientes": 33,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
    "sellerId": "6",
    "vendedor": "Camila Martinez",
    "ruta": 37,
    "visitadosDeRuta": 0,
    "pendientes": 37,
-   "fueraDeRuta": 0,
-   "pct": 0.0
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
-   "ruta": 41,
-   "visitadosDeRuta": 0,
-   "pendientes": 41,
-   "fueraDeRuta": 0,
+   "fueraDeRuta": 1,
    "pct": 0.0
   },
   {
@@ -156,12 +174,6 @@
     "taxonomia": "Kiosco/Maxikiosco_B"
    },
    {
-    "clientId": "1575",
-    "nombre": "JORGE DIEGO MARTIN",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
     "clientId": "1586",
     "nombre": "NICADELO SA",
     "localidad": "MAR DEL PLATA",
@@ -172,12 +184,6 @@
     "nombre": "NICADELO SA",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_B"
-   },
-   {
-    "clientId": "1632",
-    "nombre": "BARROS NORMA ELIZABETH",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_D"
    },
    {
     "clientId": "1692",
@@ -240,12 +246,6 @@
     "taxonomia": "Panaderia_C"
    },
    {
-    "clientId": "2151",
-    "nombre": "KIOSMDQ",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_A"
-   },
-   {
     "clientId": "2182",
     "nombre": "Lamas Moreno Milton",
     "localidad": "MAR DEL PLATA",
@@ -262,12 +262,6 @@
     "nombre": "FRUTICEL TOUCH S.R.L.",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Kiosco/Maxikiosco_A"
-   },
-   {
-    "clientId": "2506",
-    "nombre": "WALTER ALEJANDRO JARA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_C"
    },
    {
     "clientId": "2507",
@@ -744,12 +738,6 @@
     "taxonomia": "Kiosco/Maxikiosco_D"
    },
    {
-    "clientId": "1235",
-    "nombre": "MARTINEZ PABLO ENRIQUE",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Kiosco/Maxikiosco_D"
-   },
-   {
     "clientId": "1236",
     "nombre": "MONACO CARLOS OSCAR Y MONACO A",
     "localidad": "MAR DEL PLATA",
@@ -850,12 +838,6 @@
     "nombre": "AMORETTI MARIANO DANIEL",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Almacen/Despensa_B"
-   },
-   {
-    "clientId": "2175",
-    "nombre": "LOPEZ RAFAEL LEOPOLDO",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_C"
    },
    {
     "clientId": "2288",
@@ -960,6 +942,7 @@
     "taxonomia": "Almacen/Despensa_D"
    }
   ],
+  "13": [],
   "2": [
    {
     "clientId": "100",
@@ -1160,6 +1143,7 @@
     "taxonomia": "Almacen/Despensa_C"
    }
   ],
+  "20": [],
   "3": [
    {
     "clientId": "1001",
@@ -1512,18 +1496,6 @@
     "taxonomia": "Fiambreria_D"
    },
    {
-    "clientId": "1889",
-    "nombre": "BURGOS FERNANDO ARIEL",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Estacion de Servicio_B"
-   },
-   {
-    "clientId": "1948",
-    "nombre": "CREMONA SA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Mayoristas_A"
-   },
-   {
     "clientId": "2263",
     "nombre": "CREMONA SA",
     "localidad": "MAR DEL PLATA",
@@ -1760,12 +1732,6 @@
     "taxonomia": "Autoservicio Tradicional_D"
    },
    {
-    "clientId": "2801",
-    "nombre": "HUANG XIAOFENG",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Autoservicio Tradicional_A"
-   },
-   {
     "clientId": "2804",
     "nombre": "MIS NONNOS S.A.",
     "localidad": "MAR DEL PLATA",
@@ -1836,12 +1802,6 @@
     "nombre": "TODO SUELTO",
     "localidad": "MAR DEL PLATA",
     "taxonomia": "Dietetica_D"
-   },
-   {
-    "clientId": "4199",
-    "nombre": "FERNANDO NAHUEL CORREA",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Carniceria/Granja_C"
    },
    {
     "clientId": "448",
@@ -2190,22 +2150,10 @@
     "taxonomia": "Almacen/Despensa_C"
    },
    {
-    "clientId": "1892",
-    "nombre": "NICADELO SA",
-    "localidad": "Mar del Plata",
-    "taxonomia": "Kiosco/Maxikiosco_C"
-   },
-   {
     "clientId": "2051",
     "nombre": "ELIZONDO MARÍA DE LOS ÁNGELES",
     "localidad": "Mar del Plata",
     "taxonomia": "Autoservicio Tradicional_Z"
-   },
-   {
-    "clientId": "2125",
-    "nombre": "ESTRELLA AMIN S.A. EN FORMACION",
-    "localidad": "MAR DEL PLATA",
-    "taxonomia": "Almacen/Despensa_A"
    },
    {
     "clientId": "237",
