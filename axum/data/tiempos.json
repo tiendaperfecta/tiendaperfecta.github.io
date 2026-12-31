@@ -1,151 +1,151 @@
 {
  "date": "2026-12-31",
  "diaSemana": "jueves",
- "jornadaCerrada": false,
+ "jornadaCerrada": true,
  "umbrales": {
   "llegada": "09:00",
   "salida": "14:00"
  },
  "bySeller": [
   {
+   "sellerId": "1",
+   "vendedor": "Maria Noelia Madia",
+   "inicioJornada": "09:22",
+   "finJornada": "13:16",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "09:22",
+   "ultima": "13:16",
+   "visitas": 57,
+   "minutosTotal": 181.1,
+   "minutosPromedio": 3.2,
+   "pedidos": 18,
+   "monto": 2093512.0,
+   "pasoSinVender": 46,
+   "km": 164.0,
+   "llegoTarde": true,
+   "salioTemprano": true
+  },
+  {
    "sellerId": "10",
    "vendedor": "Matias Parada",
    "inicioJornada": "09:03",
-   "finJornada": "10:23",
+   "finJornada": "12:21",
    "entradaZona": "09:15",
-   "salidaZona": "09:42",
+   "salidaZona": "12:12",
    "zonaConfiable": true,
    "primera": "09:03",
-   "ultima": "10:23",
-   "visitas": 40,
-   "minutosTotal": 30.2,
-   "minutosPromedio": 0.8,
-   "pedidos": 6,
-   "monto": 1520244.64,
-   "pasoSinVender": 38,
-   "km": 24.0,
+   "ultima": "12:21",
+   "visitas": 56,
+   "minutosTotal": 109.0,
+   "minutosPromedio": 1.9,
+   "pedidos": 21,
+   "monto": 5492554.54,
+   "pasoSinVender": 42,
+   "km": 51.0,
    "llegoTarde": true,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "12",
-   "vendedor": "Agustin Pogorzelski",
-   "inicioJornada": "09:02",
-   "finJornada": "10:14",
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": "09:02",
-   "ultima": "10:14",
-   "visitas": 23,
-   "minutosTotal": 62.2,
-   "minutosPromedio": 2.7,
-   "pedidos": 14,
-   "monto": 1567286.01,
-   "pasoSinVender": 17,
-   "km": 10.0,
-   "llegoTarde": true,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "7",
-   "vendedor": "Ramiro Rando",
-   "inicioJornada": "08:59",
-   "finJornada": "10:23",
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": "08:59",
-   "ultima": "10:23",
-   "visitas": 20,
-   "minutosTotal": 34.0,
-   "minutosPromedio": 1.7,
-   "pedidos": 9,
-   "monto": 5249608.12,
-   "pasoSinVender": 17,
-   "km": 59.0,
-   "llegoTarde": false,
-   "salioTemprano": false
-  },
-  {
-   "sellerId": "4",
-   "vendedor": "Lucas Giayetto",
-   "inicioJornada": "08:54",
-   "finJornada": "10:26",
-   "entradaZona": null,
-   "salidaZona": null,
-   "zonaConfiable": false,
-   "primera": "08:54",
-   "ultima": "10:26",
-   "visitas": 19,
-   "minutosTotal": 57.1,
-   "minutosPromedio": 3.0,
-   "pedidos": 4,
-   "monto": 813837.05,
-   "pasoSinVender": 17,
-   "km": 14.0,
-   "llegoTarde": false,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "6",
    "vendedor": "Camila Martinez",
    "inicioJornada": "08:57",
-   "finJornada": "10:26",
+   "finJornada": "12:33",
    "entradaZona": "08:57",
-   "salidaZona": "10:25",
+   "salidaZona": "12:32",
    "zonaConfiable": true,
    "primera": "09:16",
-   "ultima": "10:26",
-   "visitas": 19,
-   "minutosTotal": 49.1,
-   "minutosPromedio": 2.6,
-   "pedidos": 5,
-   "monto": 399774.82,
-   "pasoSinVender": 17,
-   "km": 9.0,
+   "ultima": "12:33",
+   "visitas": 46,
+   "minutosTotal": 113.3,
+   "minutosPromedio": 2.5,
+   "pedidos": 20,
+   "monto": 1474822.72,
+   "pasoSinVender": 35,
+   "km": 26.0,
    "llegoTarde": false,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
-   "sellerId": "1",
-   "vendedor": "Maria Noelia Madia",
-   "inicioJornada": "09:22",
-   "finJornada": "10:27",
+   "sellerId": "12",
+   "vendedor": "Agustin Pogorzelski",
+   "inicioJornada": "09:02",
+   "finJornada": "12:20",
+   "entradaZona": "12:01",
+   "salidaZona": "12:20",
+   "zonaConfiable": true,
+   "primera": "09:02",
+   "ultima": "11:59",
+   "visitas": 37,
+   "minutosTotal": 135.3,
+   "minutosPromedio": 3.7,
+   "pedidos": 19,
+   "monto": 2095460.78,
+   "pasoSinVender": 28,
+   "km": 32.0,
+   "llegoTarde": true,
+   "salioTemprano": true
+  },
+  {
+   "sellerId": "4",
+   "vendedor": "Lucas Giayetto",
+   "inicioJornada": "08:54",
+   "finJornada": "13:06",
    "entradaZona": null,
    "salidaZona": null,
    "zonaConfiable": false,
-   "primera": "09:22",
-   "ultima": "10:27",
-   "visitas": 15,
-   "minutosTotal": 58.3,
-   "minutosPromedio": 3.9,
-   "pedidos": 11,
-   "monto": 1195354.94,
-   "pasoSinVender": 8,
-   "km": 34.0,
-   "llegoTarde": true,
+   "primera": "08:54",
+   "ultima": "13:06",
+   "visitas": 35,
+   "minutosTotal": 126.8,
+   "minutosPromedio": 3.6,
+   "pedidos": 17,
+   "monto": 2263925.0,
+   "pasoSinVender": 23,
+   "km": 31.0,
+   "llegoTarde": false,
+   "salioTemprano": true
+  },
+  {
+   "sellerId": "7",
+   "vendedor": "Ramiro Rando",
+   "inicioJornada": "08:59",
+   "finJornada": "14:47",
+   "entradaZona": null,
+   "salidaZona": null,
+   "zonaConfiable": false,
+   "primera": "08:59",
+   "ultima": "14:47",
+   "visitas": 30,
+   "minutosTotal": 87.4,
+   "minutosPromedio": 2.9,
+   "pedidos": 15,
+   "monto": 5667965.67,
+   "pasoSinVender": 23,
+   "km": 219.0,
+   "llegoTarde": false,
    "salioTemprano": false
   },
   {
    "sellerId": "5",
    "vendedor": "Nicolas Martinez",
    "inicioJornada": "08:54",
-   "finJornada": "10:07",
+   "finJornada": "12:16",
    "entradaZona": null,
    "salidaZona": null,
    "zonaConfiable": false,
    "primera": "08:54",
-   "ultima": "10:07",
-   "visitas": 9,
-   "minutosTotal": 79.2,
+   "ultima": "12:16",
+   "visitas": 19,
+   "minutosTotal": 168.1,
    "minutosPromedio": 8.8,
-   "pedidos": 5,
-   "monto": 383236.38,
-   "pasoSinVender": 6,
-   "km": 13.0,
+   "pedidos": 14,
+   "monto": 1262124.07,
+   "pasoSinVender": 11,
+   "km": 35.0,
    "llegoTarde": false,
-   "salioTemprano": false
+   "salioTemprano": true
   },
   {
    "sellerId": "11",
@@ -160,8 +160,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 17,
-   "monto": 1143633.86,
+   "pedidos": 25,
+   "monto": 2193984.2,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -200,8 +200,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 2,
-   "monto": 262192.07,
+   "pedidos": 3,
+   "monto": 350763.46,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -220,8 +220,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 17,
-   "monto": 2938359.47,
+   "pedidos": 36,
+   "monto": 4476737.39,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -240,8 +240,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 24,
-   "monto": 630535.49,
+   "pedidos": 35,
+   "monto": 5159135.43,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -260,8 +260,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 10,
-   "monto": 1064815.98,
+   "pedidos": 21,
+   "monto": 3139130.91,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -280,8 +280,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 19,
-   "monto": 1631705.33,
+   "pedidos": 29,
+   "monto": 4029443.86,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -300,8 +300,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 14,
-   "monto": 4027297.5,
+   "pedidos": 34,
+   "monto": 9688468.11,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -354,6 +354,91 @@
     "hora": "10:07",
     "clientId": "2260",
     "nombre": "LIN SHAOQING"
+   },
+   {
+    "hora": "10:47",
+    "clientId": "2259",
+    "nombre": "CARRERA JONATAN DANIEL OMAR"
+   },
+   {
+    "hora": "10:47",
+    "clientId": "2391",
+    "nombre": "MDQRUMA2023 SA"
+   },
+   {
+    "hora": "10:47",
+    "clientId": "2284",
+    "nombre": "RAVERA PATRICIA ANDREA"
+   },
+   {
+    "hora": "10:48",
+    "clientId": "2277",
+    "nombre": "LI MEIFANG"
+   },
+   {
+    "hora": "11:10",
+    "clientId": "2956",
+    "nombre": "SUAREZ JUAN JOSÉ"
+   },
+   {
+    "hora": "11:26",
+    "clientId": "3758",
+    "nombre": "González Benjamin"
+   },
+   {
+    "hora": "11:26",
+    "clientId": "1311",
+    "nombre": "GRATTONE ADRIAN EDUARDO"
+   },
+   {
+    "hora": "11:29",
+    "clientId": "2016",
+    "nombre": "GALACHO SUSANA MABEL"
+   },
+   {
+    "hora": "11:30",
+    "clientId": "1284",
+    "nombre": "VEGA ROSANA LUJAN"
+   },
+   {
+    "hora": "11:52",
+    "clientId": "1940",
+    "nombre": "VISCIARELLI VALERIA VIVIANA"
+   },
+   {
+    "hora": "11:52",
+    "clientId": "1869",
+    "nombre": "CASAS MARTÍN ALEJANDRO"
+   },
+   {
+    "hora": "12:09",
+    "clientId": "1765",
+    "nombre": "CHOCOCHIA S. A"
+   },
+   {
+    "hora": "12:10",
+    "clientId": "3336",
+    "nombre": "GANADERA EL MUDO S.A."
+   },
+   {
+    "hora": "12:10",
+    "clientId": "3374",
+    "nombre": "CHOCOCHIA S. A."
+   },
+   {
+    "hora": "12:12",
+    "clientId": "1875",
+    "nombre": "MEMAIVI SRL"
+   },
+   {
+    "hora": "12:12",
+    "clientId": "3031",
+    "nombre": "SUPERMERCADO 6350 MDQ S.A."
+   },
+   {
+    "hora": "12:16",
+    "clientId": "550",
+    "nombre": "JUAN CARLOS COLABELLI"
    }
   ],
   "4": [
@@ -466,6 +551,81 @@
     "hora": "10:26",
     "clientId": "114",
     "nombre": "LI LIN"
+   },
+   {
+    "hora": "10:44",
+    "clientId": "744",
+    "nombre": "VERONICA ELIZABETH FIGUEROA"
+   },
+   {
+    "hora": "10:50",
+    "clientId": "2004",
+    "nombre": "MICHELA ARGENTINO FELIPE"
+   },
+   {
+    "hora": "10:50",
+    "clientId": "793",
+    "nombre": "LUIS ALBERTO RUGNA"
+   },
+   {
+    "hora": "11:12",
+    "clientId": "110",
+    "nombre": "ZHONGQING CHEN"
+   },
+   {
+    "hora": "11:46",
+    "clientId": "443",
+    "nombre": "GRACIELA MABEL BONILLO"
+   },
+   {
+    "hora": "12:06",
+    "clientId": "4345",
+    "nombre": "ANA BELEN ZATLOUKAL"
+   },
+   {
+    "hora": "12:36",
+    "clientId": "1662",
+    "nombre": "NICOLAS GASTON MANZO"
+   },
+   {
+    "hora": "12:38",
+    "clientId": "1669",
+    "nombre": "LIN ARIEL"
+   },
+   {
+    "hora": "12:52",
+    "clientId": "582",
+    "nombre": "SALINAS ROSANA SILVIA"
+   },
+   {
+    "hora": "12:54",
+    "clientId": "668",
+    "nombre": "CLAUDIA ELIZABETH GARCIA"
+   },
+   {
+    "hora": "12:59",
+    "clientId": "4713",
+    "nombre": "PABLO SERGIO SEDARES"
+   },
+   {
+    "hora": "13:00",
+    "clientId": "2495",
+    "nombre": "SUPER NI BENJAMIN S.A. EN FORMACION"
+   },
+   {
+    "hora": "13:04",
+    "clientId": "1808",
+    "nombre": "MURRO MATIAS MARTIN"
+   },
+   {
+    "hora": "13:05",
+    "clientId": "1718",
+    "nombre": "MARILE MARISA NOELIA"
+   },
+   {
+    "hora": "13:06",
+    "clientId": "3972",
+    "nombre": "CAIYAN CHEN"
    }
   ],
   "": [
@@ -515,14 +675,84 @@
     "nombre": "JOEL JULIAN PAGLIONE"
    },
    {
-    "hora": "10:19",
-    "clientId": "1986",
-    "nombre": "Julieta Banza"
+    "hora": "11:22",
+    "clientId": "1352",
+    "nombre": "VARGAS IVAN AGUSTIN"
    },
    {
-    "hora": "10:20",
-    "clientId": "2352",
-    "nombre": "PORRAS PABLO DAMIAN"
+    "hora": "12:21",
+    "clientId": "1626",
+    "nombre": "NICADELO SA"
+   },
+   {
+    "hora": "12:33",
+    "clientId": "1045",
+    "nombre": "XING FENGYAN"
+   },
+   {
+    "hora": "12:33",
+    "clientId": "105",
+    "nombre": "LAUREANO FULCO"
+   },
+   {
+    "hora": "12:33",
+    "clientId": "2346",
+    "nombre": "ERRECALDE FACUNDO"
+   },
+   {
+    "hora": "12:34",
+    "clientId": "123",
+    "nombre": "MASID ROCIO BELEN"
+   },
+   {
+    "hora": "12:34",
+    "clientId": "2154",
+    "nombre": "ILINCHETA DARIO HAROLDO"
+   },
+   {
+    "hora": "12:34",
+    "clientId": "1609",
+    "nombre": "URBANO ELSA AUDELINA"
+   },
+   {
+    "hora": "12:34",
+    "clientId": "1197",
+    "nombre": "LAUREANO FULCO"
+   },
+   {
+    "hora": "12:55",
+    "clientId": "1948",
+    "nombre": "CREMONA SA"
+   },
+   {
+    "hora": "12:59",
+    "clientId": "4514",
+    "nombre": "ROBERTO MARCIAL FERNANDEZ"
+   },
+   {
+    "hora": "12:59",
+    "clientId": "753",
+    "nombre": "RUBEN OMAR PUCCIA"
+   },
+   {
+    "hora": "12:59",
+    "clientId": "2392",
+    "nombre": "CORRADO LIDIA SUSANA"
+   },
+   {
+    "hora": "12:59",
+    "clientId": "754",
+    "nombre": "CARULLO DAIANA SOLANGE"
+   },
+   {
+    "hora": "14:51",
+    "clientId": "1892",
+    "nombre": "NICADELO SA"
+   },
+   {
+    "hora": "14:53",
+    "clientId": "1244",
+    "nombre": "Melanie Johana ramell"
    }
   ],
   "6": [
@@ -615,6 +845,141 @@
     "hora": "10:26",
     "clientId": "2133",
     "nombre": "SANGRILLI JUAN MARCELINO"
+   },
+   {
+    "hora": "10:29",
+    "clientId": "2626",
+    "nombre": "CAMILA BARBOZA MOYA"
+   },
+   {
+    "hora": "10:29",
+    "clientId": "1450",
+    "nombre": "Valentina Juanto"
+   },
+   {
+    "hora": "10:30",
+    "clientId": "2129",
+    "nombre": "PADILLA HUGO"
+   },
+   {
+    "hora": "10:40",
+    "clientId": "1797",
+    "nombre": "APREA GABRIELA ALEJANDRA"
+   },
+   {
+    "hora": "10:42",
+    "clientId": "1242",
+    "nombre": "TUR SEBASTIAN"
+   },
+   {
+    "hora": "10:46",
+    "clientId": "1344",
+    "nombre": "MARCOS ANDERSON HERRERO"
+   },
+   {
+    "hora": "10:48",
+    "clientId": "1231",
+    "nombre": "ESCUDERO HECTOR"
+   },
+   {
+    "hora": "10:49",
+    "clientId": "3944",
+    "nombre": "MARIA BELEN ANTONUCCI"
+   },
+   {
+    "hora": "10:53",
+    "clientId": "355",
+    "nombre": "MANUEL LEONCIO TOLEDO"
+   },
+   {
+    "hora": "10:54",
+    "clientId": "1727",
+    "nombre": "Roberta Quenaya"
+   },
+   {
+    "hora": "11:00",
+    "clientId": "2294",
+    "nombre": "GONZALEZ MARIA PATRICIA"
+   },
+   {
+    "hora": "11:11",
+    "clientId": "559",
+    "nombre": "INES MADERO"
+   },
+   {
+    "hora": "11:19",
+    "clientId": "1908",
+    "nombre": "MILIORANZA ADRIÁNA LINA"
+   },
+   {
+    "hora": "11:20",
+    "clientId": "1731",
+    "nombre": "SILVESTRO LEONARDO ABEL"
+   },
+   {
+    "hora": "11:25",
+    "clientId": "316",
+    "nombre": "Los dos hermanos"
+   },
+   {
+    "hora": "11:33",
+    "clientId": "1152",
+    "nombre": "WEI JIANHUI"
+   },
+   {
+    "hora": "11:50",
+    "clientId": "1500",
+    "nombre": "luna lucero"
+   },
+   {
+    "hora": "11:52",
+    "clientId": "2478",
+    "nombre": "MARCELINA TEJERINA"
+   },
+   {
+    "hora": "11:57",
+    "clientId": "2688",
+    "nombre": "FABIAN ENRIQUE CABRERA"
+   },
+   {
+    "hora": "12:04",
+    "clientId": "1116",
+    "nombre": "XIAFENG GUO"
+   },
+   {
+    "hora": "12:11",
+    "clientId": "1443",
+    "nombre": "FIGUEROA ALBERTO JULIAN"
+   },
+   {
+    "hora": "12:11",
+    "clientId": "2577",
+    "nombre": "LERRAR PABLO ALEJANDRO"
+   },
+   {
+    "hora": "12:12",
+    "clientId": "1753",
+    "nombre": "Gustavo jorge Fiannacca"
+   },
+   {
+    "hora": "12:13",
+    "clientId": "2445",
+    "nombre": "Lizarraga Tolaba Matías Antonio"
+   },
+   {
+    "hora": "12:15",
+    "clientId": "1621",
+    "nombre": "LA COSTA MDQ MINIMERCADOS S.A.S."
+   },
+   {
+    "hora": "12:17",
+    "clientId": "4740",
+    "nombre": "LEILA AYELEN IRIZAR BLANCO"
+   },
+   {
+    "hora": "12:33",
+    "clientId": "1477",
+    "nombre": "FRUTICEL TOUCH S.R.L."
    }
   ],
   "7": [
@@ -705,6 +1070,11 @@
    },
    {
     "hora": "10:19",
+    "clientId": "1986",
+    "nombre": "Julieta Banza"
+   },
+   {
+    "hora": "10:19",
     "clientId": "1168",
     "nombre": "PETROLERA CRUZ DEL SUR S A"
    },
@@ -715,8 +1085,43 @@
    },
    {
     "hora": "10:20",
+    "clientId": "2352",
+    "nombre": "PORRAS PABLO DAMIAN"
+   },
+   {
+    "hora": "10:20",
     "clientId": "4529",
     "nombre": "DIEGO FEDERICO FUOCO"
+   },
+   {
+    "hora": "10:53",
+    "clientId": "1289",
+    "nombre": "DI PIERRO VALERIA VEROICA"
+   },
+   {
+    "hora": "10:54",
+    "clientId": "4335",
+    "nombre": "KIOSMDQ"
+   },
+   {
+    "hora": "10:55",
+    "clientId": "2000",
+    "nombre": "MARTINEZ MARIA FERNANDA"
+   },
+   {
+    "hora": "11:35",
+    "clientId": "1997",
+    "nombre": "MAJUL VILCHES YAMIL DAMIAN"
+   },
+   {
+    "hora": "11:37",
+    "clientId": "1037",
+    "nombre": "WEI LIJIAO"
+   },
+   {
+    "hora": "11:45",
+    "clientId": "1297",
+    "nombre": "LUCERO LEONARDO ALBERTO"
    }
   ],
   "12": [
@@ -829,6 +1234,66 @@
     "hora": "10:14",
     "clientId": "2167",
     "nombre": "FINELLI MARIA GABRIELA"
+   },
+   {
+    "hora": "11:05",
+    "clientId": "3762",
+    "nombre": "PIARAN MAS S.R.L."
+   },
+   {
+    "hora": "11:16",
+    "clientId": "2746",
+    "nombre": "KASIL MDQ"
+   },
+   {
+    "hora": "11:43",
+    "clientId": "1830",
+    "nombre": "Rocio belén galeano"
+   },
+   {
+    "hora": "11:43",
+    "clientId": "1783",
+    "nombre": "CHEN BENLONE"
+   },
+   {
+    "hora": "11:44",
+    "clientId": "2446",
+    "nombre": "MELCHIORRE ANALIA"
+   },
+   {
+    "hora": "11:45",
+    "clientId": "1779",
+    "nombre": "ALGAÑARAZ PAULA CAROLINA"
+   },
+   {
+    "hora": "11:58",
+    "clientId": "1217",
+    "nombre": "DUHALDE GUSTAVO DANIEL"
+   },
+   {
+    "hora": "11:58",
+    "clientId": "4615",
+    "nombre": "EMPRENDIMIENTOS SALBEN SOCIEDAD DE RESPONSABILIDAD"
+   },
+   {
+    "hora": "11:58",
+    "clientId": "1614",
+    "nombre": "MIRANDA MARIELA CARINA"
+   },
+   {
+    "hora": "11:58",
+    "clientId": "2104",
+    "nombre": "GONANO RENZO EDUARDO"
+   },
+   {
+    "hora": "11:59",
+    "clientId": "1517",
+    "nombre": "DAMAS HUMAN DANIEL"
+   },
+   {
+    "hora": "11:59",
+    "clientId": "1514",
+    "nombre": "BUONOCORE MARCELO"
    }
   ],
   "10": [
@@ -1036,6 +1501,71 @@
     "hora": "10:13",
     "clientId": "66",
     "nombre": "ACOSTA KARINA ANDREA"
+   },
+   {
+    "hora": "10:32",
+    "clientId": "4630",
+    "nombre": "MARQUINEZ Y OJEDA S.A"
+   },
+   {
+    "hora": "10:32",
+    "clientId": "70",
+    "nombre": "MARIANA ELISABETH PEÑALOZA"
+   },
+   {
+    "hora": "10:32",
+    "clientId": "2429",
+    "nombre": "LOS CHICOS"
+   },
+   {
+    "hora": "10:49",
+    "clientId": "3692",
+    "nombre": "Giordano Elvio Miguel"
+   },
+   {
+    "hora": "11:09",
+    "clientId": "858",
+    "nombre": "MARIA SOLEDAD GUIRAO"
+   },
+   {
+    "hora": "11:09",
+    "clientId": "2235",
+    "nombre": "Fang shijian"
+   },
+   {
+    "hora": "11:09",
+    "clientId": "593",
+    "nombre": "Beron Mónica Viviana"
+   },
+   {
+    "hora": "11:09",
+    "clientId": "817",
+    "nombre": "POSEIDON"
+   },
+   {
+    "hora": "11:44",
+    "clientId": "2459",
+    "nombre": "LUISA MARIEL CALVO"
+   },
+   {
+    "hora": "12:03",
+    "clientId": "3699",
+    "nombre": "GRUPO AIDA S.A."
+   },
+   {
+    "hora": "12:04",
+    "clientId": "142",
+    "nombre": "MARIANA PAULA MENDEZ"
+   },
+   {
+    "hora": "12:19",
+    "clientId": "824",
+    "nombre": "Lago Gabriel"
+   },
+   {
+    "hora": "12:21",
+    "clientId": "1396",
+    "nombre": "DON FELIX S A"
    }
   ],
   "1": [
@@ -1118,6 +1648,206 @@
     "hora": "10:26",
     "clientId": "182",
     "nombre": "NICOLAS GABRIEL JOHNSON"
+   },
+   {
+    "hora": "10:35",
+    "clientId": "119",
+    "nombre": "ALFREDO OMAR CID"
+   },
+   {
+    "hora": "10:42",
+    "clientId": "1355",
+    "nombre": "ROSA RAFAEL CARLOS"
+   },
+   {
+    "hora": "10:47",
+    "clientId": "1118",
+    "nombre": "Ni Xingquan"
+   },
+   {
+    "hora": "10:48",
+    "clientId": "1256",
+    "nombre": "LUCCA JUAN CRUZ"
+   },
+   {
+    "hora": "11:00",
+    "clientId": "1628",
+    "nombre": "KIOSMDQ SA"
+   },
+   {
+    "hora": "11:00",
+    "clientId": "1251",
+    "nombre": "MENENDEZ MARIA GABRIELA"
+   },
+   {
+    "hora": "11:07",
+    "clientId": "1337",
+    "nombre": "La Mafalda"
+   },
+   {
+    "hora": "11:07",
+    "clientId": "1074",
+    "nombre": "DI RICO SERGIO GABRIEL"
+   },
+   {
+    "hora": "11:08",
+    "clientId": "1978",
+    "nombre": "COTICO S.R.L."
+   },
+   {
+    "hora": "11:08",
+    "clientId": "1596",
+    "nombre": "GIMENEZ EMMANUEL"
+   },
+   {
+    "hora": "11:08",
+    "clientId": "2077",
+    "nombre": "PISANDELLI MARIA FLORENCIA"
+   },
+   {
+    "hora": "11:12",
+    "clientId": "2978",
+    "nombre": "SABELOTE"
+   },
+   {
+    "hora": "11:13",
+    "clientId": "2383",
+    "nombre": "FRUTICEL TOUCH S.R.L."
+   },
+   {
+    "hora": "11:21",
+    "clientId": "2477",
+    "nombre": "Aguirre Guillermo Oscar"
+   },
+   {
+    "hora": "11:31",
+    "clientId": "896",
+    "nombre": "GOÑI CONSTANZA MICAELA"
+   },
+   {
+    "hora": "11:31",
+    "clientId": "4629",
+    "nombre": "JEREMIAS ERRECALDE"
+   },
+   {
+    "hora": "11:31",
+    "clientId": "1558",
+    "nombre": "FERREYRA GUILLERMO ERNESTO"
+   },
+   {
+    "hora": "11:34",
+    "clientId": "1589",
+    "nombre": "KIOSMDQ"
+   },
+   {
+    "hora": "11:35",
+    "clientId": "1568",
+    "nombre": "CAPOBIANCO DANIEL NESTOR"
+   },
+   {
+    "hora": "11:35",
+    "clientId": "1761",
+    "nombre": "CIRKOV CRISTIAN DAMIAN"
+   },
+   {
+    "hora": "11:35",
+    "clientId": "3335",
+    "nombre": "CHOCOCHIA S.A."
+   },
+   {
+    "hora": "11:38",
+    "clientId": "1754",
+    "nombre": "MIÑO NATALIA"
+   },
+   {
+    "hora": "11:39",
+    "clientId": "2147",
+    "nombre": "D URSO VICENTE"
+   },
+   {
+    "hora": "11:39",
+    "clientId": "1190",
+    "nombre": "NICADELO S.A."
+   },
+   {
+    "hora": "11:47",
+    "clientId": "1585",
+    "nombre": "NICADELO SA"
+   },
+   {
+    "hora": "11:48",
+    "clientId": "1913",
+    "nombre": "KIOSMDQ S.A"
+   },
+   {
+    "hora": "11:49",
+    "clientId": "1584",
+    "nombre": "CHOCOCHIA S.A."
+   },
+   {
+    "hora": "11:49",
+    "clientId": "1493",
+    "nombre": "MILKI MDQ SA"
+   },
+   {
+    "hora": "11:50",
+    "clientId": "1570",
+    "nombre": "EMPRENDIMIENTOS SALBEN SOCIEDA"
+   },
+   {
+    "hora": "11:50",
+    "clientId": "3708",
+    "nombre": "CHOCOCHIA S.A."
+   },
+   {
+    "hora": "11:51",
+    "clientId": "2518",
+    "nombre": "SERGIO ADRIAN RODRIGUES"
+   },
+   {
+    "hora": "12:19",
+    "clientId": "2507",
+    "nombre": "MARIANO OSCAR DI MARTINO"
+   },
+   {
+    "hora": "12:20",
+    "clientId": "2067",
+    "nombre": "CARLOS MAXIMILIANO LEIVA"
+   },
+   {
+    "hora": "12:27",
+    "clientId": "1560",
+    "nombre": "Chocochia S.A"
+   },
+   {
+    "hora": "12:29",
+    "clientId": "1575",
+    "nombre": "JORGE DIEGO MARTIN"
+   },
+   {
+    "hora": "12:30",
+    "clientId": "2506",
+    "nombre": "WALTER ALEJANDRO JARA"
+   },
+   {
+    "hora": "12:54",
+    "clientId": "2151",
+    "nombre": "KIOSMDQ"
+   },
+   {
+    "hora": "13:11",
+    "clientId": "3247",
+    "nombre": "MARIA JOSE CHERU"
+   },
+   {
+    "hora": "13:16",
+    "clientId": "3746",
+    "nombre": "FRUTICEL TOUCH S.R.L."
+   },
+   {
+    "hora": "13:16",
+    "clientId": "1582",
+    "nombre": "KIOSMDQ"
    }
   ]
  }

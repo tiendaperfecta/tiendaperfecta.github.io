@@ -2,89 +2,78 @@
  "date": "2026-12-31",
  "camiones": [
   {
-   "id": "4",
-   "lat": -37.962595,
-   "lng": -57.6308137,
-   "hora": "10:28 AM",
-   "etiqueta": "90"
-  },
-  {
-   "id": "7",
-   "lat": -38.0247562,
-   "lng": -57.5693043,
-   "hora": "10:28 AM",
-   "etiqueta": "90"
-  },
-  {
-   "id": "12",
-   "lat": -37.978766,
-   "lng": -57.5715574,
-   "hora": "10:28 AM",
-   "etiqueta": "88"
-  },
-  {
-   "id": "6",
-   "lat": -38.0038398,
-   "lng": -57.5626934,
-   "hora": "10:28 AM",
-   "etiqueta": "90"
-  },
-  {
-   "id": "2",
-   "lat": -38.0923482,
-   "lng": -57.5640496,
-   "hora": "8:15 AM",
-   "etiqueta": "8012"
-  },
-  {
-   "id": "5",
-   "lat": -37.9742723,
-   "lng": -57.5698502,
-   "hora": "10:28 AM",
-   "etiqueta": "90"
-  },
-  {
-   "id": "1",
-   "lat": -38.0021372,
-   "lng": -57.5476945,
-   "hora": "10:28 AM",
-   "etiqueta": "89"
+   "id": "10",
+   "lat": -38.0009756,
+   "lng": -57.6069479,
+   "hora": "3:16 PM",
+   "etiqueta": "228"
   },
   {
    "id": "3",
    "lat": -38.0923496,
    "lng": -57.5640774,
    "hora": "8:19 AM",
-   "etiqueta": "7771"
+   "etiqueta": "nnn"
   },
   {
-   "id": "10",
-   "lat": -37.8382415,
-   "lng": -57.5024687,
-   "hora": "10:28 AM",
-   "etiqueta": "58"
+   "id": "5",
+   "lat": -38.0348301,
+   "lng": -57.5883537,
+   "hora": "3:18 PM",
+   "etiqueta": "107"
+  },
+  {
+   "id": "4",
+   "lat": -37.999761,
+   "lng": -57.5468464,
+   "hora": "3:17 PM",
+   "etiqueta": "113"
+  },
+  {
+   "id": "6",
+   "lat": -37.9738098,
+   "lng": -57.5611848,
+   "hora": "3:18 PM",
+   "etiqueta": "108"
+  },
+  {
+   "id": "2",
+   "lat": -38.0923482,
+   "lng": -57.5640496,
+   "hora": "8:15 AM",
+   "etiqueta": "nnn"
+  },
+  {
+   "id": "7",
+   "lat": -38.0009569,
+   "lng": -57.5719935,
+   "hora": "3:19 PM",
+   "etiqueta": "38"
+  },
+  {
+   "id": "12",
+   "lat": -38.0179417,
+   "lng": -57.5696033,
+   "hora": "3:18 PM",
+   "etiqueta": "107"
+  },
+  {
+   "id": "1",
+   "lat": -36.8335438,
+   "lng": -57.8535219,
+   "hora": "3:18 PM",
+   "etiqueta": "107"
   }
  ],
  "fuente": "Panel de Fleteros (API GesCom) + posiciones de Axum GPS",
  "nota": "Axum solo expone la posición de los camiones: sus reportes de reparto, km y eventos por camión responden vacío o error. Las estadísticas de choferes salen del Panel de Fleteros.",
  "fleteros": {
-  "fecha": "2026-12-30",
-  "esDeHoy": false,
+  "fecha": "2026-12-31",
+  "esDeHoy": true,
   "cartonesCargados": false,
   "rows": [
    {
     "fletero": "Alejandro Fabian Maiorano",
-    "zona": "",
-    "repartos": 2,
-    "asignadas": 39,
-    "realizadas": 39,
-    "efectividad": 100.0,
-    "cartonesARetornar": 0,
-    "cartonesRetornados": 0,
-    "efCartones": null
-   },
-   {
-    "fletero": "Algañaraz German Marcelo",
     "zona": "",
     "repartos": 2,
     "asignadas": 35,
@@ -95,11 +84,22 @@
     "efCartones": null
    },
    {
+    "fletero": "Algañaraz German Marcelo",
+    "zona": "",
+    "repartos": 1,
+    "asignadas": 44,
+    "realizadas": 44,
+    "efectividad": 100.0,
+    "cartonesARetornar": 0,
+    "cartonesRetornados": 0,
+    "efCartones": null
+   },
+   {
     "fletero": "Diego Andrés Martorello",
     "zona": "",
     "repartos": 2,
-    "asignadas": 51,
-    "realizadas": 51,
+    "asignadas": 70,
+    "realizadas": 70,
     "efectividad": 100.0,
     "cartonesARetornar": 0,
     "cartonesRetornados": 0,
@@ -108,9 +108,9 @@
    {
     "fletero": "Edgardo Jacinto Gomez",
     "zona": "",
-    "repartos": 3,
-    "asignadas": 61,
-    "realizadas": 61,
+    "repartos": 2,
+    "asignadas": 40,
+    "realizadas": 40,
     "efectividad": 100.0,
     "cartonesARetornar": 0,
     "cartonesRetornados": 0,
@@ -128,11 +128,22 @@
     "efCartones": null
    },
    {
+    "fletero": "Enzo Julián Rizzoni",
+    "zona": "",
+    "repartos": 1,
+    "asignadas": 4,
+    "realizadas": 4,
+    "efectividad": 100.0,
+    "cartonesARetornar": 0,
+    "cartonesRetornados": 0,
+    "efCartones": null
+   },
+   {
     "fletero": "Ezequiel Dario Gargan",
     "zona": "",
     "repartos": 2,
-    "asignadas": 51,
-    "realizadas": 51,
+    "asignadas": 65,
+    "realizadas": 65,
     "efectividad": 100.0,
     "cartonesARetornar": 0,
     "cartonesRetornados": 0,
@@ -141,9 +152,9 @@
    {
     "fletero": "Leandro Martín Cossu",
     "zona": "",
-    "repartos": 2,
-    "asignadas": 23,
-    "realizadas": 23,
+    "repartos": 1,
+    "asignadas": 36,
+    "realizadas": 36,
     "efectividad": 100.0,
     "cartonesARetornar": 0,
     "cartonesRetornados": 0,
@@ -153,8 +164,8 @@
     "fletero": "Leo Damian Moncada",
     "zona": "",
     "repartos": 2,
-    "asignadas": 23,
-    "realizadas": 23,
+    "asignadas": 36,
+    "realizadas": 36,
     "efectividad": 100.0,
     "cartonesARetornar": 0,
     "cartonesRetornados": 0,
@@ -164,17 +175,6 @@
     "fletero": "Marcelo Javier Acuña",
     "zona": "",
     "repartos": 2,
-    "asignadas": 38,
-    "realizadas": 38,
-    "efectividad": 100.0,
-    "cartonesARetornar": 0,
-    "cartonesRetornados": 0,
-    "efCartones": null
-   },
-   {
-    "fletero": "Mario Luis Gastiarena",
-    "zona": "",
-    "repartos": 1,
     "asignadas": 23,
     "realizadas": 23,
     "efectividad": 100.0,
@@ -183,11 +183,22 @@
     "efCartones": null
    },
    {
-    "fletero": "Rodrigo Martin Soto",
+    "fletero": "Mario Luis Gastiarena",
     "zona": "",
     "repartos": 2,
-    "asignadas": 25,
-    "realizadas": 25,
+    "asignadas": 31,
+    "realizadas": 31,
+    "efectividad": 100.0,
+    "cartonesARetornar": 0,
+    "cartonesRetornados": 0,
+    "efCartones": null
+   },
+   {
+    "fletero": "Rodrigo Martin Soto",
+    "zona": "",
+    "repartos": 1,
+    "asignadas": 28,
+    "realizadas": 28,
     "efectividad": 100.0,
     "cartonesARetornar": 0,
     "cartonesRetornados": 0,
@@ -195,153 +206,153 @@
    }
   ],
   "totales": {
-   "choferes": 11,
-   "repartos": 21,
-   "asignadas": 399,
-   "realizadas": 399,
+   "choferes": 12,
+   "repartos": 19,
+   "asignadas": 442,
+   "realizadas": 442,
    "efectividad": 100.0
   }
  },
  "mes": {
   "clave": "2026-12",
   "efGeneral": 95.2,
-  "cartonGeneral": 79.9,
-  "repartos": 288,
-  "entregadas": 8741,
-  "boletas": 9181,
-  "actualizado": "2026-12-30",
+  "cartonGeneral": 80.4,
+  "repartos": 300,
+  "entregadas": 9156,
+  "boletas": 9621,
+  "actualizado": "2026-12-31",
   "ranking": [
    {
     "nombre": "Leo Damian Moncada",
-    "repartos": 22,
-    "asist": 96,
-    "efE": 97.3,
-    "efC": 75.8,
+    "repartos": 23,
+    "asist": 100,
+    "efE": 97.2,
+    "efC": 76.2,
     "premio": 0,
-    "recBol": 13,
-    "compSac": 701,
-    "impRech": 1343218
+    "recBol": 14,
+    "compSac": 736,
+    "impRech": 1390040
    },
    {
     "nombre": "Ezequiel Dario Gargan",
-    "repartos": 22,
-    "asist": 96,
-    "efE": 97.3,
-    "efC": 83.1,
+    "repartos": 23,
+    "asist": 100,
+    "efE": 97.2,
+    "efC": 83.8,
     "premio": 0,
-    "recBol": 17,
-    "compSac": 893,
-    "impRech": 2234633
+    "recBol": 18,
+    "compSac": 951,
+    "impRech": 2571276
    },
    {
     "nombre": "Mario Luis Gastiarena",
-    "repartos": 18,
-    "asist": 78,
-    "efE": 96.9,
+    "repartos": 20,
+    "asist": 87,
+    "efE": 97.1,
     "efC": 85,
     "premio": 0,
     "recBol": 12,
-    "compSac": 550,
+    "compSac": 575,
     "impRech": 2175670
    },
    {
     "nombre": "Enzo Julián Rizzoni",
-    "repartos": 22,
-    "asist": 96,
+    "repartos": 25,
+    "asist": 100,
     "efE": 96.4,
-    "efC": 86,
+    "efC": 88.3,
     "premio": 0,
-    "recBol": 9,
-    "compSac": 443,
-    "impRech": 2307142
+    "recBol": 10,
+    "compSac": 462,
+    "impRech": 2363285
    },
    {
     "nombre": "Marcelo Javier Acuña",
-    "repartos": 23,
+    "repartos": 24,
     "asist": 100,
     "efE": 95.8,
-    "efC": 82.7,
+    "efC": 83,
     "premio": 0,
     "recBol": 13,
-    "compSac": 624,
-    "impRech": 1320029
+    "compSac": 645,
+    "impRech": 1331793
    },
    {
     "nombre": "Emanuel Valentino Cossu",
-    "repartos": 22,
-    "asist": 96,
-    "efE": 95.3,
-    "efC": 80.7,
+    "repartos": 23,
+    "asist": 100,
+    "efE": 95,
+    "efC": 81,
     "premio": 0,
-    "recBol": 14,
-    "compSac": 682,
-    "impRech": 1267598
+    "recBol": 16,
+    "compSac": 712,
+    "impRech": 1430307
    },
    {
     "nombre": "Edgardo Jacinto Gomez",
-    "repartos": 27,
-    "asist": 100,
-    "efE": 95,
-    "efC": 94.4,
-    "premio": 0,
-    "recBol": 17,
-    "compSac": 782,
-    "impRech": 1573557
-   },
-   {
-    "nombre": "Algañaraz German Marcelo",
-    "repartos": 23,
+    "repartos": 28,
     "asist": 100,
     "efE": 94.9,
-    "efC": 73.1,
+    "efC": 94.8,
     "premio": 0,
-    "recBol": 30,
-    "compSac": 699,
-    "impRech": 2181783
+    "recBol": 18,
+    "compSac": 818,
+    "impRech": 1660771
    },
    {
     "nombre": "Leandro Martín Cossu",
     "repartos": 22,
     "asist": 96,
-    "efE": 94.8,
-    "efC": 70.9,
+    "efE": 94.9,
+    "efC": 71.3,
     "premio": 0,
     "recBol": 18,
-    "compSac": 657,
-    "impRech": 2248264
+    "compSac": 693,
+    "impRech": 2256193
+   },
+   {
+    "nombre": "Algañaraz German Marcelo",
+    "repartos": 23,
+    "asist": 100,
+    "efE": 94.8,
+    "efC": 73.9,
+    "premio": 0,
+    "recBol": 32,
+    "compSac": 743,
+    "impRech": 2268565
    },
    {
     "nombre": "Diego Andrés Martorello",
-    "repartos": 42,
+    "repartos": 43,
     "asist": 100,
     "efE": 94.2,
     "efC": 76.8,
     "premio": 0,
     "recBol": 57,
-    "compSac": 1355,
-    "impRech": 2511436
+    "compSac": 1424,
+    "impRech": 2574344
    },
    {
     "nombre": "Alejandro Fabian Maiorano",
-    "repartos": 23,
+    "repartos": 24,
     "asist": 100,
     "efE": 92.7,
     "efC": 82,
     "premio": 0,
-    "recBol": 25,
-    "compSac": 642,
-    "impRech": 1635638
+    "recBol": 26,
+    "compSac": 677,
+    "impRech": 1787092
    },
    {
     "nombre": "Rodrigo Martin Soto",
     "repartos": 22,
     "asist": 96,
-    "efE": 92.1,
-    "efC": 74.2,
+    "efE": 91.9,
+    "efC": 74.7,
     "premio": 0,
-    "recBol": 26,
-    "compSac": 484,
-    "impRech": 2874234
+    "recBol": 28,
+    "compSac": 512,
+    "impRech": 3047825
    }
   ]
  }
