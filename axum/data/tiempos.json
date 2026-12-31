@@ -8,6 +8,26 @@
  },
  "bySeller": [
   {
+   "sellerId": "6",
+   "vendedor": "Camila Martinez",
+   "inicioJornada": "09:08",
+   "finJornada": "15:51",
+   "entradaZona": "09:08",
+   "salidaZona": "15:50",
+   "zonaConfiable": true,
+   "primera": "09:10",
+   "ultima": "15:51",
+   "visitas": 62,
+   "minutosTotal": 219.3,
+   "minutosPromedio": 3.5,
+   "pedidos": 68,
+   "monto": 6397651.87,
+   "pasoSinVender": 29,
+   "km": 21.0,
+   "llegoTarde": true,
+   "salioTemprano": false
+  },
+  {
    "sellerId": "7",
    "vendedor": "Ramiro Rando",
    "inicioJornada": "08:50",
@@ -28,26 +48,6 @@
    "salioTemprano": false
   },
   {
-   "sellerId": "6",
-   "vendedor": "Camila Martinez",
-   "inicioJornada": "09:08",
-   "finJornada": "15:07",
-   "entradaZona": "09:08",
-   "salidaZona": "15:07",
-   "zonaConfiable": true,
-   "primera": "09:10",
-   "ultima": "15:01",
-   "visitas": 50,
-   "minutosTotal": 186.0,
-   "minutosPromedio": 3.7,
-   "pedidos": 60,
-   "monto": 5304073.01,
-   "pasoSinVender": 24,
-   "km": 15.0,
-   "llegoTarde": true,
-   "salioTemprano": false
-  },
-  {
    "sellerId": "1",
    "vendedor": "Maria Noelia Madia",
    "inicioJornada": "08:44",
@@ -60,10 +60,30 @@
    "visitas": 44,
    "minutosTotal": 253.4,
    "minutosPromedio": 5.8,
-   "pedidos": 33,
-   "monto": 3863813.95,
-   "pasoSinVender": 22,
-   "km": 20.0,
+   "pedidos": 41,
+   "monto": 4381614.06,
+   "pasoSinVender": 17,
+   "km": 54.0,
+   "llegoTarde": false,
+   "salioTemprano": false
+  },
+  {
+   "sellerId": "5",
+   "vendedor": "Nicolas Martinez",
+   "inicioJornada": "08:50",
+   "finJornada": "16:36",
+   "entradaZona": "08:50",
+   "salidaZona": "16:36",
+   "zonaConfiable": true,
+   "primera": "08:55",
+   "ultima": "16:17",
+   "visitas": 35,
+   "minutosTotal": 294.2,
+   "minutosPromedio": 8.4,
+   "pedidos": 28,
+   "monto": 4949196.26,
+   "pasoSinVender": 17,
+   "km": 53.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -106,26 +126,6 @@
    "km": 22.0,
    "llegoTarde": false,
    "salioTemprano": true
-  },
-  {
-   "sellerId": "5",
-   "vendedor": "Nicolas Martinez",
-   "inicioJornada": "08:50",
-   "finJornada": "14:28",
-   "entradaZona": "08:50",
-   "salidaZona": "08:52",
-   "zonaConfiable": true,
-   "primera": "08:55",
-   "ultima": "14:28",
-   "visitas": 27,
-   "minutosTotal": 256.8,
-   "minutosPromedio": 9.5,
-   "pedidos": 23,
-   "monto": 4636878.71,
-   "pasoSinVender": 11,
-   "km": 30.0,
-   "llegoTarde": false,
-   "salioTemprano": false
   },
   {
    "sellerId": "10",
@@ -223,7 +223,7 @@
    "pedidos": 46,
    "monto": 5887566.99,
    "pasoSinVender": 0,
-   "km": 85.0,
+   "km": 141.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -240,8 +240,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 31,
-   "monto": 577947.88,
+   "pedidos": 28,
+   "monto": 1133326.61,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -260,8 +260,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 22,
-   "monto": 3604435.44,
+   "pedidos": 23,
+   "monto": 3678649.79,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -280,8 +280,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 35,
-   "monto": 5809135.02,
+   "pedidos": 37,
+   "monto": 5969225.6,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -300,8 +300,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 50,
-   "monto": 12204503.92,
+   "pedidos": 55,
+   "monto": 13055250.47,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -1095,6 +1095,46 @@
     "hora": "14:28",
     "clientId": "3672",
     "nombre": "WEI QINGGUI"
+   },
+   {
+    "hora": "15:15",
+    "clientId": "1938",
+    "nombre": "MARGALL STREET SA"
+   },
+   {
+    "hora": "15:17",
+    "clientId": "1867",
+    "nombre": "BURGOS ROBERTO JAVIER"
+   },
+   {
+    "hora": "15:34",
+    "clientId": "1875",
+    "nombre": "MEMAIVI SRL"
+   },
+   {
+    "hora": "15:34",
+    "clientId": "3031",
+    "nombre": "SUPERMERCADO 6350 MDQ S.A."
+   },
+   {
+    "hora": "16:04",
+    "clientId": "2956",
+    "nombre": "SUAREZ JUAN JOSÉ"
+   },
+   {
+    "hora": "16:07",
+    "clientId": "3374",
+    "nombre": "CHOCOCHIA S. A."
+   },
+   {
+    "hora": "16:11",
+    "clientId": "1765",
+    "nombre": "CHOCOCHIA S. A"
+   },
+   {
+    "hora": "16:17",
+    "clientId": "985",
+    "nombre": "GUZTRE S A"
    }
   ],
   "12": [
@@ -1489,6 +1529,66 @@
     "hora": "15:01",
     "clientId": "2068",
     "nombre": "GUASAPA KIOSKOS SA"
+   },
+   {
+    "hora": "15:09",
+    "clientId": "1483",
+    "nombre": "SIROCHINSKY DANIEL ARTURO"
+   },
+   {
+    "hora": "15:16",
+    "clientId": "1175",
+    "nombre": "REFINERIA BAHIA BLANCA S.A.U"
+   },
+   {
+    "hora": "15:17",
+    "clientId": "852",
+    "nombre": "Rojas Acosta Ana Monserrat"
+   },
+   {
+    "hora": "15:26",
+    "clientId": "1343",
+    "nombre": "ALDERETE FRANCISCO ANGEL"
+   },
+   {
+    "hora": "15:26",
+    "clientId": "1484",
+    "nombre": "SUARPI SA"
+   },
+   {
+    "hora": "15:30",
+    "clientId": "1390",
+    "nombre": "MARTINEZ FERNANDO"
+   },
+   {
+    "hora": "15:31",
+    "clientId": "1951",
+    "nombre": "CASCIOTTI GUSTAVO CLAUDIO"
+   },
+   {
+    "hora": "15:32",
+    "clientId": "1349",
+    "nombre": "Stessens María Barbara"
+   },
+   {
+    "hora": "15:33",
+    "clientId": "4475",
+    "nombre": "IBANOSQUI SANDRA MARIELA"
+   },
+   {
+    "hora": "15:33",
+    "clientId": "553",
+    "nombre": "BEATRIZ MIRTA RIVAROLA"
+   },
+   {
+    "hora": "15:50",
+    "clientId": "1152",
+    "nombre": "WEI JIANHUI"
+   },
+   {
+    "hora": "15:51",
+    "clientId": "355",
+    "nombre": "MANUEL LEONCIO TOLEDO"
    }
   ],
   "": [
@@ -1506,6 +1606,26 @@
     "hora": "14:27",
     "clientId": "847",
     "nombre": "LOS PINARES GRANJA Y ROTISERIA SRL"
+   },
+   {
+    "hora": "15:27",
+    "clientId": "3302",
+    "nombre": "COMBUSTIBLES DEL MAR S.A."
+   },
+   {
+    "hora": "15:51",
+    "clientId": "1727",
+    "nombre": "Roberta Quenaya"
+   },
+   {
+    "hora": "15:58",
+    "clientId": "1940",
+    "nombre": "VISCIARELLI VALERIA VIVIANA"
+   },
+   {
+    "hora": "16:17",
+    "clientId": "4136",
+    "nombre": "LUCIANA ANTONELA SCHLEGEL"
    }
   ]
  }
