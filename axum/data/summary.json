@@ -1,9 +1,80 @@
 {
  "date": "2027-01-01",
- "totalNet": 0,
- "totalGross": 0,
- "orders": 0,
- "bySeller": [],
- "byChannel": [],
- "topClients": []
+ "totalNet": 876978.03,
+ "totalGross": 1061143.42,
+ "orders": 5,
+ "bySeller": [
+  {
+   "sellerId": "1",
+   "name": "Maria Noelia Madia",
+   "orders": 2,
+   "total": 576071.62
+  },
+  {
+   "sellerId": "9",
+   "name": "Ludmila Aylen Martinez",
+   "orders": 1,
+   "total": 308071.62
+  },
+  {
+   "sellerId": "20",
+   "name": "Deposito",
+   "orders": 2,
+   "total": 177000.17
+  }
+ ],
+ "byChannel": [
+  {
+   "channel": "TRADITIONAL TRADE_A",
+   "orders": 2,
+   "total": 629143.22
+  },
+  {
+   "channel": "TRADITIONAL TRADE_D",
+   "orders": 1,
+   "total": 308071.62
+  },
+  {
+   "channel": "TRADITIONAL TRADE_C",
+   "orders": 1,
+   "total": 73857.09
+  },
+  {
+   "channel": "PROXIMITY_D",
+   "orders": 1,
+   "total": 50071.48
+  }
+ ],
+ "topClients": [
+  {
+   "clientId": "2383",
+   "name": "FRUTICEL TOUCH S.R.L. (Kiosco/Maxikiosco_A)",
+   "orders": 1,
+   "total": 502214.53
+  },
+  {
+   "clientId": "3588",
+   "name": "CESAR ARIEL FALABELLA (Almacen/Despensa_D)",
+   "orders": 1,
+   "total": 308071.62
+  },
+  {
+   "clientId": "2346",
+   "name": "ERRECALDE FACUNDO  (Almacen/Despensa_A)",
+   "orders": 1,
+   "total": 126928.69
+  },
+  {
+   "clientId": "1559",
+   "name": "FRUTICEL TOUCH S.R.L (Kiosco/Maxikiosco_C)",
+   "orders": 1,
+   "total": 73857.09
+  },
+  {
+   "clientId": "1174",
+   "name": "SERVICIOS LUARCA SA (Estacion de Servicio - NO OFICIALES_D)",
+   "orders": 1,
+   "total": 50071.48
+  }
+ ]
 }
