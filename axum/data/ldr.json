@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "camiones": [
   {
    "id": "4",
@@ -16,27 +16,6 @@
    "etiqueta": "nnn"
   },
   {
-   "id": "1",
-   "lat": -35.3042984,
-   "lng": -58.0541413,
-   "hora": "4:59 PM",
-   "etiqueta": "nnn"
-  },
-  {
-   "id": "10",
-   "lat": -38.0009924,
-   "lng": -57.6070041,
-   "hora": "3:28 PM",
-   "etiqueta": "nnn"
-  },
-  {
-   "id": "7",
-   "lat": -38.0009559,
-   "lng": -57.5719712,
-   "hora": "4:59 PM",
-   "etiqueta": "nnn"
-  },
-  {
    "id": "5",
    "lat": -38.0347009,
    "lng": -57.5882108,
@@ -49,13 +28,27 @@
    "lng": -57.5694976,
    "hora": "4:59 PM",
    "etiqueta": "nnn"
+  },
+  {
+   "id": "7",
+   "lat": -38.0009559,
+   "lng": -57.5719712,
+   "hora": "4:59 PM",
+   "etiqueta": "nnn"
+  },
+  {
+   "id": "1",
+   "lat": -35.3042984,
+   "lng": -58.0541413,
+   "hora": "4:59 PM",
+   "etiqueta": "nnn"
   }
  ],
  "fuente": "Panel de Fleteros (API GesCom) + posiciones de Axum GPS",
  "nota": "Axum solo expone la posición de los camiones: sus reportes de reparto, km y eventos por camión responden vacío o error. Las estadísticas de choferes salen del Panel de Fleteros.",
  "fleteros": {
   "fecha": "2026-12-31",
-  "esDeHoy": true,
+  "esDeHoy": false,
   "cartonesCargados": false,
   "rows": [
    {
