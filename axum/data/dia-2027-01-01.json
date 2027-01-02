@@ -67,6 +67,25 @@
   },
   {
    "fecha": "2027-01-01",
+   "sellerId": "13",
+   "vendedor": "Ursula Rando",
+   "clientId": "671",
+   "nombre": "Martin Gonzalo Bordenave",
+   "localidad": "MAR DEL PLATA",
+   "taxonomia": "Almacen/Despensa_D",
+   "canal": "TRADITIONAL TRADE",
+   "enRuta": false,
+   "minutos": 0.0,
+   "visito": false,
+   "hora": null,
+   "pedidos": 1,
+   "monto": 100714.3,
+   "fechaVenta": "2027-01-01",
+   "horaVenta": "19:24",
+   "estado": "vendio_sin_pasar"
+  },
+  {
+   "fecha": "2027-01-01",
    "sellerId": "20",
    "vendedor": "Deposito",
    "clientId": "1174",
@@ -124,7 +143,7 @@
   }
  ],
  "resumen": {
-  "vendio_sin_pasar": 5
+  "vendio_sin_pasar": 6
  },
  "bySeller": [
   {
@@ -203,7 +222,7 @@
    "pedidos": 0,
    "monto": 0.0,
    "pasoSinVender": 0,
-   "km": 15.0,
+   "km": 16.0,
    "llegoTarde": false,
    "salioTemprano": false
   },
@@ -220,8 +239,8 @@
    "visitas": 0,
    "minutosTotal": 0.0,
    "minutosPromedio": 0,
-   "pedidos": 0,
-   "monto": 0.0,
+   "pedidos": 1,
+   "monto": 100714.3,
    "pasoSinVender": 0,
    "km": 0.0,
    "llegoTarde": false,
@@ -1655,7 +1674,7 @@
  "totales": {
   "visitas": 0,
   "minutos": 0.0,
-  "pedidos": 5,
-  "monto": 1061143.41
+  "pedidos": 6,
+  "monto": 1161857.71
  }
 }
